@@ -67,3 +67,14 @@
 **同日 · 文档整理。** 刘陈昱委托 Codex 在 `main` 重整六份文档。README 提供演示与小样本，阶段命令集中在技术手册，核对了 140 个跟踪文件与 34 个任务的勾选状态。按新入口重建样本（747 个 run、294 个 attempt），在独立 Python 3.12 环境复现四例演示，五项 SQL 与交付回执一致，244 项回归通过。详细历史和原验收条件可按[压缩前的固定版本](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/tree/737321c25917583727d3299203a0974e73215f4d)检索。
 
 **同日 · P09 分工澄清。** 据项目课件第 5–6 页，把 T02 的组内简称“课程报告”改为“汇总课堂汇报内容”。黄志成汇总 PPT 内容与演示案例，刘陈昱按教师列出的三项材料核收。[P09 分工](plan.md#p09)
+
+<a id="p09-package"></a>
+
+**同日 · P09-T01 提交目录。** 刘陈昱委托 Codex 按三类提交物建目录。01 有[源码包与使用说明](submission/01-源码及使用说明/)；02、03 待放小组 PPT、项目文档。源码、测试、实验结果与依赖逐文件核对 `d97aa40`，加上使用说明和第三方声明共 134 个文件。在仓库外解压，用课程原件得到 747 个 run、294 个 attempt，二跑复用；244 项测试通过，用既有正式批次复现四个演示案例。
+
+后续源码或说明变动时，先提交相应文件，再在仓库根目录重建源码包并解压复核：
+
+```sh
+git archive --format=zip --prefix=GH-AWTrace/ --add-file=submission/01-源码及使用说明/使用说明.md \
+  -o submission/01-源码及使用说明/GH-AWTrace.zip HEAD -- ghawtrace tests reports requirements.txt requirements-p08.txt THIRD_PARTY_NOTICES.md
+```
