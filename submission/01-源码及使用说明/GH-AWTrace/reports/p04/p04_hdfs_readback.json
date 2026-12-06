@@ -1,0 +1,89 @@
+{
+  "batch_uri": "hdfs://10.176.62.230:9000/data/ghawtrace/group06-p04-20261128/full/p04-app-20261128094503-0046-04d83a2a84d4",
+  "cluster_counts": [
+    {
+      "cluster_id": 0,
+      "cluster_status": "clustered",
+      "count": 3272,
+      "max_distance": 4.0607401869312945,
+      "min_distance": 0.4380147771710998
+    },
+    {
+      "cluster_id": 1,
+      "cluster_status": "clustered",
+      "count": 1720,
+      "max_distance": 6.272888176682284,
+      "min_distance": 0.9958912047697277
+    },
+    {
+      "cluster_id": 2,
+      "cluster_status": "clustered",
+      "count": 1618,
+      "max_distance": 5.9530999495108325,
+      "min_distance": 0.6538784275163971
+    },
+    {
+      "cluster_id": 3,
+      "cluster_status": "clustered",
+      "count": 1374,
+      "max_distance": 5.017938582572581,
+      "min_distance": 0.1991285322229854
+    },
+    {
+      "cluster_id": 4,
+      "cluster_status": "clustered",
+      "count": 1183,
+      "max_distance": 5.441147248568076,
+      "min_distance": 1.2173284985167379
+    },
+    {
+      "cluster_id": 5,
+      "cluster_status": "clustered",
+      "count": 1043,
+      "max_distance": 4.893518604735074,
+      "min_distance": 0.7465367940432847
+    },
+    {
+      "cluster_id": -1,
+      "cluster_status": "isolated_single_run",
+      "count": 1186,
+      "max_distance": null,
+      "min_distance": null
+    }
+  ],
+  "dtypes": {
+    "boundary_margin": "double",
+    "cluster_id": "int",
+    "cluster_status": "string",
+    "distance_ratio": "double",
+    "distance_to_center": "double",
+    "repo_id": "bigint",
+    "run_count": "bigint",
+    "second_nearest_cluster": "int",
+    "second_nearest_distance": "double",
+    "single_run_reason": "string",
+    "worker": "string",
+    "workflow_path": "string"
+  },
+  "p03_batch_id": "p03-76f186f28bf8fb2208a4b1af2faab4df8011073df778eab7bd3f995dee9063b2",
+  "primary_seed": 42,
+  "rows": 11396,
+  "selected_k": 6,
+  "spark_version": "2.0.0",
+  "status": "success",
+  "unique_workflows": 11396,
+  "worker_counts": [
+    {
+      "count": 1838,
+      "worker": "node2"
+    },
+    {
+      "count": 6853,
+      "worker": "node3"
+    },
+    {
+      "count": 2705,
+      "worker": "node4"
+    }
+  ]
+}

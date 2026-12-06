@@ -1,0 +1,344 @@
+{
+  "cases": [
+    {
+      "alarms": 0,
+      "archive_status": "indexed",
+      "attempts": [
+        {
+          "archive_bytes": 87396,
+          "attempt": 1,
+          "tar_member": "33615349231/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        }
+      ],
+      "evidence_status": "evidence_available",
+      "interval_statuses": {},
+      "log_evidence": {
+        "archive_count": 1,
+        "available_at_utc": "2026-09-09T23:23:59+00:00",
+        "eligible_lines": 3213,
+        "evidence_count": 149,
+        "lines": [
+          {
+            "attempt": 1,
+            "excerpt_truncated": false,
+            "labels": [
+              "internal_retry"
+            ],
+            "line_no": 1748,
+            "member": "4_agent.txt",
+            "redacted_excerpt": "Retry attempt [numbers redacted]"
+          }
+        ],
+        "matching_count": 149,
+        "parsed_attempts": 1,
+        "positive_signals": [
+          "fp_internal_retry_count",
+          "fp_internal_retry_per_100_lines"
+        ],
+        "status": "evidence_available",
+        "visibility_at_score": "visible"
+      },
+      "model_ranking": {
+        "exclusion": null,
+        "joint_rank": 5,
+        "joint_score": 0.6884365187383541,
+        "rank_change": 792,
+        "split": "evaluation",
+        "status": "paired",
+        "structured_rank": 797,
+        "structured_score": 0.582855533673683
+      },
+      "prototype": {
+        "id": 2,
+        "name": "高频日常定时较长耗时混合结果任务",
+        "rationale": "日级定时为主、活跃天比例>=0.70、run_count>=60、中位耗时>=180s，且失败率呈混合分布（0.30–0.70）。",
+        "workflows": 1618
+      },
+      "reason": "longer_elapsed",
+      "repo_id": 1038995802,
+      "run_id": 33615349231,
+      "score": 0.9943679756479803,
+      "score_status": "scored",
+      "weeks": 59,
+      "workflow_path": ".github/workflows/github-remote-mcp-auth-test.lock.yml"
+    },
+    {
+      "alarms": 1,
+      "archive_status": "indexed",
+      "attempts": [
+        {
+          "archive_bytes": 125894,
+          "attempt": 1,
+          "tar_member": "29189310525/attempt-1.zip",
+          "tar_path": "logs/1059472549.tar"
+        },
+        {
+          "archive_bytes": 88144,
+          "attempt": 2,
+          "tar_member": "29189310525/attempt-2.zip",
+          "tar_path": "logs/1059472549.tar"
+        },
+        {
+          "archive_bytes": 88136,
+          "attempt": 3,
+          "tar_member": "29189310525/attempt-3.zip",
+          "tar_path": "logs/1059472549.tar"
+        },
+        {
+          "archive_bytes": 125866,
+          "attempt": 4,
+          "tar_member": "29189310525/attempt-4.zip",
+          "tar_path": "logs/1059472549.tar"
+        }
+      ],
+      "evidence_status": "no_match",
+      "interval_statuses": {
+        "detected": 1,
+        "spike": 1
+      },
+      "log_evidence": {
+        "archive_count": 4,
+        "available_at_utc": "2026-07-15T09:43:08+00:00",
+        "eligible_lines": 19993,
+        "evidence_count": 0,
+        "lines": [],
+        "matching_count": 0,
+        "parsed_attempts": 4,
+        "positive_signals": [],
+        "status": "no_match",
+        "visibility_at_score": "visible"
+      },
+      "model_ranking": {
+        "exclusion": null,
+        "joint_rank": 38,
+        "joint_score": 0.623703042943953,
+        "rank_change": 4,
+        "split": "train",
+        "status": "paired",
+        "structured_rank": 42,
+        "structured_score": 0.6618350290105651
+      },
+      "prototype": {
+        "id": 4,
+        "name": "Webhook高频触发且高跳过短任务",
+        "rationale": "由 Webhook 事件主导（webhook_share>=0.70），高频运行（run_count>=60）但 skipped_rate>=0.50 且中位耗时<=30s。",
+        "workflows": 1183
+      },
+      "reason": "longer_elapsed",
+      "repo_id": 1059472549,
+      "run_id": 29189310525,
+      "score": 0.9980805075747837,
+      "score_status": "scored",
+      "weeks": 59,
+      "workflow_path": ".github/workflows/pr-review-panel.lock.yml"
+    },
+    {
+      "alarms": 1,
+      "archive_status": "no_archive",
+      "attempts": [],
+      "evidence_status": "no_archive",
+      "interval_statuses": {
+        "detected": 1,
+        "low_support": 1
+      },
+      "log_evidence": {
+        "archive_count": 0,
+        "available_at_utc": null,
+        "eligible_lines": null,
+        "evidence_count": 0,
+        "lines": [],
+        "matching_count": 0,
+        "parsed_attempts": null,
+        "positive_signals": [],
+        "status": "no_archive",
+        "visibility_at_score": "unavailable"
+      },
+      "model_ranking": {
+        "exclusion": null,
+        "joint_rank": null,
+        "joint_score": null,
+        "rank_change": null,
+        "split": null,
+        "status": "outside_cohort",
+        "structured_rank": null,
+        "structured_score": null
+      },
+      "prototype": {
+        "id": 2,
+        "name": "高频日常定时较长耗时混合结果任务",
+        "rationale": "日级定时为主、活跃天比例>=0.70、run_count>=60、中位耗时>=180s，且失败率呈混合分布（0.30–0.70）。",
+        "workflows": 1618
+      },
+      "reason": "skipped",
+      "repo_id": 1036865607,
+      "run_id": 16963156550,
+      "score": null,
+      "score_status": "unscored",
+      "weeks": 59,
+      "workflow_path": ".github/workflows/terminal-stylist.lock.yml"
+    },
+    {
+      "alarms": 0,
+      "archive_status": "no_archive",
+      "attempts": [],
+      "evidence_status": "no_archive",
+      "interval_statuses": {
+        "low_support": 1
+      },
+      "log_evidence": {
+        "archive_count": 0,
+        "available_at_utc": null,
+        "eligible_lines": null,
+        "evidence_count": 0,
+        "lines": [],
+        "matching_count": 0,
+        "parsed_attempts": null,
+        "positive_signals": [],
+        "status": "no_archive",
+        "visibility_at_score": "unavailable"
+      },
+      "model_ranking": {
+        "exclusion": null,
+        "joint_rank": null,
+        "joint_score": null,
+        "rank_change": null,
+        "split": null,
+        "status": "outside_cohort",
+        "structured_rank": null,
+        "structured_score": null
+      },
+      "prototype": {
+        "id": -1,
+        "name": "单次运行（观测期仅见1次）",
+        "rationale": "在 2025-08-14 to 2026-09-21 UTC 观测窗口内仅记录到 1 次运行，无运行间隔与节律统计量，单独隔离追踪。",
+        "workflows": 1186
+      },
+      "reason": "insufficient_history",
+      "repo_id": 1054086783,
+      "run_id": 17621116514,
+      "score": null,
+      "score_status": "unscored",
+      "weeks": 59,
+      "workflow_path": ".github/workflows/update-docs.lock.yml"
+    }
+  ],
+  "cluster_batches": {
+    "cluster_engine": "Spark MLlib",
+    "lifecycle": "p05-lifecycle-e3887c19d435a52318f5935171df7e94d0952d16abd7d6ce1b1357d95daab7a6",
+    "lifecycle_upstream_verified": true,
+    "mode": "full",
+    "p01": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb",
+    "p01_artifact_sha256": {
+      "attempt_index.parquet": "6aa3818e854828d19f013e86be9e01216849ba53e12bd23246395ed0e1035c4e",
+      "runs_input.parquet": "9907ba1983f35d6fc36c976a68454f91f79f1735a1914c4a93331ccc9e87ccd2"
+    },
+    "p02": "app-20261202010901-0048_7fbbdb78",
+    "p03": "p03-0655cad6398456fffb1dfb655e7f7cf4594936488710292e65b19ab427928280",
+    "p04": "app-20261202012513-0051",
+    "p06": {
+      "batch_id": "p06-999bf2620dfafede7b859f8e4f9a1bde062d99ab9c9cfa377c0c0e5602c72c13",
+      "feature_groups": {
+        "incomplete_report": [
+          "fp_incomplete_report_count",
+          "fp_incomplete_report_per_100_lines"
+        ],
+        "internal_retry": [
+          "fp_internal_retry_count",
+          "fp_internal_retry_per_100_lines"
+        ],
+        "provider_error": [
+          "fp_provider_error_count",
+          "fp_provider_error_per_100_lines"
+        ],
+        "tool_denial": [
+          "fp_tool_denial_count",
+          "fp_tool_denial_per_100_lines"
+        ]
+      },
+      "log_evidence_sha256": "b2419986d9eb35c892dd1b3ebc698b5f0a7545a5970be972ad69a338193bc097",
+      "manifest_sha256": "2a6329fec80ed16cc5487fa08cf2c647deba8501abe68b5776a9a9ffa7093228",
+      "run_fingerprint_sha256": "cc6c2ca5a46bdfe34a86288c01f9ec29e8b4c63fd0a6f0015e0a267eec6bae02",
+      "source_kind": "course"
+    },
+    "p07": {
+      "batch_id": "p07-65da867d4401bc4f13e95ec1789de109ebb4eb40fe6d827eb31839c5d3bff3a5",
+      "experiment": "paired",
+      "manifest_sha256": "304b3831d2fbf4e289a7db268e3066d5d47641c6528285931fa9223cef37686f",
+      "mode": "full",
+      "model_rows_by_split": {
+        "evaluation": 5622,
+        "train": 4547,
+        "validation": 5436
+      },
+      "p06_batch": "p06-999bf2620dfafede7b859f8e4f9a1bde062d99ab9c9cfa377c0c0e5602c72c13",
+      "source_kind": "course"
+    },
+    "rows": {
+      "attempts": 30427,
+      "clusters": 11396,
+      "intervals": 11044,
+      "profiles": 11396,
+      "runs": 4112526,
+      "scores": 4112526,
+      "weeks": 672364
+    },
+    "scorer_sha256": "b9431a1d00ea5ac6aea7e14eeaffb17749e3794ea8c761298fe5c6f538315d41",
+    "scores": "app-20261202012132-0050"
+  },
+  "independent_human_review": false,
+  "matching_outputs": {
+    "p06": {
+      "attempt_fingerprint.parquet": {
+        "bytes": 989190,
+        "rows": 30427,
+        "sha256": "8bbd5426e36d5f7023cb74c60282d95269ea354f5c674fca66edd12ff8637041"
+      },
+      "log_evidence.parquet": {
+        "bytes": 129550,
+        "rows": 49476,
+        "sha256": "b2419986d9eb35c892dd1b3ebc698b5f0a7545a5970be972ad69a338193bc097"
+      },
+      "run_fingerprint.parquet": {
+        "bytes": 505002,
+        "rows": 30393,
+        "sha256": "cc6c2ca5a46bdfe34a86288c01f9ec29e8b4c63fd0a6f0015e0a267eec6bae02"
+      }
+    },
+    "p07": {
+      "ablations.parquet": {
+        "bytes": 333596,
+        "rows": 22488,
+        "sha256": "317f4cb1da2cc562d33ab9e3ddf3b79d7ab6277716de03bb5f8a7be05af093bf"
+      },
+      "candidates.parquet": {
+        "bytes": 1461031,
+        "rows": 30393,
+        "sha256": "a6f69f12c434dd0b6b84c4f671107eb87bed22930fb977459af4843db9351a92"
+      },
+      "rankings.parquet": {
+        "bytes": 619745,
+        "rows": 15605,
+        "sha256": "a6a20d05e452831d1cfdda479261ba9f02396d1aa379866c76aeabdc652d5e85"
+      }
+    }
+  },
+  "page_checks": [
+    "paired_ranks",
+    "rank_change",
+    "attempt_1_locator_and_excerpt",
+    "no_archive",
+    "no_alarm"
+  ],
+  "reference_batches": {
+    "p06": "p06-53580c30f981fc0b9af18c9d04cf02a7bd223bae5ce3d2c18699df31a9d3e72e",
+    "p07": "p07-04b49f857ad9d02093a6be3e849eeb899890d656f25a606e3756f4fa53dedb80"
+  },
+  "status": "success",
+  "task": [
+    "P08-T01",
+    "P08-T02",
+    "P08-T03"
+  ],
+  "wrong_base_rejected": true
+}

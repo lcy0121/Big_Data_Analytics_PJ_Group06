@@ -1,0 +1,252 @@
+{
+  "task": "P07-T03",
+  "date": "2026-12-04",
+  "reviewer": "Codex",
+  "reviewer_kind": "AI",
+  "human_review_performed": false,
+  "mode": "rank_masked_evidence_review",
+  "review_batch": "p07-review-4658f4508fc6a172d671d34c1c70b70c280cf57dd6c4969c31d63ac2b00acd1d",
+  "reviewer_zip_sha256": "42c2ce83aa578c3f03f36f5a605e5ef4d0ca59a25be4a3826c34d5f2e1b3de95",
+  "before_per_case_unblinding": true,
+  "prior_knowledge": "已知整体 Top-20 重合、组级证据覆盖、盲样未抽中新入榜者及一个盲样外演示例。判读输入仅使用原盲包。",
+  "rubric": {
+    "supported_anomaly": "片段显示超出预期的执行问题，有足够上下文将该运行与例行重试或正常流程区分。",
+    "ordinary_context": "片段提供上下文，可以正面判断为预期内的行为。",
+    "insufficient_evidence": "无定位，或片段不能区分以上两种判断。"
+  },
+  "basis_explanation": {
+    "no_locators": "包中没有可定位的脱敏行，缺少正面和反面证据。",
+    "retry_only": "能确认出现了内部重试。脱敏行没有记录触发原因、允许的重试次数或最后结果，仅凭行数不足以区分执行异常和预期内恢复。",
+    "retry_before_attempt_only": "可见尝试前发生重试，具体前因和结果均已脱敏，无法判定是否超出正常恢复流程。"
+  },
+  "cases": [
+    {
+      "case_id": "B0001",
+      "run_id": 35421958866,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "case_id": "B0002",
+      "run_id": 33232099240,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0003",
+      "run_id": 33942288623,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "B0004",
+      "run_id": 33468387345,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0005",
+      "run_id": 34311191614,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1
+      ]
+    },
+    {
+      "case_id": "B0006",
+      "run_id": 33718342021,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0007",
+      "run_id": 33128211768,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0008",
+      "run_id": 34929217453,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0009",
+      "run_id": 35637446395,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0010",
+      "run_id": 35183426383,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0011",
+      "run_id": 34814352211,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "B0012",
+      "run_id": 33836205168,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "case_id": "B0013",
+      "run_id": 35055657184,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "B0014",
+      "run_id": 34630343719,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0015",
+      "run_id": 33587222745,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0016",
+      "run_id": 34774256893,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_before_attempt_only",
+      "locator_numbers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case_id": "B0017",
+      "run_id": 35448335504,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "B0018",
+      "run_id": 34187354164,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case_id": "B0019",
+      "run_id": 34928383174,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "B0020",
+      "run_id": 34080347350,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "case_id": "B0021",
+      "run_id": 34080347380,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "case_id": "B0022",
+      "run_id": 34737594988,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case_id": "B0023",
+      "run_id": 33719107237,
+      "verdict": "insufficient_evidence",
+      "basis": "no_locators",
+      "locator_numbers": []
+    },
+    {
+      "case_id": "B0024",
+      "run_id": 34186112642,
+      "verdict": "insufficient_evidence",
+      "basis": "retry_only",
+      "locator_numbers": [
+        1
+      ]
+    }
+  ]
+}

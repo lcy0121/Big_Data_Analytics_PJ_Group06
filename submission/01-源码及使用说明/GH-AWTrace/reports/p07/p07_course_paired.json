@@ -1,0 +1,385 @@
+{
+  "batch_id": "p07-04b49f857ad9d02093a6be3e849eeb899890d656f25a606e3756f4fa53dedb80",
+  "blind_package": {
+    "cases": 24,
+    "excerpt_rows": 46,
+    "review_batch": "p07-review-4658f4508fc6a172d671d34c1c70b70c280cf57dd6c4969c31d63ac2b00acd1d",
+    "sha256": "42c2ce83aa578c3f03f36f5a605e5ef4d0ca59a25be4a3826c34d5f2e1b3de95"
+  },
+  "code_sha256": {
+    "cohort.py": "f57ec46ccd3da1f6b254746c2e8093d855c148118f40e1cffa629b51fadb0bd0",
+    "model.py": "0813c6642cfa390b10d86fc06598913b44a5f1e1dc0217bd8f9b46ee5cb5cff3",
+    "pipeline.py": "f10c16fdc9d99dd37c39c25d25ea40db448188f379d623abaec9aa838620645f"
+  },
+  "config": {
+    "asof_clock": "latest cutoff <= created_at_utc",
+    "clock": "score_at_utc",
+    "evaluation_start_utc": "2026-09-01T00:00:00+00:00",
+    "max_samples": 256,
+    "mode": "full",
+    "rank": "descending negative score_samples within split, run_id ascending for ties",
+    "sampling": "all",
+    "seed": 42,
+    "trees": 128,
+    "validation_start_utc": "2026-08-01T00:00:00+00:00",
+    "version": 2
+  },
+  "departures": 14,
+  "environment": {
+    "numpy": "1.26.3",
+    "pyarrow": "25.0.1",
+    "python": "3.12.14",
+    "sklearn": "1.6.1"
+  },
+  "exclusions_by_score_time_split": {
+    "evaluation": {
+      "included": 5622,
+      "no_prior_asof": 2,
+      "p05_insufficient_history": 110,
+      "p06_unparsed": 5002
+    },
+    "train": {
+      "included": 4547,
+      "no_prior_asof": 31,
+      "p05_insufficient_history": 107,
+      "p06_unparsed": 2872
+    },
+    "unassigned": {},
+    "validation": {
+      "included": 5436,
+      "no_prior_asof": 54,
+      "p05_insufficient_history": 256,
+      "p06_unparsed": 6354
+    }
+  },
+  "experiment": "paired",
+  "full_review": {
+    "batch_id": "p07-review-4658f4508fc6a172d671d34c1c70b70c280cf57dd6c4969c31d63ac2b00acd1d",
+    "cases_with_evidence": {
+      "control": 4,
+      "riser": 10
+    },
+    "config": {
+      "max_locators": 12,
+      "min_rise": 10,
+      "sample_size": 12,
+      "seed": 20261202,
+      "top_k": 20
+    },
+    "evidence_sha256": "b2419986d9eb35c892dd1b3ebc698b5f0a7545a5970be972ad69a338193bc097",
+    "formal_acceptance": false,
+    "p06_batch": "p06-53580c30f981fc0b9af18c9d04cf02a7bd223bae5ce3d2c18699df31a9d3e72e",
+    "source_kind": "course",
+    "status": "awaiting_blind_review",
+    "upstream_batch": "p07-04b49f857ad9d02093a6be3e849eeb899890d656f25a606e3756f4fa53dedb80"
+  },
+  "independent_reviewer": null,
+  "inputs": {
+    "asof_sha256": "a63224e044e9d5527be4df306eef5505b72fd4f0ededd738c93b0c7f8a9ab733",
+    "coverage_totals": {
+      "archived_run_ids": 30393,
+      "coverage_rate": 0.007390348413602735,
+      "covered_repos": 92,
+      "covered_runs": 30393,
+      "covered_workflows": 475,
+      "tar_files": 92,
+      "total_repos": 2969,
+      "total_runs": 4112526,
+      "total_workflows": 11396,
+      "zip_members": 30427
+    },
+    "p01_batch": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb",
+    "p01_inputs": {
+      "attempt_index.parquet": "6aa3818e854828d19f013e86be9e01216849ba53e12bd23246395ed0e1035c4e",
+      "runs_input.parquet": "9907ba1983f35d6fc36c976a68454f91f79f1735a1914c4a93331ccc9e87ccd2"
+    },
+    "p02_batch": "app-20261125190005-0027_8644c332",
+    "p03_batch": "p03-76f186f28bf8fb2208a4b1af2faab4df8011073df778eab7bd3f995dee9063b2",
+    "p05_application": "app-20261127011053-0038",
+    "p06": {
+      "batch_id": "p06-53580c30f981fc0b9af18c9d04cf02a7bd223bae5ce3d2c18699df31a9d3e72e",
+      "feature_groups": {
+        "incomplete_report": [
+          "fp_incomplete_report_count",
+          "fp_incomplete_report_per_100_lines"
+        ],
+        "internal_retry": [
+          "fp_internal_retry_count",
+          "fp_internal_retry_per_100_lines"
+        ],
+        "provider_error": [
+          "fp_provider_error_count",
+          "fp_provider_error_per_100_lines"
+        ],
+        "tool_denial": [
+          "fp_tool_denial_count",
+          "fp_tool_denial_per_100_lines"
+        ]
+      },
+      "manifest_sha256": "0a456fc76c881f8adcaa1f84df0973a117e262865eb76139a04b3d860e24ed84",
+      "source_kind": "course",
+      "table_sha256": "cc6c2ca5a46bdfe34a86288c01f9ec29e8b4c63fd0a6f0015e0a267eec6bae02"
+    },
+    "run_scores_sha256": "4bef2723fc12419297292a3a1bc7fd38cee252acdfdbfcf5a5b659f24db7050d"
+  },
+  "mode": "full",
+  "model_rows_by_split": {
+    "evaluation": 5622,
+    "train": 4547,
+    "validation": 5436
+  },
+  "models": {
+    "joint": {
+      "added_columns": [
+        "fp_internal_retry_count",
+        "fp_internal_retry_per_100_lines",
+        "fp_provider_error_count",
+        "fp_provider_error_per_100_lines",
+        "fp_tool_denial_count"
+      ],
+      "design_columns": [
+        "elapsed_score",
+        "retry_score",
+        "n_history",
+        "n_prior_runs",
+        "prior_runs_per_day",
+        "prior_skip_rate",
+        "prior_failure_rate",
+        "prior_retry_rate",
+        "prior_elapsed_median_seconds",
+        "fp_internal_retry_count",
+        "fp_internal_retry_per_100_lines",
+        "fp_provider_error_count",
+        "fp_provider_error_per_100_lines",
+        "fp_tool_denial_count"
+      ],
+      "dropped_affine_duplicate": {
+        "fp_tool_denial_per_100_lines": "fp_tool_denial_count"
+      },
+      "dropped_all_missing": [],
+      "dropped_constant": [
+        "fp_incomplete_report_count",
+        "fp_incomplete_report_per_100_lines"
+      ],
+      "dropped_constant_indicators": [
+        "elapsed_score__missing",
+        "retry_score__missing",
+        "n_history__missing",
+        "n_prior_runs__missing",
+        "prior_runs_per_day__missing",
+        "prior_skip_rate__missing",
+        "prior_failure_rate__missing",
+        "prior_retry_rate__missing",
+        "prior_elapsed_median_seconds__missing",
+        "fp_incomplete_report_count__missing",
+        "fp_incomplete_report_per_100_lines__missing",
+        "fp_internal_retry_count__missing",
+        "fp_internal_retry_per_100_lines__missing",
+        "fp_provider_error_count__missing",
+        "fp_provider_error_per_100_lines__missing",
+        "fp_tool_denial_count__missing",
+        "fp_tool_denial_per_100_lines__missing"
+      ],
+      "features": [
+        "elapsed_score",
+        "retry_score",
+        "n_history",
+        "n_prior_runs",
+        "prior_runs_per_day",
+        "prior_skip_rate",
+        "prior_failure_rate",
+        "prior_retry_rate",
+        "prior_elapsed_median_seconds",
+        "fp_internal_retry_count",
+        "fp_internal_retry_per_100_lines",
+        "fp_provider_error_count",
+        "fp_provider_error_per_100_lines",
+        "fp_tool_denial_count"
+      ],
+      "fit_status": "isolation_forest",
+      "max_samples": 256,
+      "missing_indicators": [],
+      "training_medians": {
+        "elapsed_score": 0.4412308133538506,
+        "fp_incomplete_report_count": 0.0,
+        "fp_incomplete_report_per_100_lines": 0.0,
+        "fp_internal_retry_count": 0.0,
+        "fp_internal_retry_per_100_lines": 0.0,
+        "fp_provider_error_count": 0.0,
+        "fp_provider_error_per_100_lines": 0.0,
+        "fp_tool_denial_count": 0.0,
+        "fp_tool_denial_per_100_lines": 0.0,
+        "n_history": 64.0,
+        "n_prior_runs": 131.0,
+        "prior_elapsed_median_seconds": 138.0,
+        "prior_failure_rate": 0.02631578947368421,
+        "prior_retry_rate": 0.0,
+        "prior_runs_per_day": 2.860688244696203,
+        "prior_skip_rate": 0.0,
+        "retry_score": 0.0
+      },
+      "training_rows": 4547
+    },
+    "structured": {
+      "design_columns": [
+        "elapsed_score",
+        "retry_score",
+        "n_history",
+        "n_prior_runs",
+        "prior_runs_per_day",
+        "prior_skip_rate",
+        "prior_failure_rate",
+        "prior_retry_rate",
+        "prior_elapsed_median_seconds"
+      ],
+      "dropped_affine_duplicate": {},
+      "dropped_all_missing": [],
+      "dropped_constant": [],
+      "dropped_constant_indicators": [
+        "elapsed_score__missing",
+        "retry_score__missing",
+        "n_history__missing",
+        "n_prior_runs__missing",
+        "prior_runs_per_day__missing",
+        "prior_skip_rate__missing",
+        "prior_failure_rate__missing",
+        "prior_retry_rate__missing",
+        "prior_elapsed_median_seconds__missing"
+      ],
+      "features": [
+        "elapsed_score",
+        "retry_score",
+        "n_history",
+        "n_prior_runs",
+        "prior_runs_per_day",
+        "prior_skip_rate",
+        "prior_failure_rate",
+        "prior_retry_rate",
+        "prior_elapsed_median_seconds"
+      ],
+      "fit_status": "isolation_forest",
+      "max_samples": 256,
+      "missing_indicators": [],
+      "training_medians": {
+        "elapsed_score": 0.4412308133538506,
+        "n_history": 64.0,
+        "n_prior_runs": 131.0,
+        "prior_elapsed_median_seconds": 138.0,
+        "prior_failure_rate": 0.02631578947368421,
+        "prior_retry_rate": 0.0,
+        "prior_runs_per_day": 2.860688244696203,
+        "prior_skip_rate": 0.0,
+        "retry_score": 0.0
+      },
+      "training_rows": 4547
+    }
+  },
+  "new_entries": 14,
+  "outputs": {
+    "ablations.parquet": {
+      "bytes": 333596,
+      "rows": 22488,
+      "sha256": "317f4cb1da2cc562d33ab9e3ddf3b79d7ab6277716de03bb5f8a7be05af093bf"
+    },
+    "candidates.parquet": {
+      "bytes": 1461031,
+      "rows": 30393,
+      "sha256": "a6f69f12c434dd0b6b84c4f671107eb87bed22930fb977459af4843db9351a92"
+    },
+    "rankings.parquet": {
+      "bytes": 619745,
+      "rows": 15605,
+      "sha256": "a6a20d05e452831d1cfdda479261ba9f02396d1aa379866c76aeabdc652d5e85"
+    }
+  },
+  "owner": "刘陈昱",
+  "sample_check": {
+    "batch_id": "p07-80bd202672111d8c966ac639b841eed28149ca7061cf3fe0cf9c1535eb79f995",
+    "model_rows_by_split": {
+      "evaluation": 600,
+      "train": 459,
+      "validation": 558
+    },
+    "outputs": {
+      "ablations.parquet": {
+        "bytes": 28934,
+        "rows": 2400,
+        "sha256": "d99607b95876d139d6343e50e6144dcf404385328567a00864f574d331d27d5d"
+      },
+      "candidates.parquet": {
+        "bytes": 204146,
+        "rows": 3127,
+        "sha256": "bc2a81522f56808fd382390b4682506306693dda5b0c14dd875a0fd4e7ffcefb"
+      },
+      "rankings.parquet": {
+        "bytes": 72081,
+        "rows": 1617,
+        "sha256": "2a1b137d127c4a7a50564601dbdef891e9011edc78ee0498466f9f6555cc179a"
+      }
+    },
+    "verified_candidate_rows": 3127
+  },
+  "sampled_new_entries": 0,
+  "status": "success",
+  "supported_additional_anomaly": null,
+  "tasks": [
+    "P07-T01",
+    "P07-T02",
+    "P07-T03"
+  ],
+  "technical_example": {
+    "archive": {
+      "archive_bytes": 87396,
+      "attempt": 1,
+      "repo_id": 1038995802,
+      "run_id": 33615349231,
+      "tar_member": "33615349231/attempt-1.zip",
+      "tar_path": "logs/1038995802.tar"
+    },
+    "first_locator": {
+      "attempt": 1,
+      "labels": [
+        "internal_retry"
+      ],
+      "line_no": 1748,
+      "member": "4_agent.txt",
+      "redacted_excerpt": "Retry attempt [numbers redacted]",
+      "repo_id": 1038995802,
+      "run_id": 33615349231
+    },
+    "joint_rank": 5,
+    "outside_blind_packet": true,
+    "rank_after_removing": {
+      "incomplete_report": 5,
+      "internal_retry": 854,
+      "provider_error": 4,
+      "tool_denial": 3
+    },
+    "reparsed_redacted_rows_equal": 149,
+    "run_id": 33615349231,
+    "selection": "largest rank gain among new joint Top-20 entrants",
+    "split": "evaluation",
+    "structured_rank": 797
+  },
+  "technical_execution": "Codex",
+  "top_k": {
+    "control_population": 3511,
+    "effective_k": 20,
+    "jaccard": 0.17647058823529413,
+    "matched_sample_per_group": 12,
+    "min_rise": 10,
+    "overlap": 6,
+    "overlap_fraction": 0.3,
+    "requested_k": 20,
+    "riser_population": 2046
+  },
+  "universe": {
+    "archived": 30393,
+    "outside_sample": 0,
+    "runs": 4112526,
+    "without_archive": 4082133
+  },
+  "verified_ablation_rows": 22488,
+  "verified_candidate_rows": 30393,
+  "verified_rank_rows": 15605
+}

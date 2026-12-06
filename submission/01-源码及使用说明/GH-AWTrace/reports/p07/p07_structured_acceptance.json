@@ -1,0 +1,167 @@
+{
+  "batch_id": "p07-1c10316016c73b9e50eb11162eae172b5dc469dc9ff9e0c0bbd052a321d2245f",
+  "candidates_by_created_month": {
+    "2026-06": 42,
+    "2026-07": 7587,
+    "2026-08": 12304,
+    "2026-09": 10460
+  },
+  "code_sha256": {
+    "cohort.py": "604663f088d656d65434dc32b0f68f1f9f1d4f1c0d0a985405594a0ee06230d5",
+    "model.py": "0813c6642cfa390b10d86fc06598913b44a5f1e1dc0217bd8f9b46ee5cb5cff3",
+    "pipeline.py": "25576f6e714f240f3e864bc7ff58b200b297fddabed906fd0d65b2a2252a2567"
+  },
+  "config": {
+    "asof_clock": "latest cutoff <= created_at_utc",
+    "clock": "score_at_utc",
+    "evaluation_start_utc": "2026-09-01T00:00:00+00:00",
+    "max_samples": 256,
+    "mode": "full",
+    "rank": "descending negative score_samples within split, run_id ascending for ties",
+    "sampling": "all",
+    "seed": 42,
+    "trees": 128,
+    "validation_start_utc": "2026-08-01T00:00:00+00:00",
+    "version": 2
+  },
+  "environment": {
+    "numpy": "1.26.3",
+    "pyarrow": "25.0.1",
+    "python": "3.12.14",
+    "sklearn": "1.6.1"
+  },
+  "exclusions_by_score_time_split": {
+    "evaluation": {
+      "included": 10624,
+      "no_prior_asof": 2,
+      "p05_insufficient_history": 110
+    },
+    "train": {
+      "included": 7419,
+      "no_prior_asof": 31,
+      "p05_insufficient_history": 107
+    },
+    "unassigned": {},
+    "validation": {
+      "included": 11790,
+      "no_prior_asof": 54,
+      "p05_insufficient_history": 256
+    }
+  },
+  "experiment": "structured_only",
+  "inputs": {
+    "asof_sha256": "a63224e044e9d5527be4df306eef5505b72fd4f0ededd738c93b0c7f8a9ab733",
+    "coverage_totals": {
+      "archived_run_ids": 30393,
+      "coverage_rate": 0.007390348413602735,
+      "covered_repos": 92,
+      "covered_runs": 30393,
+      "covered_workflows": 475,
+      "tar_files": 92,
+      "total_repos": 2969,
+      "total_runs": 4112526,
+      "total_workflows": 11396,
+      "zip_members": 30427
+    },
+    "p01_batch": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb",
+    "p01_inputs": {
+      "attempt_index.parquet": "6aa3818e854828d19f013e86be9e01216849ba53e12bd23246395ed0e1035c4e",
+      "runs_input.parquet": "9907ba1983f35d6fc36c976a68454f91f79f1735a1914c4a93331ccc9e87ccd2"
+    },
+    "p02_batch": "app-20261125190005-0027_8644c332",
+    "p03_batch": "p03-76f186f28bf8fb2208a4b1af2faab4df8011073df778eab7bd3f995dee9063b2",
+    "p05_application": "app-20261127011053-0038",
+    "p06": null,
+    "run_scores_sha256": "4bef2723fc12419297292a3a1bc7fd38cee252acdfdbfcf5a5b659f24db7050d"
+  },
+  "mode": "full",
+  "model_rows_by_split": {
+    "evaluation": 10624,
+    "train": 7419,
+    "validation": 11790
+  },
+  "models": {
+    "structured": {
+      "design_columns": [
+        "elapsed_score",
+        "retry_score",
+        "n_history",
+        "n_prior_runs",
+        "prior_runs_per_day",
+        "prior_skip_rate",
+        "prior_failure_rate",
+        "prior_failure_rate__missing",
+        "prior_retry_rate",
+        "prior_elapsed_median_seconds"
+      ],
+      "dropped_affine_duplicate": {},
+      "dropped_all_missing": [],
+      "dropped_constant": [],
+      "dropped_constant_indicators": [
+        "elapsed_score__missing",
+        "retry_score__missing",
+        "n_history__missing",
+        "n_prior_runs__missing",
+        "prior_runs_per_day__missing",
+        "prior_skip_rate__missing",
+        "prior_retry_rate__missing",
+        "prior_elapsed_median_seconds__missing"
+      ],
+      "features": [
+        "elapsed_score",
+        "retry_score",
+        "n_history",
+        "n_prior_runs",
+        "prior_runs_per_day",
+        "prior_skip_rate",
+        "prior_failure_rate",
+        "prior_retry_rate",
+        "prior_elapsed_median_seconds"
+      ],
+      "fit_status": "isolation_forest",
+      "max_samples": 256,
+      "missing_indicators": [
+        "prior_failure_rate"
+      ],
+      "training_medians": {
+        "elapsed_score": 0.4352983426015606,
+        "n_history": 64.0,
+        "n_prior_runs": 177.0,
+        "prior_elapsed_median_seconds": 134.0,
+        "prior_failure_rate": 0.056179775280898875,
+        "prior_retry_rate": 0.0,
+        "prior_runs_per_day": 2.8116835866668923,
+        "prior_skip_rate": 0.0,
+        "retry_score": 0.0
+      },
+      "training_rows": 7419
+    }
+  },
+  "outputs": {
+    "ablations.parquet": {
+      "bytes": 1133,
+      "rows": 0,
+      "sha256": "81fbbf990fee098b1b91808e7beffd7ccf54116819c4b189152adf4b15b64f97"
+    },
+    "candidates.parquet": {
+      "bytes": 1182220,
+      "rows": 30393,
+      "sha256": "0d5778e8abcaa1b41efe3e4c7427123a7d9ba5b1e3ee6dd82bb20fcacf89df25"
+    },
+    "rankings.parquet": {
+      "bytes": 857521,
+      "rows": 29833,
+      "sha256": "0928dc31c7be13ee991d965a8b2d52a973e4cca7d7386ab48cbd20b9a644d187"
+    }
+  },
+  "status": "success",
+  "universe": {
+    "archived": 30393,
+    "outside_sample": 0,
+    "runs": 4112526,
+    "without_archive": 4082133
+  },
+  "verified_ablation_rows": 0,
+  "verified_candidate_rows": 30393,
+  "verified_rank_rows": 29833
+}

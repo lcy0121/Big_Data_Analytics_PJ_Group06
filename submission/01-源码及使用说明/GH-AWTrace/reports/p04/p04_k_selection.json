@@ -1,0 +1,434 @@
+{
+  "application_id": "app-20261128094503-0046",
+  "engine": "spark2_jvm_mllib",
+  "multi_run_workflows": 10210,
+  "p03_batch_id": "p03-76f186f28bf8fb2208a4b1af2faab4df8011073df778eab7bd3f995dee9063b2",
+  "primary_seed": 42,
+  "runs": [
+    {
+      "cluster_sizes_sorted": [
+        5101,
+        1929,
+        1837,
+        1343
+      ],
+      "inertia": 58995.23541505241,
+      "k": 4,
+      "max_cluster_share": 0.49960822722820764,
+      "min_cluster_size": 1343,
+      "seed": 42,
+      "silhouette": 0.23134223147126026,
+      "size_entropy_bits": 1.7845432048318504
+    },
+    {
+      "cluster_sizes_sorted": [
+        4102,
+        2777,
+        1987,
+        1344
+      ],
+      "inertia": 59343.2210884634,
+      "k": 4,
+      "max_cluster_share": 0.4017629774730656,
+      "min_cluster_size": 1344,
+      "seed": 102,
+      "silhouette": 0.19516511759544397,
+      "size_entropy_bits": 1.8840787445642788
+    },
+    {
+      "cluster_sizes_sorted": [
+        4103,
+        2777,
+        1986,
+        1344
+      ],
+      "inertia": 59343.22466579738,
+      "k": 4,
+      "max_cluster_share": 0.4018609206660137,
+      "min_cluster_size": 1344,
+      "seed": 202,
+      "silhouette": 0.19517271388718646,
+      "size_entropy_bits": 1.883976269093958
+    },
+    {
+      "cluster_sizes_sorted": [
+        3808,
+        1799,
+        1769,
+        1698,
+        1136
+      ],
+      "inertia": 53810.57410948171,
+      "k": 5,
+      "max_cluster_share": 0.37296767874632714,
+      "min_cluster_size": 1136,
+      "seed": 42,
+      "silhouette": 0.2115463779910226,
+      "size_entropy_bits": 2.193085295491132
+    },
+    {
+      "cluster_sizes_sorted": [
+        3134,
+        2727,
+        1908,
+        1286,
+        1155
+      ],
+      "inertia": 53505.35440610715,
+      "k": 5,
+      "max_cluster_share": 0.3069539666993144,
+      "min_cluster_size": 1155,
+      "seed": 102,
+      "silhouette": 0.1988356441667699,
+      "size_entropy_bits": 2.2160792523710704
+    },
+    {
+      "cluster_sizes_sorted": [
+        3169,
+        2892,
+        1843,
+        1169,
+        1137
+      ],
+      "inertia": 53462.023323249465,
+      "k": 5,
+      "max_cluster_share": 0.31038197845249754,
+      "min_cluster_size": 1137,
+      "seed": 202,
+      "silhouette": 0.20181734479743124,
+      "size_entropy_bits": 2.195825964066307
+    },
+    {
+      "cluster_sizes_sorted": [
+        3272,
+        1720,
+        1618,
+        1374,
+        1183,
+        1043
+      ],
+      "inertia": 48738.14659958835,
+      "k": 6,
+      "max_cluster_share": 0.3204701273261508,
+      "min_cluster_size": 1043,
+      "seed": 42,
+      "silhouette": 0.23167813577328306,
+      "size_entropy_bits": 2.466049198328226
+    },
+    {
+      "cluster_sizes_sorted": [
+        3271,
+        1722,
+        1615,
+        1381,
+        1178,
+        1043
+      ],
+      "inertia": 48738.18712980668,
+      "k": 6,
+      "max_cluster_share": 0.32037218413320273,
+      "min_cluster_size": 1043,
+      "seed": 102,
+      "silhouette": 0.23160239522068848,
+      "size_entropy_bits": 2.4660672891788096
+    },
+    {
+      "cluster_sizes_sorted": [
+        3066,
+        2648,
+        1785,
+        1124,
+        876,
+        711
+      ],
+      "inertia": 49266.29926572686,
+      "k": 6,
+      "max_cluster_share": 0.30029382957884426,
+      "min_cluster_size": 711,
+      "seed": 202,
+      "silhouette": 0.20570712760540333,
+      "size_entropy_bits": 2.3881075449056572
+    },
+    {
+      "cluster_sizes_sorted": [
+        2051,
+        1694,
+        1654,
+        1367,
+        1349,
+        1094,
+        1001
+      ],
+      "inertia": 45683.38784651657,
+      "k": 7,
+      "max_cluster_share": 0.2008814887365328,
+      "min_cluster_size": 1001,
+      "seed": 42,
+      "silhouette": 0.21436041144189047,
+      "size_entropy_bits": 2.768481560721795
+    },
+    {
+      "cluster_sizes_sorted": [
+        3113,
+        1652,
+        1558,
+        1315,
+        1008,
+        854,
+        710
+      ],
+      "inertia": 44785.66797535932,
+      "k": 7,
+      "max_cluster_share": 0.3048971596474045,
+      "min_cluster_size": 710,
+      "seed": 102,
+      "silhouette": 0.23859808051929982,
+      "size_entropy_bits": 2.6389902754226577
+    },
+    {
+      "cluster_sizes_sorted": [
+        3113,
+        1651,
+        1558,
+        1315,
+        1008,
+        855,
+        710
+      ],
+      "inertia": 44785.66737450579,
+      "k": 7,
+      "max_cluster_share": 0.3048971596474045,
+      "min_cluster_size": 710,
+      "seed": 202,
+      "silhouette": 0.2385924148796873,
+      "size_entropy_bits": 2.639083382634499
+    },
+    {
+      "cluster_sizes_sorted": [
+        2963,
+        1626,
+        1365,
+        1149,
+        1032,
+        968,
+        723,
+        384
+      ],
+      "inertia": 42001.49266871302,
+      "k": 8,
+      "max_cluster_share": 0.290205680705191,
+      "min_cluster_size": 384,
+      "seed": 42,
+      "silhouette": 0.2478793804185386,
+      "size_entropy_bits": 2.787810597273421
+    },
+    {
+      "cluster_sizes_sorted": [
+        2973,
+        1621,
+        1365,
+        1148,
+        1011,
+        968,
+        723,
+        401
+      ],
+      "inertia": 42002.60657600248,
+      "k": 8,
+      "max_cluster_share": 0.2911851126346719,
+      "min_cluster_size": 401,
+      "seed": 102,
+      "silhouette": 0.24783695434117112,
+      "size_entropy_bits": 2.788945096817687
+    },
+    {
+      "cluster_sizes_sorted": [
+        3038,
+        1604,
+        1512,
+        1315,
+        1002,
+        768,
+        586,
+        385
+      ],
+      "inertia": 42000.69275933592,
+      "k": 8,
+      "max_cluster_share": 0.29755142017629777,
+      "min_cluster_size": 385,
+      "seed": 202,
+      "silhouette": 0.245742023123137,
+      "size_entropy_bits": 2.7531386685608936
+    }
+  ],
+  "selected_k": 6,
+  "single_run_workflows": 1186,
+  "spark_version": "2.0.0",
+  "summary_by_k": [
+    {
+      "cross_seed_ari_mean": 0.8047956588537838,
+      "cross_seed_ari_min": 0.7072122375541959,
+      "inertia_mean": 59227.227056437725,
+      "k": 4,
+      "max_cluster_share_across_seeds": 0.49960822722820764,
+      "min_cluster_size_across_seeds": 1343,
+      "pairwise_ari": [
+        {
+          "ari": 0.7075831065329419,
+          "seed_a": 42,
+          "seed_b": 102
+        },
+        {
+          "ari": 0.7072122375541959,
+          "seed_a": 42,
+          "seed_b": 202
+        },
+        {
+          "ari": 0.9995916324742133,
+          "seed_a": 102,
+          "seed_b": 202
+        }
+      ],
+      "seeds": [
+        42,
+        102,
+        202
+      ],
+      "silhouette_max": 0.23134223147126026,
+      "silhouette_mean": 0.2072266876512969,
+      "silhouette_min": 0.19516511759544397
+    },
+    {
+      "cross_seed_ari_mean": 0.564443898553879,
+      "cross_seed_ari_min": 0.3876299922355973,
+      "inertia_mean": 53592.65061294611,
+      "k": 5,
+      "max_cluster_share_across_seeds": 0.37296767874632714,
+      "min_cluster_size_across_seeds": 1136,
+      "pairwise_ari": [
+        {
+          "ari": 0.3876299922355973,
+          "seed_a": 42,
+          "seed_b": 102
+        },
+        {
+          "ari": 0.4085874322604989,
+          "seed_a": 42,
+          "seed_b": 202
+        },
+        {
+          "ari": 0.8971142711655405,
+          "seed_a": 102,
+          "seed_b": 202
+        }
+      ],
+      "seeds": [
+        42,
+        102,
+        202
+      ],
+      "silhouette_max": 0.2115463779910226,
+      "silhouette_mean": 0.20406645565174122,
+      "silhouette_min": 0.1988356441667699
+    },
+    {
+      "cross_seed_ari_mean": 0.6557007036956871,
+      "cross_seed_ari_min": 0.4847113703283568,
+      "inertia_mean": 48914.21099837396,
+      "k": 6,
+      "max_cluster_share_across_seeds": 0.3204701273261508,
+      "min_cluster_size_across_seeds": 711,
+      "pairwise_ari": [
+        {
+          "ari": 0.9955774650843491,
+          "seed_a": 42,
+          "seed_b": 102
+        },
+        {
+          "ari": 0.4868132756743555,
+          "seed_a": 42,
+          "seed_b": 202
+        },
+        {
+          "ari": 0.4847113703283568,
+          "seed_a": 102,
+          "seed_b": 202
+        }
+      ],
+      "seeds": [
+        42,
+        102,
+        202
+      ],
+      "silhouette_max": 0.23167813577328306,
+      "silhouette_mean": 0.2229958861997916,
+      "silhouette_min": 0.20570712760540333
+    },
+    {
+      "cross_seed_ari_mean": 0.7716765156638622,
+      "cross_seed_ari_min": 0.6575150163175625,
+      "inertia_mean": 45084.907732127234,
+      "k": 7,
+      "max_cluster_share_across_seeds": 0.3048971596474045,
+      "min_cluster_size_across_seeds": 710,
+      "pairwise_ari": [
+        {
+          "ari": 0.657676995630892,
+          "seed_a": 42,
+          "seed_b": 102
+        },
+        {
+          "ari": 0.6575150163175625,
+          "seed_a": 42,
+          "seed_b": 202
+        },
+        {
+          "ari": 0.9998375350431323,
+          "seed_a": 102,
+          "seed_b": 202
+        }
+      ],
+      "seeds": [
+        42,
+        102,
+        202
+      ],
+      "silhouette_max": 0.23859808051929982,
+      "silhouette_mean": 0.2305169689469592,
+      "silhouette_min": 0.21436041144189047
+    },
+    {
+      "cross_seed_ari_mean": 0.9139384717353396,
+      "cross_seed_ari_min": 0.8735918579681883,
+      "inertia_mean": 42001.59733468381,
+      "k": 8,
+      "max_cluster_share_across_seeds": 0.29755142017629777,
+      "min_cluster_size_across_seeds": 384,
+      "pairwise_ari": [
+        {
+          "ari": 0.9923255110516662,
+          "seed_a": 42,
+          "seed_b": 102
+        },
+        {
+          "ari": 0.8735918579681883,
+          "seed_a": 42,
+          "seed_b": 202
+        },
+        {
+          "ari": 0.8758980461861645,
+          "seed_a": 102,
+          "seed_b": 202
+        }
+      ],
+      "seeds": [
+        42,
+        102,
+        202
+      ],
+      "silhouette_max": 0.2478793804185386,
+      "silhouette_mean": 0.24715278596094892,
+      "silhouette_min": 0.245742023123137
+    }
+  ]
+}

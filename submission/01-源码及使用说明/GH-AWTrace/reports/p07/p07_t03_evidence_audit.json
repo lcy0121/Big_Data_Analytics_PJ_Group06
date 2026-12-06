@@ -1,0 +1,573 @@
+{
+  "evaluation_top_k": 20,
+  "frozen_decisions_sha256": "f246645037323177cb2846da7bdca495376c2e2e6028f2d6e4af57f1ef4bb917",
+  "ground_truth_available": false,
+  "human_blind_acceptance": false,
+  "human_review_performed": false,
+  "jaccard": 0.17647058823529413,
+  "masked_sample": {
+    "by_group": {
+      "control": {
+        "insufficient_evidence": 12,
+        "ordinary_context": 0,
+        "supported_anomaly": 0
+      },
+      "riser": {
+        "insufficient_evidence": 12,
+        "ordinary_context": 0,
+        "supported_anomaly": 0
+      }
+    },
+    "cases_with_evidence": {
+      "control": 4,
+      "riser": 10
+    },
+    "sampled_entrants": 0
+  },
+  "model_batch": "p07-04b49f857ad9d02093a6be3e849eeb899890d656f25a606e3756f4fa53dedb80",
+  "overlap": 6,
+  "p06_batch": "p06-53580c30f981fc0b9af18c9d04cf02a7bd223bae5ce3d2c18699df31a9d3e72e",
+  "post_ranking_audit": {
+    "outside_top_k_without_internal_retry": 13,
+    "platform_conclusions": {
+      "failure": 9,
+      "success": 5
+    },
+    "prior_reference": "earlier paired runs of the same repository and exact workflow path scored before the entrant started",
+    "rank_drops_without_internal_retry": 14,
+    "redacted_lines": 597,
+    "runs": [
+      {
+        "ablation_ranks": {
+          "incomplete_report": 1,
+          "internal_retry": 20,
+          "provider_error": 1,
+          "tool_denial": 1
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1680,
+          "member": "4_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 34310517862,
+          "tar_member": "34310517862/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 1,
+        "prior_at_or_above_current": 0,
+        "prior_eligible_runs": 1,
+        "prior_retry_maximum": 0,
+        "prior_retry_median": 0,
+        "rank_gain": 67,
+        "redacted_lines": 149,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 34310517862,
+        "signal_lines": {
+          "internal_retry": 149
+        },
+        "structured_rank": 68,
+        "workflow_path": ".github/workflows/smoke-crush.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 2,
+          "internal_retry": 39,
+          "provider_error": 2,
+          "tool_denial": 2
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1647,
+          "member": "4_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 34309572287,
+          "tar_member": "34309572287/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 2,
+        "prior_at_or_above_current": null,
+        "prior_eligible_runs": 0,
+        "prior_retry_maximum": null,
+        "prior_retry_median": null,
+        "rank_gain": 80,
+        "redacted_lines": 149,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 34309572287,
+        "signal_lines": {
+          "internal_retry": 149
+        },
+        "structured_rank": 82,
+        "workflow_path": ".github/workflows/smoke-goose.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 3,
+          "internal_retry": 48,
+          "provider_error": 3,
+          "tool_denial": 5
+        },
+        "conclusion": "success",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1289,
+          "member": "2_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1054829197,
+          "run_id": 34310048225,
+          "tar_member": "34310048225/attempt-1.zip",
+          "tar_path": "logs/1054829197.tar"
+        },
+        "joint_rank": 3,
+        "prior_at_or_above_current": 0,
+        "prior_eligible_runs": 108,
+        "prior_retry_maximum": 11,
+        "prior_retry_median": 0.0,
+        "rank_gain": 49,
+        "redacted_lines": 17,
+        "repo_id": 1054829197,
+        "run_attempts": 1,
+        "run_id": 34310048225,
+        "signal_lines": {
+          "internal_retry": 17
+        },
+        "structured_rank": 52,
+        "workflow_path": ".github/workflows/test-copilot-push-to-pull-request-branch-using-slash-command.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 4,
+          "internal_retry": 221,
+          "provider_error": 11,
+          "tool_denial": 7
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1805,
+          "member": "5_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 33712934869,
+          "tar_member": "33712934869/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 4,
+        "prior_at_or_above_current": 0,
+        "prior_eligible_runs": 11,
+        "prior_retry_maximum": 10,
+        "prior_retry_median": 0,
+        "rank_gain": 145,
+        "redacted_lines": 22,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 33712934869,
+        "signal_lines": {
+          "internal_retry": 22
+        },
+        "structured_rank": 149,
+        "workflow_path": ".github/workflows/smoke-copilot-sub-agents.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 5,
+          "internal_retry": 854,
+          "provider_error": 4,
+          "tool_denial": 3
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1748,
+          "member": "4_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 33615349231,
+          "tar_member": "33615349231/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 5,
+        "prior_at_or_above_current": null,
+        "prior_eligible_runs": 0,
+        "prior_retry_maximum": null,
+        "prior_retry_median": null,
+        "rank_gain": 792,
+        "redacted_lines": 149,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 33615349231,
+        "signal_lines": {
+          "internal_retry": 149
+        },
+        "structured_rank": 797,
+        "workflow_path": ".github/workflows/github-remote-mcp-auth-test.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 6,
+          "internal_retry": 257,
+          "provider_error": 5,
+          "tool_denial": 4
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 841,
+          "member": "3_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038800581,
+          "run_id": 33810299141,
+          "tar_member": "33810299141/attempt-1.zip",
+          "tar_path": "logs/1038800581.tar"
+        },
+        "joint_rank": 6,
+        "prior_at_or_above_current": 0,
+        "prior_eligible_runs": 3,
+        "prior_retry_maximum": 0,
+        "prior_retry_median": 0,
+        "rank_gain": 305,
+        "redacted_lines": 30,
+        "repo_id": 1038800581,
+        "run_attempts": 1,
+        "run_id": 33810299141,
+        "signal_lines": {
+          "internal_retry": 30
+        },
+        "structured_rank": 311,
+        "workflow_path": ".github/workflows/duplicate-resource-detector.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 7,
+          "internal_retry": 35,
+          "provider_error": 7,
+          "tool_denial": 9
+        },
+        "conclusion": "success",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1286,
+          "member": "2_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1054829197,
+          "run_id": 35489180174,
+          "tar_member": "35489180174/attempt-1.zip",
+          "tar_path": "logs/1054829197.tar"
+        },
+        "joint_rank": 7,
+        "prior_at_or_above_current": 3,
+        "prior_eligible_runs": 143,
+        "prior_retry_maximum": 17,
+        "prior_retry_median": 0,
+        "rank_gain": 96,
+        "redacted_lines": 11,
+        "repo_id": 1054829197,
+        "run_attempts": 1,
+        "run_id": 35489180174,
+        "signal_lines": {
+          "internal_retry": 11
+        },
+        "structured_rank": 103,
+        "workflow_path": ".github/workflows/test-copilot-push-to-pull-request-branch-using-slash-command.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 9,
+          "internal_retry": 150,
+          "provider_error": 9,
+          "tool_denial": 6
+        },
+        "conclusion": "success",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1342,
+          "member": "2_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1054829197,
+          "run_id": 34805043228,
+          "tar_member": "34805043228/attempt-1.zip",
+          "tar_path": "logs/1054829197.tar"
+        },
+        "joint_rank": 9,
+        "prior_at_or_above_current": 0,
+        "prior_eligible_runs": 121,
+        "prior_retry_maximum": 13,
+        "prior_retry_median": 0,
+        "rank_gain": 170,
+        "redacted_lines": 15,
+        "repo_id": 1054829197,
+        "run_attempts": 1,
+        "run_id": 34805043228,
+        "signal_lines": {
+          "internal_retry": 15
+        },
+        "structured_rank": 179,
+        "workflow_path": ".github/workflows/test-copilot-submit-pull-request-review.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 10,
+          "internal_retry": 83,
+          "provider_error": 24,
+          "tool_denial": 16
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 4816,
+          "member": "5_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 33859803035,
+          "tar_member": "33859803035/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 10,
+        "prior_at_or_above_current": 0,
+        "prior_eligible_runs": 6,
+        "prior_retry_maximum": 4,
+        "prior_retry_median": 2.5,
+        "rank_gain": 64,
+        "redacted_lines": 9,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 33859803035,
+        "signal_lines": {
+          "internal_retry": 9
+        },
+        "structured_rank": 74,
+        "workflow_path": ".github/workflows/daily-squid-image-scan.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 11,
+          "internal_retry": 138,
+          "provider_error": 8,
+          "tool_denial": 8
+        },
+        "conclusion": "success",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1287,
+          "member": "2_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1054829197,
+          "run_id": 35421959097,
+          "tar_member": "35421959097/attempt-1.zip",
+          "tar_path": "logs/1054829197.tar"
+        },
+        "joint_rank": 11,
+        "prior_at_or_above_current": 1,
+        "prior_eligible_runs": 140,
+        "prior_retry_maximum": 17,
+        "prior_retry_median": 0.0,
+        "rank_gain": 127,
+        "redacted_lines": 13,
+        "repo_id": 1054829197,
+        "run_attempts": 1,
+        "run_id": 35421959097,
+        "signal_lines": {
+          "internal_retry": 13
+        },
+        "structured_rank": 138,
+        "workflow_path": ".github/workflows/test-copilot-push-to-pull-request-branch-using-slash-command.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 12,
+          "internal_retry": 66,
+          "provider_error": 28,
+          "tool_denial": 25
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 5876,
+          "member": "5_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 33809508498,
+          "tar_member": "33809508498/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 12,
+        "prior_at_or_above_current": 3,
+        "prior_eligible_runs": 7,
+        "prior_retry_maximum": 12,
+        "prior_retry_median": 6,
+        "rank_gain": 22,
+        "redacted_lines": 7,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 33809508498,
+        "signal_lines": {
+          "internal_retry": 7
+        },
+        "structured_rank": 34,
+        "workflow_path": ".github/workflows/daily-graft-intelligence.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 14,
+          "internal_retry": 67,
+          "provider_error": 29,
+          "tool_denial": 21
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 5859,
+          "member": "5_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 33563100586,
+          "tar_member": "33563100586/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 14,
+        "prior_at_or_above_current": 3,
+        "prior_eligible_runs": 7,
+        "prior_retry_maximum": 12,
+        "prior_retry_median": 6,
+        "rank_gain": 19,
+        "redacted_lines": 7,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 33563100586,
+        "signal_lines": {
+          "internal_retry": 7
+        },
+        "structured_rank": 33,
+        "workflow_path": ".github/workflows/daily-graft-intelligence.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 16,
+          "internal_retry": 93,
+          "provider_error": 59,
+          "tool_denial": 48
+        },
+        "conclusion": "failure",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 6012,
+          "member": "5_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1038995802,
+          "run_id": 34720025947,
+          "tar_member": "34720025947/attempt-1.zip",
+          "tar_path": "logs/1038995802.tar"
+        },
+        "joint_rank": 16,
+        "prior_at_or_above_current": 2,
+        "prior_eligible_runs": 8,
+        "prior_retry_maximum": 12,
+        "prior_retry_median": 3.5,
+        "rank_gain": 82,
+        "redacted_lines": 9,
+        "repo_id": 1038995802,
+        "run_attempts": 1,
+        "run_id": 34720025947,
+        "signal_lines": {
+          "internal_retry": 9
+        },
+        "structured_rank": 98,
+        "workflow_path": ".github/workflows/daily-graft-intelligence.lock.yml"
+      },
+      {
+        "ablation_ranks": {
+          "incomplete_report": 18,
+          "internal_retry": 106,
+          "provider_error": 10,
+          "tool_denial": 13
+        },
+        "conclusion": "success",
+        "first_locator": {
+          "attempt": 1,
+          "labels": [
+            "internal_retry"
+          ],
+          "line_no": 1286,
+          "member": "2_agent.txt",
+          "redacted_excerpt": "Retry attempt [numbers redacted]",
+          "repo_id": 1054829197,
+          "run_id": 34814767394,
+          "tar_member": "34814767394/attempt-1.zip",
+          "tar_path": "logs/1054829197.tar"
+        },
+        "joint_rank": 18,
+        "prior_at_or_above_current": 3,
+        "prior_eligible_runs": 124,
+        "prior_retry_maximum": 17,
+        "prior_retry_median": 0.0,
+        "rank_gain": 96,
+        "redacted_lines": 10,
+        "repo_id": 1054829197,
+        "run_attempts": 1,
+        "run_id": 34814767394,
+        "signal_lines": {
+          "internal_retry": 10
+        },
+        "structured_rank": 114,
+        "workflow_path": ".github/workflows/test-copilot-push-to-pull-request-branch-using-slash-command.lock.yml"
+      }
+    ],
+    "selection": "all joint evaluation Top-K entrants outside the structured Top-K"
+  },
+  "report_author": "刘陈昱",
+  "review_batch": "p07-review-4658f4508fc6a172d671d34c1c70b70c280cf57dd6c4969c31d63ac2b00acd1d",
+  "reviewer": "Codex",
+  "reviewer_kind": "AI",
+  "scope": "Masked AI assessments use redacted excerpts only. The separate entrant audit is descriptive, uses unmasked ranks and platform outcomes, and does not establish anomaly ground truth.",
+  "split_counts": {
+    "evaluation": 5622,
+    "train": 4547,
+    "validation": 5436
+  },
+  "status": "completed_ai_evidence_review",
+  "task": "P07-T03"
+}

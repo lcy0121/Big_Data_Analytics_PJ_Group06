@@ -1,0 +1,96 @@
+{
+  "task": "P08-T02",
+  "status": "success",
+  "duckdb_version": "2.0.1",
+  "sources": {
+    "mode": "sample",
+    "p01": "sample-e466dc7bcf8b7e93f942e5a31934cded20a57bc14df25eba0940d3234a37bed5",
+    "p03": "p03-313ce082d8a775255cde81e77577c7809326b609c331e5d8ed33d87f4c649f59",
+    "p04": "p04-local-c9809d80e070",
+    "cluster_engine": "scikit-learn",
+    "p02": "app-20261125190005-0027_8644c332",
+    "scores": "app-20261127010935-0037",
+    "p01_artifact_sha256": {
+      "runs_input.parquet": "848278eb7dde82224db54c507a2f9c0698ca62bc972ad522bfc808498f923329"
+    },
+    "scorer_sha256": "b9431a1d00ea5ac6aea7e14eeaffb17749e3794ea8c761298fe5c6f538315d41",
+    "lifecycle": "p05-lifecycle-0372f24e946c250f2466ad7ca07277210637f057fdf950d28e78b29383ce7875",
+    "lifecycle_upstream_verified": false,
+    "rows": {
+      "runs": 747,
+      "attempts": 294,
+      "profiles": 17,
+      "weeks": 1003,
+      "intervals": 22,
+      "clusters": 17,
+      "scores": 747
+    }
+  },
+  "cases": [
+    {
+      "run_id": 29189310525,
+      "repo_id": 1059472549,
+      "workflow_path": ".github/workflows/pr-review-panel.lock.yml",
+      "prototype": {
+        "id": -1,
+        "name": "单次运行（观测期仅见1次）",
+        "workflows": 5,
+        "rationale": "在 2025-08-14 to 2026-09-21 UTC 观测窗口内仅记录到 1 次运行，无运行间隔与节律统计量，单独隔离追踪。"
+      },
+      "weeks": 59,
+      "alarms": 0,
+      "interval_statuses": {},
+      "score": 0.9980805075747837,
+      "score_status": "scored",
+      "reason": "longer_elapsed",
+      "archive_status": "indexed",
+      "evidence_status": "awaiting_p06",
+      "attempts": [
+        {
+          "attempt": 1,
+          "tar_path": "logs/1059472549.tar",
+          "tar_member": "29189310525/attempt-1.zip",
+          "archive_bytes": 125894
+        },
+        {
+          "attempt": 2,
+          "tar_path": "logs/1059472549.tar",
+          "tar_member": "29189310525/attempt-2.zip",
+          "archive_bytes": 88144
+        },
+        {
+          "attempt": 3,
+          "tar_path": "logs/1059472549.tar",
+          "tar_member": "29189310525/attempt-3.zip",
+          "archive_bytes": 88136
+        },
+        {
+          "attempt": 4,
+          "tar_path": "logs/1059472549.tar",
+          "tar_member": "29189310525/attempt-4.zip",
+          "archive_bytes": 125866
+        }
+      ]
+    },
+    {
+      "run_id": 16963156550,
+      "repo_id": 1036865607,
+      "workflow_path": ".github/workflows/terminal-stylist.lock.yml",
+      "prototype": {
+        "id": -1,
+        "name": "单次运行（观测期仅见1次）",
+        "workflows": 5,
+        "rationale": "在 2025-08-14 to 2026-09-21 UTC 观测窗口内仅记录到 1 次运行，无运行间隔与节律统计量，单独隔离追踪。"
+      },
+      "weeks": 59,
+      "alarms": 0,
+      "interval_statuses": {},
+      "score": null,
+      "score_status": "unscored",
+      "reason": "skipped",
+      "archive_status": "no_archive",
+      "evidence_status": "no_archive",
+      "attempts": []
+    }
+  ]
+}

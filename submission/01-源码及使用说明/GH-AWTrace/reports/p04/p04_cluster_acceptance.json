@@ -1,0 +1,60 @@
+{
+  "canonical_cluster_sizes": {
+    "0": 3272,
+    "1": 1720,
+    "2": 1618,
+    "3": 1374,
+    "4": 1183,
+    "5": 1043
+  },
+  "canonical_vs_raw_primary_ari": 1.0,
+  "cross_engine": {
+    "local_batch_id": "p04-local-63379827388a",
+    "selected_k": 6,
+    "sklearn_cross_seed_ari_mean": 0.9963745415791717,
+    "sklearn_silhouette_mean": 0.2315992040897142,
+    "spark2_vs_sklearn_ari": 0.9948070194547315
+  },
+  "key_differences": 0,
+  "max_distance_diff": 1.5835333044833533e-11,
+  "max_margin_diff": 1.4354073485378649e-11,
+  "max_ratio_diff": 6.661005080843552e-12,
+  "max_standardized_feature_diff": 1.8355983399942488e-11,
+  "multi_run_workflows": 10210,
+  "observation_window_utc": "2025-08-14 to 2026-09-21 UTC",
+  "output_uri": "hdfs://10.176.62.230:9000/data/ghawtrace/group06-p04-20261128/full/p04-app-20261128094503-0046-04d83a2a84d4",
+  "p03_batch_id": "p03-76f186f28bf8fb2208a4b1af2faab4df8011073df778eab7bd3f995dee9063b2",
+  "p03_profile_sha256": "885f0a652cce6c5effe25ff4f7b91e5ed141a3a127d215f09df0a1ea9d33231e",
+  "partitions": 24,
+  "primary_seed": 42,
+  "repeat_run": {
+    "application_id": "app-20261128095355-0047",
+    "ari_vs_primary": 0.9896305633636502,
+    "exact_canonical_matches": 10165,
+    "exact_match_rate": 0.9955925563173359,
+    "output_uri": "hdfs://10.176.62.230:9000/data/ghawtrace/group06-p04-20261128/repeat/p04-app-20261128095355-0047-18aabb4df93c",
+    "partitions": 17,
+    "worker_rows": {
+      "node2": 2023,
+      "node3": 6434,
+      "node4": 2939
+    }
+  },
+  "rows": 11396,
+  "selected_k": 6,
+  "selected_k_cross_seed_ari_mean": 0.6557007036956871,
+  "selected_k_cross_seed_ari_min": 0.4847113703283568,
+  "selected_k_silhouette_mean": 0.2229958861997916,
+  "single_run_set_exact_match": true,
+  "single_run_workflows": 1186,
+  "spark_application_id": "app-20261128094503-0046",
+  "spark_master": "spark://10.176.62.226:7077",
+  "spark_version": "2.0.0",
+  "status": "success",
+  "unique_workflows": 11396,
+  "worker_rows": {
+    "node2": 1838,
+    "node3": 6853,
+    "node4": 2705
+  }
+}

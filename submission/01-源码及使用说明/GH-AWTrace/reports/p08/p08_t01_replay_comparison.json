@@ -1,0 +1,750 @@
+{
+  "comparison_code_sha256": "60c981985967a1fd06c8f84d092e14cc3720df548903d38f6eb121d802695167",
+  "originals_rehashed_during_comparison": true,
+  "p02": {
+    "clean_decisions_sha256": "ad55a710e42479fc8abdf0372e072bc77532cef7f5966724b341c9562818e3b0",
+    "coverage": {
+      "archived_run_ids": 30393,
+      "coverage_rate": 0.007390348413602735,
+      "covered_repos": 92,
+      "covered_runs": 30393,
+      "covered_workflows": 475,
+      "tar_files": 92,
+      "total_repos": 2969,
+      "total_runs": 4112526,
+      "total_workflows": 11396,
+      "zip_members": 30427
+    },
+    "partitions": {
+      "output_content_sha256": "c9dfdb710b81664a2c3176aa118eb5d4db4035c3de6763df75813f3754acf2d8",
+      "output_rows": 10302,
+      "sum_duration_sec": 71835442134,
+      "sum_elapsed_seconds": 71835442134.0,
+      "sum_nonempty_log_runs": 561367,
+      "sum_run_cnt": 4112526
+    }
+  },
+  "p03": {
+    "workflow_asof": {
+      "compared_fields": 19,
+      "different_keys": 0,
+      "different_rows": 0,
+      "keys": [
+        "repo_id",
+        "workflow_path",
+        "cutoff_id"
+      ],
+      "rows": 206141
+    },
+    "workflow_event_mix": {
+      "compared_fields": 2,
+      "different_keys": 0,
+      "different_rows": 0,
+      "keys": [
+        "repo_id",
+        "workflow_path",
+        "event"
+      ],
+      "rows": 15332
+    },
+    "workflow_profile": {
+      "compared_fields": 104,
+      "different_keys": 0,
+      "different_rows": 0,
+      "keys": [
+        "repo_id",
+        "workflow_path"
+      ],
+      "rows": 11396
+    },
+    "workflow_week": {
+      "compared_fields": 14,
+      "different_keys": 0,
+      "different_rows": 0,
+      "keys": [
+        "repo_id",
+        "workflow_path",
+        "week_start_utc"
+      ],
+      "rows": 672364
+    }
+  },
+  "p04": {
+    "assignment_status": "identical",
+    "cluster_sizes_including_isolated": [
+      {
+        "-1": 1186,
+        "0": 3272,
+        "1": 1720,
+        "2": 1618,
+        "3": 1374,
+        "4": 1183,
+        "5": 1043
+      },
+      {
+        "-1": 1186,
+        "0": 3272,
+        "1": 1720,
+        "2": 1618,
+        "3": 1374,
+        "4": 1183,
+        "5": 1043
+      }
+    ],
+    "compared_fields": 3,
+    "confusion": [
+      {
+        "first": 0,
+        "second": 0,
+        "workflows": 3272
+      },
+      {
+        "first": 1,
+        "second": 1,
+        "workflows": 1720
+      },
+      {
+        "first": 2,
+        "second": 2,
+        "workflows": 1618
+      },
+      {
+        "first": 3,
+        "second": 3,
+        "workflows": 1374
+      },
+      {
+        "first": 4,
+        "second": 4,
+        "workflows": 1183
+      },
+      {
+        "first": 5,
+        "second": 5,
+        "workflows": 1043
+      }
+    ],
+    "different_keys": 0,
+    "different_rows": 0,
+    "export_checks": [
+      {
+        "clusters-full": {
+          "grid_columns": 15,
+          "max_distance_error": 0.0,
+          "max_standardized_error": 1.8355983399942488e-11,
+          "scaled_workflows": 10210,
+          "workflows": 11396
+        },
+        "clusters-repeat": {
+          "grid_columns": 1,
+          "max_distance_error": 0.0,
+          "max_standardized_error": 1.8355983399942488e-11,
+          "scaled_workflows": 10210,
+          "workflows": 11396
+        }
+      },
+      {
+        "clusters-full": {
+          "grid_columns": 15,
+          "max_distance_error": 0.0,
+          "max_standardized_error": 1.8355983399942488e-11,
+          "scaled_workflows": 10210,
+          "workflows": 11396
+        },
+        "clusters-repeat": {
+          "grid_columns": 1,
+          "max_distance_error": 0.0,
+          "max_standardized_error": 1.8355983399942488e-11,
+          "scaled_workflows": 10210,
+          "workflows": 11396
+        }
+      }
+    ],
+    "export_verifier_sha256": "ebda4cab88898257c651a6f8dd3e1c1e7453927846dcf663b231a89e01382abc",
+    "isolated": 1186,
+    "keys": [
+      "repo_id",
+      "workflow_path"
+    ],
+    "multi_run": 10210,
+    "multi_run_ari": 1.0,
+    "multi_run_different": 0,
+    "multi_run_exact": 10210,
+    "multi_run_exact_rate": 1.0,
+    "partitions": [
+      24,
+      17
+    ],
+    "primary_seed": 42,
+    "rows": 11396,
+    "selected_k": 6,
+    "settings_sha256": "6ecd7f86928a1f06d78a39d4673ee3ee95c95a8d7b051aabdd7abeae04f5e841",
+    "within_run_repartition": [
+      {
+        "cluster_sizes_including_isolated": [
+          {
+            "-1": 1186,
+            "0": 3272,
+            "1": 1720,
+            "2": 1618,
+            "3": 1374,
+            "4": 1183,
+            "5": 1043
+          },
+          {
+            "-1": 1186,
+            "0": 3279,
+            "1": 1719,
+            "2": 1612,
+            "3": 1381,
+            "4": 1178,
+            "5": 1041
+          }
+        ],
+        "multi_run_ari": 0.9896305633636502,
+        "multi_run_different": 45,
+        "multi_run_exact": 10165,
+        "multi_run_exact_rate": 0.9955925563173359
+      },
+      {
+        "cluster_sizes_including_isolated": [
+          {
+            "-1": 1186,
+            "0": 3272,
+            "1": 1720,
+            "2": 1618,
+            "3": 1374,
+            "4": 1183,
+            "5": 1043
+          },
+          {
+            "-1": 1186,
+            "0": 3279,
+            "1": 1719,
+            "2": 1612,
+            "3": 1381,
+            "4": 1178,
+            "5": 1041
+          }
+        ],
+        "multi_run_ari": 0.9896305633636502,
+        "multi_run_different": 45,
+        "multi_run_exact": 10165,
+        "multi_run_exact_rate": 0.9955925563173359
+      }
+    ]
+  },
+  "p05_intervals": {
+    "boundaries": {
+      "burst.closed": 514,
+      "burst.right_censored": 80,
+      "dormancy.closed": 3018,
+      "dormancy.right_censored": 6345
+    },
+    "compared_fields": 16,
+    "different_keys": 0,
+    "different_rows": 0,
+    "distribution": {
+      "burst.detected": 594,
+      "burst.spike": 885,
+      "dormancy.below_threshold": 1897,
+      "dormancy.detected": 2515,
+      "dormancy.low_support": 4951,
+      "recovery.detected": 202
+    },
+    "keys": [
+      "repo_id",
+      "workflow_path",
+      "interval_type",
+      "start_week_utc"
+    ],
+    "rows": 11044
+  },
+  "p05_review": {
+    "alarms": {
+      "burst": 339,
+      "dormancy": 1095,
+      "recovery": 127
+    },
+    "compared_result_fields": [
+      "config",
+      "seed",
+      "windows",
+      "evaluation_round",
+      "review",
+      "review_sizes",
+      "evaluation_window",
+      "alarms_per_window",
+      "asof",
+      "low_support",
+      "replay",
+      "sensitivity",
+      "tuning",
+      "truncation",
+      "data_cut_checks"
+    ],
+    "evaluation_round": 1,
+    "judgements": {
+      "intervals": {
+        "blind_keys_sha256": "77b470a9a71cd3e09eaa95f3cbac6a0a42806144bbd800882349d4e5c0f0be29",
+        "filled_verdicts": 71,
+        "sample_keys_sha256": "0d94d19cb682eefa97f7f6676f0570ecb59d7719b38b30bdf64e913de9ce8f9d",
+        "verdicts_lf_sha256": "16b6f6d78dc29a2fc6fbcbc150295a9ee8ca2d2e12b45c54aa620f3decda2600"
+      },
+      "runs": {
+        "blind_keys_sha256": "bdc50a96c10cf52d3783f6741ec40c1e48fca90cfb8fb8759910b0ed922d73ec",
+        "filled_verdicts": 100,
+        "sample_keys_sha256": "3eae8d6c44332422bd4b203d201527b811092104996093cb5745bb31d2715277",
+        "verdicts_lf_sha256": "6dc16796d08d0c1fea0d15ac70759fcad0ec81da798bf2eb4f7989e34b82424c"
+      }
+    },
+    "outcomes_sha256": "56e285ce7093a13f521b646341990c9ab79f768398f2a86f523dee422a0479ac"
+  },
+  "p05_scores": {
+    "compared_fields": 19,
+    "different_keys": 0,
+    "different_rows": 0,
+    "keys": [
+      "run_id"
+    ],
+    "rows": 4112526
+  },
+  "raw": {
+    "files": 257,
+    "inventory_sha256": "0e83227acd770e54090d9f7aca5a8268a2800041e22a226d77c0c20c112a61cf",
+    "p01_batch": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb"
+  },
+  "runs": [
+    {
+      "applications": {
+        "clean": "app-20261202010901-0048",
+        "clusters_full": "app-20261202012513-0051",
+        "clusters_repeat": "app-20261202013822-0052",
+        "features_readback": "local-1796194193889",
+        "partition_200": "app-20261202015044-0054",
+        "partition_24": "app-20261202015014-0053",
+        "profile": "app-20261202011916-0049",
+        "score": "app-20261202012132-0050",
+        "scores_readback": "local-1796194280606"
+      },
+      "batches": {
+        "p01": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb",
+        "p02": "app-20261202010901-0048_7fbbdb78",
+        "p03": "p03-0655cad6398456fffb1dfb655e7f7cf4594936488710292e65b19ab427928280",
+        "t02": "p05-lifecycle-e3887c19d435a52318f5935171df7e94d0952d16abd7d6ce1b1357d95daab7a6",
+        "t03": "p05-backtest-25b0e10f76b47b311598da4f5279550828636cb8f05303bde6b3e09f0c13948f"
+      },
+      "checked_sha256": "edf70da4a2c0dea3b417ac0d4794d754961cfcc75e4027155be342be0f9b4245",
+      "code": {
+        "entrypoints": {
+          "ghawtrace/p08/cluster.sh": "0607325061c7bf84df42c44b2c28723ee72ae9b3e69e09a6e5b1b92b6421d114",
+          "ghawtrace/p08/replay.py": "ef5fb6238f4f31f1edbadbe2710e094ab817ecbac2a2e9eac7673543694fd11a",
+          "ghawtrace/p08/verify_replay.py": "4f3503e12d4838590f01385b59f04ed8ef1f42b50e1ed4edfb5183a5b7f5a1b4"
+        },
+        "files": 36,
+        "inventory_sha256": "36c9905ab8721291f91f0d3bbd3a6d441ebec16b11f52d53bcd4000f62e1dbc3",
+        "source_zip_sha256": "865e9ac860982952e78da3aa95a471428695304e63005c76cc4a480693da0e7f"
+      },
+      "partition_job_wall_time": {
+        "200": {
+          "application_id": "app-20261202015044-0054",
+          "seconds": 24.978
+        },
+        "24": {
+          "application_id": "app-20261202015014-0053",
+          "seconds": 21.505
+        }
+      },
+      "replay_sha256": "82d1082675ade43e61e59494d58268a62b4c4a524aa9d1e0122dc13191bcf0a7",
+      "stages": [
+        {
+          "exit_code": 0,
+          "seconds": 10.801,
+          "stage": "transcode",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.045,
+          "stage": "allocate",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 12.855,
+          "stage": "upload-raw-projection-and-code",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.914,
+          "stage": "unpack",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 630.523,
+          "stage": "spark-clean",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 6.489,
+          "stage": "get-clean",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 6.645,
+          "stage": "p01",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 14.903,
+          "stage": "coverage",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 20.995,
+          "stage": "features",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 136.403,
+          "stage": "spark-profile",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 1.0,
+          "stage": "get-distributed-profile",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 1.029,
+          "stage": "compare-profile",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 1.006,
+          "stage": "upload-features",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 182.64,
+          "stage": "spark-score",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 6.313,
+          "stage": "get-scores",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 925.899,
+          "stage": "spark-cluster",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 3.033,
+          "stage": "get-clusters",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 17.202,
+          "stage": "local-clusters",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 9.288,
+          "stage": "compare-clusters",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 1.193,
+          "stage": "intervals",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 11.244,
+          "stage": "backtest",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 67.743,
+          "stage": "parameter-evidence",
+          "status": "success"
+        },
+        {
+          "exit_code": 1,
+          "log_sha256": "b37d9d88f45f87d8c7b5e7ad8f291320fbf758b74e4de7037b69cb5555bac57b",
+          "reason": "Missing P03 HDFS source receipt (features-source.json)",
+          "seconds": 2.707,
+          "stage": "independent-checks",
+          "status": "failed"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 7.118,
+          "stage": "independent-checks-retry-1",
+          "status": "success"
+        }
+      ],
+      "supplementary_recovery": {
+        "code_sha256": {
+          "cluster.sh": "df4df7964407a69addc8dea387ecd570999275d052ad748376584f9942533870",
+          "read_profile_tables.py": "b9d08869c8cefc976a3be0af0a8ad055f793b9ec3daaad346594ba8990f0cfb2",
+          "read_scores.py": "5e64c5646d5d9f939980476c13c2430fc139784fd4e20905463914dab58f4db5",
+          "supplementary.sh": "6824166df4df30c4c81a90819340e57e9c83b9637fd94adcbf919c41a90783cc"
+        },
+        "files": 4,
+        "inventory_sha256": "e69b718ff0fcc5152d1bb66754e5236d6f4729da6f92096b6ea6657ccabb2d5b",
+        "original_p03_readback_sha256": "171c4fed88312994c81c0ef1586b902b3d4442d51ca4ab0d736f779b012222b8",
+        "seconds": {
+          "benchmark-scores": 108.415,
+          "fetch-features": 0.139,
+          "fetch-supplement": 0.315,
+          "ship-provenance": 0.095,
+          "ship-readback-driver": 0.056,
+          "typed-features": 17.944
+        }
+      },
+      "versions": {
+        "duckdb": "2.0.1",
+        "numpy": "1.26.3",
+        "p03_reader_spark": "2.0.0",
+        "p04_reader_spark": "2.0.0",
+        "p05_reader_spark": "2.0.0",
+        "pyarrow": "25.0.1",
+        "python": "3.12.14",
+        "sklearn": "1.6.1",
+        "spark": "2.0.0"
+      }
+    },
+    {
+      "applications": {
+        "clean": "app-20261202015606-0055",
+        "clusters_full": "app-20261202020425-0058",
+        "clusters_repeat": "app-20261202021504-0059",
+        "features_readback": "local-1796195047850",
+        "partition_200": "app-20261202021713-0061",
+        "partition_24": "app-20261202021644-0060",
+        "profile": "app-20261202020107-0056",
+        "score": "app-20261202020206-0057",
+        "scores_readback": "local-1796195869781"
+      },
+      "batches": {
+        "p01": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb",
+        "p02": "app-20261202015606-0055_f3d15c11",
+        "p03": "p03-d616cd8eecb93ab4c804bf3096f92f3058439378213fd50490a8d421404029f3",
+        "t02": "p05-lifecycle-ee945c04397802986bbd11596c6da21414a690b1ed31d010c887e5d49e6ee2b0",
+        "t03": "p05-backtest-da21dd9bf1a6913a82d6e9faa9fd7dcf90bf6d73a76b07e7f06a790626237a73"
+      },
+      "checked_sha256": "265934e5e8237123aa791bd518890b05cdb43ad0e47def4f851c1787a5a53d4f",
+      "code": {
+        "entrypoints": {
+          "ghawtrace/p08/cluster.sh": "df4df7964407a69addc8dea387ecd570999275d052ad748376584f9942533870",
+          "ghawtrace/p08/read_profile_tables.py": "b9d08869c8cefc976a3be0af0a8ad055f793b9ec3daaad346594ba8990f0cfb2",
+          "ghawtrace/p08/read_scores.py": "5e64c5646d5d9f939980476c13c2430fc139784fd4e20905463914dab58f4db5",
+          "ghawtrace/p08/replay.py": "9a41adc7f6b56f74bb4cb1a0d2748b3aab66450aa6065b9c7423bb2ecac42529",
+          "ghawtrace/p08/supplementary.sh": "6824166df4df30c4c81a90819340e57e9c83b9637fd94adcbf919c41a90783cc",
+          "ghawtrace/p08/verify_replay.py": "4f3503e12d4838590f01385b59f04ed8ef1f42b50e1ed4edfb5183a5b7f5a1b4"
+        },
+        "files": 39,
+        "inventory_sha256": "66c910ecfc9cdf4ceef20cece49f472f82ed449c54175e6ba029961bd38ee2be",
+        "source_zip_sha256": "fb6c485d85aeb38d3a0a8a2bc411e5e1de286f2d69ef58fd8467bcb4ab278577"
+      },
+      "partition_job_wall_time": {
+        "200": {
+          "application_id": "app-20261202021713-0061",
+          "seconds": 24.179
+        },
+        "24": {
+          "application_id": "app-20261202021644-0060",
+          "seconds": 20.256
+        }
+      },
+      "replay_sha256": "712920074047b676882e6ba2459f33e57c0003f4643b80790252d1a527ef9d98",
+      "stages": [
+        {
+          "exit_code": 0,
+          "seconds": 2.282,
+          "stage": "transcode",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.028,
+          "stage": "allocate",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 8.992,
+          "stage": "upload-raw-projection-and-code",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.123,
+          "stage": "unpack",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 283.977,
+          "stage": "spark-clean",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 5.193,
+          "stage": "get-clean",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 3.336,
+          "stage": "p01",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 6.876,
+          "stage": "coverage",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 10.453,
+          "stage": "features",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 56.767,
+          "stage": "spark-profile",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.588,
+          "stage": "get-distributed-profile",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.602,
+          "stage": "compare-profile",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 1.015,
+          "stage": "upload-features",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 113.559,
+          "stage": "spark-score",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 5.44,
+          "stage": "get-scores",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 754.063,
+          "stage": "spark-cluster",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 3.135,
+          "stage": "get-clusters",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 100.995,
+          "stage": "partition-and-score-readback",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 0.229,
+          "stage": "get-partition-and-score-readback",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 9.714,
+          "stage": "local-clusters",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 8.824,
+          "stage": "compare-clusters",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 1.202,
+          "stage": "intervals",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 11.053,
+          "stage": "backtest",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 63.653,
+          "stage": "parameter-evidence",
+          "status": "success"
+        },
+        {
+          "exit_code": 0,
+          "seconds": 7.495,
+          "stage": "independent-checks",
+          "status": "success"
+        }
+      ],
+      "supplementary_recovery": null,
+      "versions": {
+        "duckdb": "2.0.1",
+        "numpy": "1.26.3",
+        "p03_reader_spark": "2.0.0",
+        "p04_reader_spark": "2.0.0",
+        "p05_reader_spark": "2.0.0",
+        "pyarrow": "25.0.1",
+        "python": "3.12.14",
+        "sklearn": "1.6.1",
+        "spark": "2.0.0"
+      }
+    }
+  ],
+  "scope": "P02–P05 base replay",
+  "status": "success"
+}

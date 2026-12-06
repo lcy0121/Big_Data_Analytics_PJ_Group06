@@ -1,0 +1,1546 @@
+{
+  "boundary_examples": [
+    {
+      "active_day_rate": 0.9836065573770492,
+      "assigned_cluster_id": 4,
+      "boundary_margin": 0.09792790982965727,
+      "distance_ratio": 0.9779427336807119,
+      "distance_to_center": 4.341784084037138,
+      "elapsed_median_seconds": 23.0,
+      "failure_rate": 0.02626590847549418,
+      "hour_entropy_bits": 4.527557096696192,
+      "interval_median_seconds": 360.0,
+      "night_share_utc": 0.2405163329820864,
+      "observation_span_days": 122,
+      "repo_id": 818331198,
+      "run_count": 7592,
+      "schedule_share": 0.0,
+      "second_nearest_cluster": 1,
+      "second_nearest_distance": 4.439711993866795,
+      "silhouette_sample": -1.6928561946541333e-05,
+      "skipped_rate": 0.0,
+      "webhook_share": 0.999868282402529,
+      "workflow_path": ".github/workflows/pydantic-ai-ui-security-review.lock.yml"
+    },
+    {
+      "active_day_rate": 1.0,
+      "assigned_cluster_id": 1,
+      "boundary_margin": 0.5677495354665871,
+      "distance_ratio": 0.8608826231447998,
+      "distance_to_center": 3.5133332760467932,
+      "elapsed_median_seconds": 426.0,
+      "failure_rate": 1.0,
+      "hour_entropy_bits": 1.0,
+      "interval_median_seconds": 76171.0,
+      "night_share_utc": 0.0,
+      "observation_span_days": 2,
+      "repo_id": 1284405774,
+      "run_count": 2,
+      "schedule_share": 0.0,
+      "second_nearest_cluster": 0,
+      "second_nearest_distance": 4.08108281151338,
+      "silhouette_sample": 4.5269017472663564e-05,
+      "skipped_rate": 0.5,
+      "webhook_share": 1.0,
+      "workflow_path": ".github/workflows/agent-pr-update.lock.yml"
+    },
+    {
+      "active_day_rate": 0.13636363636363635,
+      "assigned_cluster_id": 4,
+      "boundary_margin": 0.3667005223247033,
+      "distance_ratio": 0.9258411174217591,
+      "distance_to_center": 4.5780951592690435,
+      "elapsed_median_seconds": 2.0,
+      "failure_rate": null,
+      "hour_entropy_bits": -0.0,
+      "interval_median_seconds": 907196.0,
+      "night_share_utc": 0.0,
+      "observation_span_days": 22,
+      "repo_id": 593567428,
+      "run_count": 3,
+      "schedule_share": 0.0,
+      "second_nearest_cluster": 3,
+      "second_nearest_distance": 4.944795681593747,
+      "silhouette_sample": 7.23179407998635e-05,
+      "skipped_rate": 1.0,
+      "webhook_share": 1.0,
+      "workflow_path": ".github/workflows/bma-security-fix.lock.yml"
+    },
+    {
+      "active_day_rate": 0.7592592592592593,
+      "assigned_cluster_id": 1,
+      "boundary_margin": 0.45423770465270685,
+      "distance_ratio": 0.8592313764303039,
+      "distance_to_center": 2.772601438430971,
+      "elapsed_median_seconds": 143.5,
+      "failure_rate": 0.0392156862745098,
+      "hour_entropy_bits": 2.7209605136122255,
+      "interval_median_seconds": 1995.0,
+      "night_share_utc": 0.7285714285714285,
+      "observation_span_days": 108,
+      "repo_id": 1054829197,
+      "run_count": 280,
+      "schedule_share": 0.0,
+      "second_nearest_cluster": 2,
+      "second_nearest_distance": 3.226839143083678,
+      "silhouette_sample": 8.498082658686683e-05,
+      "skipped_rate": 0.08928571428571429,
+      "webhook_share": 0.15000000000000002,
+      "workflow_path": ".github/workflows/test-copilot-hide-comment.lock.yml"
+    },
+    {
+      "active_day_rate": 0.7391304347826086,
+      "assigned_cluster_id": 2,
+      "boundary_margin": 0.16919997304653434,
+      "distance_ratio": 0.9330827903185009,
+      "distance_to_center": 2.359297163218757,
+      "elapsed_median_seconds": 162.0,
+      "failure_rate": 0.058823529411764705,
+      "hour_entropy_bits": 1.086312840741288,
+      "interval_median_seconds": 86389.5,
+      "night_share_utc": 0.0,
+      "observation_span_days": 23,
+      "repo_id": 1208146080,
+      "run_count": 17,
+      "schedule_share": 1.0,
+      "second_nearest_cluster": 0,
+      "second_nearest_distance": 2.5284971362652913,
+      "silhouette_sample": 0.00019387376769943208,
+      "skipped_rate": 0.0,
+      "webhook_share": 0.0,
+      "workflow_path": ".github/workflows/go-pattern-detector.lock.yml"
+    }
+  ],
+  "clustered_workflows": 10210,
+  "clusters": [
+    {
+      "center_original_units": {
+        "active_day_rate": 0.930326616612961,
+        "elapsed_median_seconds": 34.81021474758188,
+        "failure_rate": 0.9700049141057108,
+        "hour_entropy_bits": 1.4375205814075864,
+        "interval_median_seconds": 76349.51653419575,
+        "night_share_utc": 0.06766656674830002,
+        "run_count": 32.47686595951338,
+        "schedule_share": 0.9825725365246637,
+        "skipped_rate": 0.06853923539048593,
+        "webhook_share": 0.003451175135903789
+      },
+      "cluster_id": 0,
+      "cluster_status": "clustered",
+      "count": 3272,
+      "prototype_name_zh": "日常定时高失败短任务",
+      "prototype_slug": "scheduled_daily_high_failure",
+      "rationale": "日级定时触发为主（active_day_rate>=0.70），中位耗时<=120s、failure_rate>=0.70 且非 UTC 深夜主导。",
+      "raw_stats": {
+        "active_day_rate": {
+          "mean": 0.9303266166129762,
+          "median": 1.0,
+          "non_null": 3272,
+          "p25": 0.9365079365079365,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "dispatch_share": {
+          "mean": 0.013976288340298312,
+          "median": 0.0,
+          "non_null": 3272,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "elapsed_median_seconds": {
+          "mean": 130.7937041564792,
+          "median": 45.0,
+          "non_null": 3272,
+          "p25": 17.0,
+          "p75": 89.0,
+          "p90": 191.0
+        },
+        "elapsed_p90_seconds": {
+          "mean": 696.1299511002445,
+          "median": 78.0,
+          "non_null": 3272,
+          "p25": 33.35000000000001,
+          "p75": 155.7,
+          "p90": 330.67
+        },
+        "event_entropy_bits": {
+          "mean": 0.03308765175000933,
+          "median": 0.0,
+          "non_null": 3272,
+          "p25": -0.0,
+          "p75": 0.0,
+          "p90": -0.0
+        },
+        "failure_rate": {
+          "mean": 0.9668432699169898,
+          "median": 1.0,
+          "non_null": 2960,
+          "p25": 1.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "hour_entropy_bits": {
+          "mean": 1.4375205814048482,
+          "median": 1.4383155341617404,
+          "non_null": 3272,
+          "p25": 0.7732266742876346,
+          "p75": 2.1956534531398018,
+          "p90": 2.6461222976791077
+        },
+        "interval_median_seconds": {
+          "mean": 81418.17542787286,
+          "median": 86387.0,
+          "non_null": 3272,
+          "p25": 86275.875,
+          "p75": 86419.625,
+          "p90": 86462.0
+        },
+        "mean_runs_per_active_day": {
+          "mean": 1.1767776645808452,
+          "median": 1.0,
+          "non_null": 3272,
+          "p25": 1.0,
+          "p75": 1.0,
+          "p90": 1.186274871039057
+        },
+        "night_share_utc": {
+          "mean": 0.06766656674893472,
+          "median": 0.0,
+          "non_null": 3272,
+          "p25": 0.0,
+          "p75": 0.022222222222222223,
+          "p90": 0.3333333333333333
+        },
+        "observation_span_days": {
+          "mean": 55.25061124694376,
+          "median": 51.0,
+          "non_null": 3272,
+          "p25": 12.0,
+          "p75": 69.0,
+          "p90": 123.0
+        },
+        "retry_rate": {
+          "mean": 0.0013644071078612796,
+          "median": 0.0,
+          "non_null": 3272,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "run_count": {
+          "mean": 54.25825183374083,
+          "median": 45.0,
+          "non_null": 3272,
+          "p25": 13.0,
+          "p75": 68.0,
+          "p90": 122.0
+        },
+        "schedule_share": {
+          "mean": 0.9825725365242749,
+          "median": 1.0,
+          "non_null": 3272,
+          "p25": 1.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "skipped_rate": {
+          "mean": 0.06853923539082807,
+          "median": 0.0,
+          "non_null": 3272,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "webhook_share": {
+          "mean": 0.003451175135426701,
+          "median": 0.0,
+          "non_null": 3272,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        }
+      },
+      "representative_workflows": [
+        {
+          "active_day_rate": 0.9696969696969697,
+          "distance_to_center": 0.4380147771710998,
+          "elapsed_median_seconds": 50.0,
+          "failure_rate": 1.0,
+          "hour_entropy_bits": 1.6934078563985093,
+          "interval_median_seconds": 86139.0,
+          "night_share_utc": 0.0,
+          "observation_span_days": 33,
+          "repo_id": 126535134,
+          "run_count": 32,
+          "schedule_share": 1.0,
+          "silhouette_sample": 0.4786756312737614,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/code-simplifier.lock.yml"
+        },
+        {
+          "active_day_rate": 1.0,
+          "distance_to_center": 0.4407363126784549,
+          "elapsed_median_seconds": 30.5,
+          "failure_rate": 1.0,
+          "hour_entropy_bits": 1.490468570732828,
+          "interval_median_seconds": 86275.0,
+          "night_share_utc": 0.1,
+          "observation_span_days": 20,
+          "repo_id": 1283103260,
+          "run_count": 20,
+          "schedule_share": 1.0,
+          "silhouette_sample": 0.4988215300022615,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/daily-doc-updater.lock.yml"
+        },
+        {
+          "active_day_rate": 0.9696969696969697,
+          "distance_to_center": 0.484473521940395,
+          "elapsed_median_seconds": 82.0,
+          "failure_rate": 1.0,
+          "hour_entropy_bits": 1.5096960031487363,
+          "interval_median_seconds": 86346.0,
+          "night_share_utc": 0.06060606060606061,
+          "observation_span_days": 33,
+          "repo_id": 1026436443,
+          "run_count": 33,
+          "schedule_share": 1.0,
+          "silhouette_sample": 0.46693628808987087,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/semantic-function-refactor.lock.yml"
+        }
+      ],
+      "share_of_clustered": 0.3204701273261508,
+      "share_of_total": 0.28711828711828713
+    },
+    {
+      "center_original_units": {
+        "active_day_rate": 0.5492174332423884,
+        "elapsed_median_seconds": 162.8928200957558,
+        "failure_rate": 0.312327996706082,
+        "hour_entropy_bits": 2.2974998341203965,
+        "interval_median_seconds": 2997.8655660659883,
+        "night_share_utc": 0.20777427936577003,
+        "run_count": 23.234383476033823,
+        "schedule_share": 0.01975477580865359,
+        "skipped_rate": 0.02476976727524771,
+        "webhook_share": 0.6834729720997523
+      },
+      "cluster_id": 1,
+      "cluster_status": "clustered",
+      "count": 1720,
+      "prototype_name_zh": "Webhook事件驱动常规耗时低失败任务",
+      "prototype_slug": "webhook_event_driven_moderate",
+      "rationale": "Webhook 事件主导（>=0.70），无高跳过特征，中位耗时>=180s 且 failure_rate<=0.30。",
+      "raw_stats": {
+        "active_day_rate": {
+          "mean": 0.5492174332419146,
+          "median": 0.5,
+          "non_null": 1720,
+          "p25": 0.1664364640883978,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "dispatch_share": {
+          "mean": 0.29677225209157043,
+          "median": 0.0,
+          "non_null": 1720,
+          "p25": 0.0,
+          "p75": 0.7527346744287224,
+          "p90": 1.0
+        },
+        "elapsed_median_seconds": {
+          "mean": 15251.227034883721,
+          "median": 248.75,
+          "non_null": 1720,
+          "p25": 102.5,
+          "p75": 354.5,
+          "p90": 590.2000000000003
+        },
+        "elapsed_p90_seconds": {
+          "mean": 35091.07505813953,
+          "median": 402.35,
+          "non_null": 1720,
+          "p25": 249.3,
+          "p75": 755.4000000000001,
+          "p90": 1876.2699999999995
+        },
+        "event_entropy_bits": {
+          "mean": 0.24343550243737294,
+          "median": 0.0,
+          "non_null": 1720,
+          "p25": -0.0,
+          "p75": 0.41381685030363374,
+          "p90": 0.9506862930056786
+        },
+        "failure_rate": {
+          "mean": 0.3083065230022158,
+          "median": 0.17575752681224965,
+          "non_null": 1710,
+          "p25": 0.0,
+          "p75": 0.5,
+          "p90": 1.0
+        },
+        "hour_entropy_bits": {
+          "mean": 2.2974998341211825,
+          "median": 2.2810361125534233,
+          "non_null": 1720,
+          "p25": 1.4488156357251847,
+          "p75": 3.221123550724741,
+          "p90": 3.947850588202025
+        },
+        "interval_median_seconds": {
+          "mean": 96457.46831395349,
+          "median": 2143.5,
+          "non_null": 1720,
+          "p25": 575.125,
+          "p75": 25079.75,
+          "p90": 148502.0
+        },
+        "mean_runs_per_active_day": {
+          "mean": 5.508099840438097,
+          "median": 3.0,
+          "non_null": 1720,
+          "p25": 2.0,
+          "p75": 5.0,
+          "p90": 10.0
+        },
+        "night_share_utc": {
+          "mean": 0.20777427936619913,
+          "median": 0.12195121951219512,
+          "non_null": 1720,
+          "p25": 0.0,
+          "p75": 0.3096783980582524,
+          "p90": 0.6
+        },
+        "observation_span_days": {
+          "mean": 59.121511627906976,
+          "median": 29.0,
+          "non_null": 1720,
+          "p25": 2.75,
+          "p75": 96.0,
+          "p90": 167.20000000000027
+        },
+        "retry_rate": {
+          "mean": 0.04691976724210265,
+          "median": 0.0,
+          "non_null": 1720,
+          "p25": 0.0,
+          "p75": 0.008149227432908647,
+          "p90": 0.16666666666666666
+        },
+        "run_count": {
+          "mean": 142.9267441860465,
+          "median": 14.0,
+          "non_null": 1720,
+          "p25": 6.0,
+          "p75": 72.0,
+          "p90": 242.40000000000055
+        },
+        "schedule_share": {
+          "mean": 0.019754775808647533,
+          "median": 0.0,
+          "non_null": 1720,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "skipped_rate": {
+          "mean": 0.024769767275556152,
+          "median": 0.0,
+          "non_null": 1720,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.03932839829063825
+        },
+        "webhook_share": {
+          "mean": 0.6834729720997821,
+          "median": 1.0,
+          "non_null": 1720,
+          "p25": 0.022390765607160745,
+          "p75": 1.0,
+          "p90": 1.0
+        }
+      },
+      "representative_workflows": [
+        {
+          "active_day_rate": 0.6666666666666666,
+          "distance_to_center": 0.9958912047697277,
+          "elapsed_median_seconds": 353.0,
+          "failure_rate": 0.2222222222222222,
+          "hour_entropy_bits": 2.1211274733371868,
+          "interval_median_seconds": 782.0,
+          "night_share_utc": 0.0,
+          "observation_span_days": 3,
+          "repo_id": 1166198353,
+          "run_count": 20,
+          "schedule_share": 0.0,
+          "silhouette_sample": 0.2903274667941046,
+          "skipped_rate": 0.05,
+          "webhook_share": 0.7,
+          "workflow_path": ".github/workflows/build-failure-analysis.lock.yml"
+        },
+        {
+          "active_day_rate": 0.6666666666666666,
+          "distance_to_center": 1.0710618923705895,
+          "elapsed_median_seconds": 318.5,
+          "failure_rate": 0.23809523809523808,
+          "hour_entropy_bits": 2.8699100232740657,
+          "interval_median_seconds": 1869.0,
+          "night_share_utc": 0.20833333333333334,
+          "observation_span_days": 6,
+          "repo_id": 1222912276,
+          "run_count": 24,
+          "schedule_share": 0.0,
+          "silhouette_sample": 0.3164147699569688,
+          "skipped_rate": 0.08333333333333333,
+          "webhook_share": 1.0,
+          "workflow_path": ".github/workflows/pr-review.lock.yml"
+        },
+        {
+          "active_day_rate": 0.3888888888888889,
+          "distance_to_center": 1.0720110713414657,
+          "elapsed_median_seconds": 347.0,
+          "failure_rate": 0.0625,
+          "hour_entropy_bits": 2.2479275134435857,
+          "interval_median_seconds": 814.0,
+          "night_share_utc": 0.15789473684210525,
+          "observation_span_days": 18,
+          "repo_id": 605630109,
+          "run_count": 19,
+          "schedule_share": 0.15789473684210525,
+          "silhouette_sample": 0.3138775836292628,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.7894736842105263,
+          "workflow_path": ".github/workflows/blog-auditor.lock.yml"
+        }
+      ],
+      "share_of_clustered": 0.168462291870715,
+      "share_of_total": 0.15093015093015094
+    },
+    {
+      "center_original_units": {
+        "active_day_rate": 0.9157547371765733,
+        "elapsed_median_seconds": 368.83519515274605,
+        "failure_rate": 0.4957878828492956,
+        "hour_entropy_bits": 2.7382712211326536,
+        "interval_median_seconds": 40971.146758261064,
+        "night_share_utc": 0.18290573851843422,
+        "run_count": 142.0056808021119,
+        "schedule_share": 0.9114231669257409,
+        "skipped_rate": 0.007549919346486786,
+        "webhook_share": 0.02831232063106162
+      },
+      "cluster_id": 2,
+      "cluster_status": "clustered",
+      "count": 1618,
+      "prototype_name_zh": "高频日常定时较长耗时混合结果任务",
+      "prototype_slug": "scheduled_daily_mixed_long",
+      "rationale": "日级定时为主、活跃天比例>=0.70、run_count>=60、中位耗时>=180s，且失败率呈混合分布（0.30–0.70）。",
+      "raw_stats": {
+        "active_day_rate": {
+          "mean": 0.9157547371765696,
+          "median": 1.0,
+          "non_null": 1618,
+          "p25": 0.9132772323515661,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "dispatch_share": {
+          "mean": 0.060264512444017,
+          "median": 0.0,
+          "non_null": 1618,
+          "p25": 0.0,
+          "p75": 0.026230348598769652,
+          "p90": 0.14793401413982707
+        },
+        "elapsed_median_seconds": {
+          "mean": 12738.197156983932,
+          "median": 298.0,
+          "non_null": 1618,
+          "p25": 120.0,
+          "p75": 688.875,
+          "p90": 7061.849999999997
+        },
+        "elapsed_p90_seconds": {
+          "mean": 75632.43046971573,
+          "median": 541.85,
+          "non_null": 1618,
+          "p25": 256.2249999999999,
+          "p75": 1597.9750000000001,
+          "p90": 123567.08000000003
+        },
+        "event_entropy_bits": {
+          "mean": 0.23544214845386438,
+          "median": 0.03621899620551785,
+          "non_null": 1618,
+          "p25": 0.0,
+          "p75": 0.36500827121929047,
+          "p90": 0.8250283862344889
+        },
+        "failure_rate": {
+          "mean": 0.49547606335792244,
+          "median": 0.3790849673202614,
+          "non_null": 1617,
+          "p25": 0.09,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "hour_entropy_bits": {
+          "mean": 2.7382712211352462,
+          "median": 2.6934929974254667,
+          "non_null": 1618,
+          "p25": 1.9934547445830306,
+          "p75": 3.428887449426356,
+          "p90": 4.414565982426541
+        },
+        "interval_median_seconds": {
+          "mean": 61900.42768850433,
+          "median": 86342.0,
+          "non_null": 1618,
+          "p25": 21515.0,
+          "p75": 86398.5,
+          "p90": 86424.15
+        },
+        "mean_runs_per_active_day": {
+          "mean": 4.158461555667036,
+          "median": 1.1016287076271185,
+          "non_null": 1618,
+          "p25": 1.0076482677627716,
+          "p75": 3.6538461538461537,
+          "p90": 10.504639175257731
+        },
+        "night_share_utc": {
+          "mean": 0.18290573851889988,
+          "median": 0.1643978393271462,
+          "non_null": 1618,
+          "p25": 0.007673850054328142,
+          "p75": 0.2557972467254745,
+          "p90": 0.47080520732883313
+        },
+        "observation_span_days": {
+          "mean": 118.04635352286773,
+          "median": 96.0,
+          "non_null": 1618,
+          "p25": 52.0,
+          "p75": 181.5,
+          "p90": 252.0
+        },
+        "retry_rate": {
+          "mean": 0.0047479410858435175,
+          "median": 0.0,
+          "non_null": 1618,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0046426098996192435
+        },
+        "run_count": {
+          "mean": 306.00123609394313,
+          "median": 145.0,
+          "non_null": 1618,
+          "p25": 70.0,
+          "p75": 261.75,
+          "p90": 617.3
+        },
+        "schedule_share": {
+          "mean": 0.9114231669253801,
+          "median": 0.9955054137039432,
+          "non_null": 1618,
+          "p25": 0.9237748710390568,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "skipped_rate": {
+          "mean": 0.007549919346782003,
+          "median": 0.0,
+          "non_null": 1618,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "webhook_share": {
+          "mean": 0.028312320630602846,
+          "median": 0.0,
+          "non_null": 1618,
+          "p25": 0.0,
+          "p75": 5.551115123125783e-17,
+          "p90": 0.08256578947368419
+        }
+      },
+      "representative_workflows": [
+        {
+          "active_day_rate": 1.0,
+          "distance_to_center": 0.6538784275163971,
+          "elapsed_median_seconds": 301.5,
+          "failure_rate": 0.546875,
+          "hour_entropy_bits": 2.8773858648453627,
+          "interval_median_seconds": 86455.0,
+          "night_share_utc": 0.171875,
+          "observation_span_days": 64,
+          "repo_id": 1306645800,
+          "run_count": 64,
+          "schedule_share": 0.984375,
+          "silhouette_sample": 0.14705457618554557,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/docs-sync.lock.yml"
+        },
+        {
+          "active_day_rate": 0.9411764705882353,
+          "distance_to_center": 0.677875652655422,
+          "elapsed_median_seconds": 278.5,
+          "failure_rate": 0.3671875,
+          "hour_entropy_bits": 2.810750244264617,
+          "interval_median_seconds": 21339.0,
+          "night_share_utc": 0.21379310344827587,
+          "observation_span_days": 68,
+          "repo_id": 818331198,
+          "run_count": 290,
+          "schedule_share": 0.8620689655172413,
+          "silhouette_sample": 0.2964164918513462,
+          "skipped_rate": 0.006896551724137931,
+          "webhook_share": 0.1344827586206897,
+          "workflow_path": ".github/workflows/pydantic-ai-attention-triage.lock.yml"
+        },
+        {
+          "active_day_rate": 0.967948717948718,
+          "distance_to_center": 0.6865549189449358,
+          "elapsed_median_seconds": 185.0,
+          "failure_rate": 0.6050955414012739,
+          "hour_entropy_bits": 2.2671360372546534,
+          "interval_median_seconds": 86399.0,
+          "night_share_utc": 0.20382165605095542,
+          "observation_span_days": 156,
+          "repo_id": 1214003090,
+          "run_count": 157,
+          "schedule_share": 0.9872611464968153,
+          "silhouette_sample": 0.07587400249918078,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/code-simplifier.lock.yml"
+        }
+      ],
+      "share_of_clustered": 0.1584720861900098,
+      "share_of_total": 0.14197964197964197
+    },
+    {
+      "center_original_units": {
+        "active_day_rate": 0.1775043274501099,
+        "elapsed_median_seconds": 90.54151580719432,
+        "failure_rate": 0.7729480328811549,
+        "hour_entropy_bits": 1.4603929824978654,
+        "interval_median_seconds": 587191.5167212539,
+        "night_share_utc": 0.08473875740534978,
+        "run_count": 9.53024936049492,
+        "schedule_share": 0.8853174418455574,
+        "skipped_rate": 0.038504637475392234,
+        "webhook_share": 0.025771414039290563
+      },
+      "cluster_id": 3,
+      "cluster_status": "clustered",
+      "count": 1374,
+      "prototype_name_zh": "低频周期性定时高失败任务",
+      "prototype_slug": "scheduled_sparse_periodic_failing",
+      "rationale": "定时触发为主，活跃天比例低（<0.35）且中位间隔>=3天，failure_rate>=0.70。",
+      "raw_stats": {
+        "active_day_rate": {
+          "mean": 0.1775043274491594,
+          "median": 0.15789473684210525,
+          "non_null": 1374,
+          "p25": 0.15151515151515152,
+          "p75": 0.18181818181818182,
+          "p90": 0.25
+        },
+        "dispatch_share": {
+          "mean": 0.08891114411596306,
+          "median": 0.0,
+          "non_null": 1374,
+          "p25": 0.0,
+          "p75": 0.060160427807486636,
+          "p90": 0.3333333333333333
+        },
+        "elapsed_median_seconds": {
+          "mean": 1643.5880640465793,
+          "median": 95.25,
+          "non_null": 1374,
+          "p25": 25.125,
+          "p75": 266.0,
+          "p90": 514.85
+        },
+        "elapsed_p90_seconds": {
+          "mean": 7507.7829694323145,
+          "median": 180.7,
+          "non_null": 1374,
+          "p25": 48.525,
+          "p75": 488.29999999999995,
+          "p90": 1007.4500000000004
+        },
+        "event_entropy_bits": {
+          "mean": 0.1937586666914236,
+          "median": 0.0,
+          "non_null": 1374,
+          "p25": 0.0,
+          "p75": 0.2974722489192896,
+          "p90": 0.863120568566631
+        },
+        "failure_rate": {
+          "mean": 0.7636595433171708,
+          "median": 1.0,
+          "non_null": 1320,
+          "p25": 0.5,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "hour_entropy_bits": {
+          "mean": 1.4603929824952206,
+          "median": 1.5,
+          "non_null": 1374,
+          "p25": 0.9182958340544896,
+          "p75": 2.1556390622295662,
+          "p90": 2.539285795850624
+        },
+        "interval_median_seconds": {
+          "mean": 720515.4832605531,
+          "median": 604819.0,
+          "non_null": 1374,
+          "p25": 604347.125,
+          "p75": 605087.0,
+          "p90": 606387.6
+        },
+        "mean_runs_per_active_day": {
+          "mean": 1.0447263900756087,
+          "median": 1.0,
+          "non_null": 1374,
+          "p25": 1.0,
+          "p75": 1.0,
+          "p90": 1.1538461538461537
+        },
+        "night_share_utc": {
+          "mean": 0.08473875740595968,
+          "median": 0.0,
+          "non_null": 1374,
+          "p25": 0.0,
+          "p75": 0.07407407407407407,
+          "p90": 0.34844827586206917
+        },
+        "observation_span_days": {
+          "mean": 77.1877729257642,
+          "median": 64.0,
+          "non_null": 1374,
+          "p25": 30.0,
+          "p75": 103.75,
+          "p90": 174.0
+        },
+        "retry_rate": {
+          "mean": 0.007071959598818609,
+          "median": 0.0,
+          "non_null": 1374,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "run_count": {
+          "mean": 12.997816593886462,
+          "median": 10.0,
+          "non_null": 1374,
+          "p25": 5.0,
+          "p75": 17.0,
+          "p90": 28.0
+        },
+        "schedule_share": {
+          "mean": 0.8853174418452072,
+          "median": 1.0,
+          "non_null": 1374,
+          "p25": 0.9,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "skipped_rate": {
+          "mean": 0.03850463747571117,
+          "median": 0.0,
+          "non_null": 1374,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "webhook_share": {
+          "mean": 0.02577141403882982,
+          "median": 0.0,
+          "non_null": 1374,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 5.551115123125783e-17
+        }
+      },
+      "representative_workflows": [
+        {
+          "active_day_rate": 0.16129032258064516,
+          "distance_to_center": 0.1991285322229854,
+          "elapsed_median_seconds": 94.0,
+          "failure_rate": 0.8,
+          "hour_entropy_bits": 1.5709505944546687,
+          "interval_median_seconds": 605007.0,
+          "night_share_utc": 0.1,
+          "observation_span_days": 62,
+          "repo_id": 1223582292,
+          "run_count": 10,
+          "schedule_share": 0.9,
+          "silhouette_sample": 0.4338168983838322,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/stale-issues-investigator.lock.yml"
+        },
+        {
+          "active_day_rate": 0.1791044776119403,
+          "distance_to_center": 0.25588387655232453,
+          "elapsed_median_seconds": 72.5,
+          "failure_rate": 0.75,
+          "hour_entropy_bits": 1.4182958340544896,
+          "interval_median_seconds": 604394.0,
+          "night_share_utc": 0.08333333333333333,
+          "observation_span_days": 67,
+          "repo_id": 1223582292,
+          "run_count": 12,
+          "schedule_share": 0.8333333333333334,
+          "silhouette_sample": 0.4170290875897595,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/react-expert.lock.yml"
+        },
+        {
+          "active_day_rate": 0.16417910447761194,
+          "distance_to_center": 0.3717411088295756,
+          "elapsed_median_seconds": 74.0,
+          "failure_rate": 0.8181818181818182,
+          "hour_entropy_bits": 1.3221793455166666,
+          "interval_median_seconds": 604822.0,
+          "night_share_utc": 0.0,
+          "observation_span_days": 67,
+          "repo_id": 1223582292,
+          "run_count": 11,
+          "schedule_share": 0.9090909090909091,
+          "silhouette_sample": 0.42495669377591355,
+          "skipped_rate": 0.0,
+          "webhook_share": 2.7755575615628914e-17,
+          "workflow_path": ".github/workflows/rust-expert.lock.yml"
+        }
+      ],
+      "share_of_clustered": 0.1345739471106758,
+      "share_of_total": 0.12056862056862057
+    },
+    {
+      "center_original_units": {
+        "active_day_rate": 0.6682872914478412,
+        "elapsed_median_seconds": 2.5665821525060513,
+        "failure_rate": 0.6749820572971128,
+        "hour_entropy_bits": 2.7024066989876903,
+        "interval_median_seconds": 579.6799817232531,
+        "night_share_utc": 0.2822176016750856,
+        "run_count": 149.28803414886684,
+        "schedule_share": 0.07521369946907219,
+        "skipped_rate": 0.7792612107766255,
+        "webhook_share": 0.9170542315792294
+      },
+      "cluster_id": 4,
+      "cluster_status": "clustered",
+      "count": 1183,
+      "prototype_name_zh": "Webhook高频触发且高跳过短任务",
+      "prototype_slug": "webhook_high_skip_fast",
+      "rationale": "由 Webhook 事件主导（webhook_share>=0.70），高频运行（run_count>=60）但 skipped_rate>=0.50 且中位耗时<=30s。",
+      "raw_stats": {
+        "active_day_rate": {
+          "mean": 0.6682872914475201,
+          "median": 0.8,
+          "non_null": 1183,
+          "p25": 0.3684210526315789,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "dispatch_share": {
+          "mean": 0.007732068951521969,
+          "median": 0.0,
+          "non_null": 1183,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.007683511393550941
+        },
+        "elapsed_median_seconds": {
+          "mean": 6.737954353338969,
+          "median": 2.0,
+          "non_null": 1183,
+          "p25": 2.0,
+          "p75": 2.0,
+          "p90": 3.0
+        },
+        "elapsed_p90_seconds": {
+          "mean": 19047.488165680476,
+          "median": 3.0,
+          "non_null": 1183,
+          "p25": 2.0,
+          "p75": 114.65000000000006,
+          "p90": 510.1999999999998
+        },
+        "event_entropy_bits": {
+          "mean": 0.3417515120264737,
+          "median": 0.0,
+          "non_null": 1183,
+          "p25": -0.0,
+          "p75": 0.5578016701680019,
+          "p90": 1.1337807469715906
+        },
+        "failure_rate": {
+          "mean": 0.45692623415587297,
+          "median": 0.3333333333333333,
+          "non_null": 708,
+          "p25": 0.0435306682941715,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "hour_entropy_bits": {
+          "mean": 2.702406698990136,
+          "median": 2.703262664191097,
+          "non_null": 1183,
+          "p25": 1.9607373795279417,
+          "p75": 3.724665922161358,
+          "p90": 4.275154800786117
+        },
+        "interval_median_seconds": {
+          "mean": 47069.500422654266,
+          "median": 626.5,
+          "non_null": 1183,
+          "p25": 24.25,
+          "p75": 21600.0,
+          "p90": 49284.39999999993
+        },
+        "mean_runs_per_active_day": {
+          "mean": 33.96726132620159,
+          "median": 4.9361702127659575,
+          "non_null": 1183,
+          "p25": 2.5276645435244163,
+          "p75": 11.417934031206794,
+          "p90": 38.237037037037034
+        },
+        "night_share_utc": {
+          "mean": 0.2822176016754053,
+          "median": 0.24880597853570827,
+          "non_null": 1183,
+          "p25": 0.0702812228957285,
+          "p75": 0.4,
+          "p90": 0.6666666666666666
+        },
+        "observation_span_days": {
+          "mean": 85.7396449704142,
+          "median": 66.0,
+          "non_null": 1183,
+          "p25": 22.0,
+          "p75": 130.0,
+          "p90": 195.0
+        },
+        "retry_rate": {
+          "mean": 0.014723882588023434,
+          "median": 0.0,
+          "non_null": 1183,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.02145962022420498
+        },
+        "run_count": {
+          "mean": 2654.711749788673,
+          "median": 146.0,
+          "non_null": 1183,
+          "p25": 29.5,
+          "p75": 617.5,
+          "p90": 2659.5999999999995
+        },
+        "schedule_share": {
+          "mean": 0.07521369946904485,
+          "median": 0.0,
+          "non_null": 1183,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.15761944329040278
+        },
+        "skipped_rate": {
+          "mean": 0.779261210777515,
+          "median": 0.9118825100133512,
+          "non_null": 1183,
+          "p25": 0.6539750957854407,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "webhook_share": {
+          "mean": 0.9170542315794331,
+          "median": 1.0,
+          "non_null": 1183,
+          "p25": 0.9883474188430559,
+          "p75": 1.0,
+          "p90": 1.0
+        }
+      },
+      "representative_workflows": [
+        {
+          "active_day_rate": 0.9545454545454546,
+          "distance_to_center": 1.2173284985167379,
+          "elapsed_median_seconds": 3.0,
+          "failure_rate": 0.7692307692307693,
+          "hour_entropy_bits": 3.4984958108619093,
+          "interval_median_seconds": 496.0,
+          "night_share_utc": 0.20238095238095238,
+          "observation_span_days": 22,
+          "repo_id": 1077889760,
+          "run_count": 168,
+          "schedule_share": 0.0,
+          "silhouette_sample": 0.3816510918405233,
+          "skipped_rate": 0.9226190476190477,
+          "webhook_share": 0.9226190476190477,
+          "workflow_path": ".github/workflows/smoke-playwright-docker-sbx.lock.yml"
+        },
+        {
+          "active_day_rate": 0.9545454545454546,
+          "distance_to_center": 1.2210919075571518,
+          "elapsed_median_seconds": 3.0,
+          "failure_rate": 0.6363636363636364,
+          "hour_entropy_bits": 3.474746552236061,
+          "interval_median_seconds": 514.0,
+          "night_share_utc": 0.17857142857142858,
+          "observation_span_days": 22,
+          "repo_id": 1077889760,
+          "run_count": 168,
+          "schedule_share": 0.0,
+          "silhouette_sample": 0.3760657092471503,
+          "skipped_rate": 0.9345238095238095,
+          "webhook_share": 0.9345238095238095,
+          "workflow_path": ".github/workflows/smoke-playwright-cloud-hypervisor.lock.yml"
+        },
+        {
+          "active_day_rate": 0.9545454545454546,
+          "distance_to_center": 1.2313548626205517,
+          "elapsed_median_seconds": 3.0,
+          "failure_rate": 0.6666666666666666,
+          "hour_entropy_bits": 3.4719020920146075,
+          "interval_median_seconds": 497.0,
+          "night_share_utc": 0.18072289156626506,
+          "observation_span_days": 22,
+          "repo_id": 1077889760,
+          "run_count": 166,
+          "schedule_share": 0.0,
+          "silhouette_sample": 0.3800484504671915,
+          "skipped_rate": 0.9457831325301205,
+          "webhook_share": 0.9457831325301205,
+          "workflow_path": ".github/workflows/smoke-playwright-gvisor.lock.yml"
+        }
+      ],
+      "share_of_clustered": 0.1158667972575906,
+      "share_of_total": 0.1038083538083538
+    },
+    {
+      "center_original_units": {
+        "active_day_rate": 0.682669553644959,
+        "elapsed_median_seconds": 78.09838195846297,
+        "failure_rate": 0.826127774190339,
+        "hour_entropy_bits": 0.886973376616463,
+        "interval_median_seconds": 140319.50915158915,
+        "night_share_utc": 0.9349807719437251,
+        "run_count": 15.928500971505056,
+        "schedule_share": 0.9168191609847423,
+        "skipped_rate": 0.03715894656994562,
+        "webhook_share": 0.01597633729296538
+      },
+      "cluster_id": 5,
+      "cluster_status": "clustered",
+      "count": 1043,
+      "prototype_name_zh": "UTC深夜定时高失败任务",
+      "prototype_slug": "scheduled_utc_night_failing",
+      "rationale": "定时触发为主，运行集中在 UTC 00:00-05:59（night_share_utc>=0.70），且 failure_rate>=0.70。",
+      "raw_stats": {
+        "active_day_rate": {
+          "mean": 0.6826695536446562,
+          "median": 0.7708333333333334,
+          "non_null": 1043,
+          "p25": 0.35,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "dispatch_share": {
+          "mean": 0.06720450172312324,
+          "median": 0.0,
+          "non_null": 1043,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.11365079365079386
+        },
+        "elapsed_median_seconds": {
+          "mean": 989.1927133269415,
+          "median": 87.0,
+          "non_null": 1043,
+          "p25": 24.0,
+          "p75": 216.25,
+          "p90": 404.80000000000024
+        },
+        "elapsed_p90_seconds": {
+          "mean": 2371.206519654842,
+          "median": 130.60000000000002,
+          "non_null": 1043,
+          "p25": 42.699999999999996,
+          "p75": 316.0,
+          "p90": 687.5
+        },
+        "event_entropy_bits": {
+          "mean": 0.08469092934289513,
+          "median": 0.0,
+          "non_null": 1043,
+          "p25": -0.0,
+          "p75": -0.0,
+          "p90": 0.3312760464795451
+        },
+        "failure_rate": {
+          "mean": 0.8195535009756573,
+          "median": 1.0,
+          "non_null": 1005,
+          "p25": 0.8220858895705522,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "hour_entropy_bits": {
+          "mean": 0.886973376611468,
+          "median": 0.9182958340544896,
+          "non_null": 1043,
+          "p25": 0.11839804465914677,
+          "p75": 1.4084220774058829,
+          "p90": 1.7967699225941771
+        },
+        "interval_median_seconds": {
+          "mean": 361376.0632790029,
+          "median": 86463.0,
+          "non_null": 1043,
+          "p25": 86399.0,
+          "p75": 259131.25,
+          "p90": 604907.9
+        },
+        "mean_runs_per_active_day": {
+          "mean": 1.1382416178498946,
+          "median": 1.0,
+          "non_null": 1043,
+          "p25": 1.0,
+          "p75": 1.0,
+          "p90": 1.0909090909090908
+        },
+        "night_share_utc": {
+          "mean": 0.934980771943086,
+          "median": 1.0,
+          "non_null": 1043,
+          "p25": 0.90625,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "observation_span_days": {
+          "mean": 52.08533077660594,
+          "median": 45.0,
+          "non_null": 1043,
+          "p25": 12.0,
+          "p75": 67.5,
+          "p90": 120.0
+        },
+        "retry_rate": {
+          "mean": 0.004378605155673521,
+          "median": 0.0,
+          "non_null": 1043,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "run_count": {
+          "mean": 33.05848513902205,
+          "median": 14.0,
+          "non_null": 1043,
+          "p25": 4.0,
+          "p75": 59.5,
+          "p90": 88.0
+        },
+        "schedule_share": {
+          "mean": 0.9168191609843794,
+          "median": 1.0,
+          "non_null": 1043,
+          "p25": 1.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "skipped_rate": {
+          "mean": 0.03715894657026345,
+          "median": 0.0,
+          "non_null": 1043,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "webhook_share": {
+          "mean": 0.01597633729249731,
+          "median": 0.0,
+          "non_null": 1043,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 5.551115123126256e-18
+        }
+      },
+      "representative_workflows": [
+        {
+          "active_day_rate": 0.5238095238095238,
+          "distance_to_center": 0.7465367940432847,
+          "elapsed_median_seconds": 105.0,
+          "failure_rate": 1.0,
+          "hour_entropy_bits": 0.8453509366224364,
+          "interval_median_seconds": 172865.0,
+          "night_share_utc": 1.0,
+          "observation_span_days": 21,
+          "repo_id": 1351814865,
+          "run_count": 11,
+          "schedule_share": 1.0,
+          "silhouette_sample": 0.446615745690621,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/smoke-github-claude.lock.yml"
+        },
+        {
+          "active_day_rate": 0.5238095238095238,
+          "distance_to_center": 0.7511344282931431,
+          "elapsed_median_seconds": 105.0,
+          "failure_rate": 1.0,
+          "hour_entropy_bits": 0.9940302114769565,
+          "interval_median_seconds": 172974.0,
+          "night_share_utc": 1.0,
+          "observation_span_days": 21,
+          "repo_id": 1351814865,
+          "run_count": 11,
+          "schedule_share": 1.0,
+          "silhouette_sample": 0.44277312876326336,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/smoke-service-ports.lock.yml"
+        },
+        {
+          "active_day_rate": 0.5238095238095238,
+          "distance_to_center": 0.7545588652759788,
+          "elapsed_median_seconds": 109.0,
+          "failure_rate": 1.0,
+          "hour_entropy_bits": 0.9940302114769565,
+          "interval_median_seconds": 172860.5,
+          "night_share_utc": 1.0,
+          "observation_span_days": 21,
+          "repo_id": 1351814865,
+          "run_count": 11,
+          "schedule_share": 1.0,
+          "silhouette_sample": 0.4424946772308501,
+          "skipped_rate": 0.0,
+          "webhook_share": 0.0,
+          "workflow_path": ".github/workflows/smoke-opencode.lock.yml"
+        }
+      ],
+      "share_of_clustered": 0.10215475024485798,
+      "share_of_total": 0.09152334152334152
+    }
+  ],
+  "isolated_single_run_group": {
+    "cluster_id": -1,
+    "cluster_status": "isolated_single_run",
+    "count": 1186,
+    "prototype_name_zh": "单次运行（观测期仅见1次）",
+    "prototype_slug": "single_run_observed_once",
+    "rationale": "在 2025-08-14 to 2026-09-21 UTC 观测窗口内仅记录到 1 次运行，无运行间隔与节律统计量，单独隔离追踪。",
+    "raw_stats": {
+      "active_day_rate": {
+        "mean": 1.0,
+        "median": 1.0,
+        "non_null": 1186,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "dispatch_share": {
+        "mean": 0.11973018549747048,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 1.0
+      },
+      "elapsed_median_seconds": {
+        "mean": 4812.178752107926,
+        "median": 52.0,
+        "non_null": 1186,
+        "p25": 11.0,
+        "p75": 208.5,
+        "p90": 370.5
+      },
+      "elapsed_p90_seconds": {
+        "mean": 4812.178752107926,
+        "median": 52.0,
+        "non_null": 1186,
+        "p25": 11.0,
+        "p75": 208.5,
+        "p90": 370.5
+      },
+      "event_entropy_bits": {
+        "mean": 0.0,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": -0.0,
+        "p90": -0.0
+      },
+      "failure_rate": {
+        "mean": 0.775491113189897,
+        "median": 1.0,
+        "non_null": 1069,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "hour_entropy_bits": {
+        "mean": 0.0,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": -0.0,
+        "p90": -0.0
+      },
+      "interval_median_seconds": {
+        "mean": null,
+        "median": null,
+        "non_null": 0,
+        "p25": null,
+        "p75": null,
+        "p90": null
+      },
+      "mean_runs_per_active_day": {
+        "mean": 1.0,
+        "median": 1.0,
+        "non_null": 1186,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "night_share_utc": {
+        "mean": 0.15092748735244518,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 1.0
+      },
+      "observation_span_days": {
+        "mean": 1.0,
+        "median": 1.0,
+        "non_null": 1186,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "retry_rate": {
+        "mean": 0.031197301854974706,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 0.0
+      },
+      "run_count": {
+        "mean": 1.0,
+        "median": 1.0,
+        "non_null": 1186,
+        "p25": 1.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "schedule_share": {
+        "mean": 0.6349072512647554,
+        "median": 1.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "skipped_rate": {
+        "mean": 0.046374367622259695,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 0.0
+      },
+      "webhook_share": {
+        "mean": 0.24536256323777403,
+        "median": 0.0,
+        "non_null": 1186,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 1.0
+      }
+    },
+    "representative_workflows": [
+      {
+        "active_day_rate": 1.0,
+        "cluster_status": "isolated_single_run",
+        "elapsed_median_seconds": 2.0,
+        "failure_rate": null,
+        "hour_entropy_bits": -0.0,
+        "interval_median_seconds": null,
+        "night_share_utc": 0.0,
+        "observation_span_days": 1,
+        "repo_id": 14648766,
+        "run_count": 1,
+        "schedule_share": 0.0,
+        "single_run_reason": "run_count_eq_1_no_interval_or_rhythm",
+        "skipped_rate": 1.0,
+        "webhook_share": 1.0,
+        "workflow_path": ".github/workflows/flaky-fix-verifier.lock.yml"
+      },
+      {
+        "active_day_rate": 1.0,
+        "cluster_status": "isolated_single_run",
+        "elapsed_median_seconds": 2.0,
+        "failure_rate": null,
+        "hour_entropy_bits": -0.0,
+        "interval_median_seconds": null,
+        "night_share_utc": 0.0,
+        "observation_span_days": 1,
+        "repo_id": 14648766,
+        "run_count": 1,
+        "schedule_share": 0.0,
+        "single_run_reason": "run_count_eq_1_no_interval_or_rhythm",
+        "skipped_rate": 1.0,
+        "webhook_share": 1.0,
+        "workflow_path": ".github/workflows/reviewer-claude.lock.yml"
+      },
+      {
+        "active_day_rate": 1.0,
+        "cluster_status": "isolated_single_run",
+        "elapsed_median_seconds": 1188.0,
+        "failure_rate": 0.0,
+        "hour_entropy_bits": -0.0,
+        "interval_median_seconds": null,
+        "night_share_utc": 1.0,
+        "observation_span_days": 1,
+        "repo_id": 26784827,
+        "run_count": 1,
+        "schedule_share": 0.0,
+        "single_run_reason": "run_count_eq_1_no_interval_or_rhythm",
+        "skipped_rate": 0.0,
+        "webhook_share": 0.0,
+        "workflow_path": ".github/workflows/api-diff-worker.lock.yml"
+      }
+    ],
+    "share_of_total": 0.10407160407160407,
+    "single_run_reason": "run_count_eq_1_no_interval_or_rhythm"
+  },
+  "isolated_single_run_workflows": 1186,
+  "observation_window_utc": "2025-08-14 to 2026-09-21 UTC",
+  "primary_seed": 42,
+  "selected_k": 6,
+  "source_application_id": "app-20261128094503-0046",
+  "total_workflows": 11396
+}
