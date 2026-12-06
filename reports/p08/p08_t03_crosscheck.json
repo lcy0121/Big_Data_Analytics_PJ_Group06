@@ -1,0 +1,51 @@
+{
+  "base_acceptance_sha256": "edf70da4a2c0dea3b417ac0d4794d754961cfcc75e4027155be342be0f9b4245",
+  "duckdb": "2.0.1",
+  "inputs": {
+    "p01": "full-7ad7075ddaffa6b22dbc62527fef47fd39aec7373769c1ea70be6c2ce1b76ceb",
+    "p02": "app-20261202010901-0048_7fbbdb78",
+    "p03": "p03-0655cad6398456fffb1dfb655e7f7cf4594936488710292e65b19ab427928280",
+    "p04": "app-20261202012513-0051",
+    "p05": "app-20261202012132-0050"
+  },
+  "queries": {
+    "Q1": {
+      "created_at_utc": "2026-07-12 10:33:20",
+      "elapsed_seconds": 256188.0,
+      "mad_seconds": 330.0,
+      "median_seconds": 1788.0,
+      "n_history": 64,
+      "reason": "longer_elapsed",
+      "run_attempts": 4,
+      "run_id": 29189310525,
+      "score": 0.9980805075747837,
+      "score_at_utc": "2026-07-15 09:43:08",
+      "score_status": "scored"
+    },
+    "Q2": {
+      "descending_rank": 24253,
+      "percentile_pct": 98.53518792442073,
+      "score_le": 1631387,
+      "scored_runs": 1655639
+    },
+    "Q3": {
+      "archived_attempts": 142,
+      "unique_archived_runs": 135,
+      "workflow_runs": 1102
+    },
+    "Q3b": {
+      "archived_attempts": 142,
+      "unique_archived_runs": 135,
+      "workflow_runs": 1102
+    },
+    "Q4": {
+      "cluster_id": 4,
+      "cluster_size": 1183,
+      "cluster_status": "clustered",
+      "run_count": 1102
+    }
+  },
+  "run_id": 29189310525,
+  "sql_sha256": "4cdf7cc9b5e7bd8eefb1e7a902c58e72184d4f8d8b4ccbe29fff59ee5c2b7c3b",
+  "workflow_archive_count_mismatches": 0
+}

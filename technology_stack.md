@@ -1,19 +1,19 @@
 # 技术栈与数据接口
 
-P00–P07 已验收。Python 3 锁 PyArrow 25.0.1、NumPy 1.26.3、scikit-learn 1.6.1。P03 另验 CPython 3.12.7 / PyArrow 16.1.0，P04 另验 CPython 3.12.4 / PyArrow 22.0.0 / NumPy 2.2.6 / scikit-learn 1.6.1。P05-T01 在 CPython 3.12.14 / PySpark 4.0.1 / JDK 21 与课程 Spark 2 全量对账；T02/T03 正式回放用 Windows 11 / CPython 3.12.10。[计划](plan.md) · [锁定版本](requirements.txt) · [第三方声明](THIRD_PARTY_NOTICES.md)
+P00–P08 已验收。Python 3 锁 PyArrow 25.0.1、NumPy 1.26.3、scikit-learn 1.6.1。另验 P03（CPython 3.12.7 / Arrow 16.1.0）、P04（3.12.4 / Arrow 22.0.0 / NumPy 2.2.6 / sklearn 1.6.1）。P05-T01 用 3.12.14 / PySpark 4.0.1 / JDK 21 对账课程 Spark 2 全量，T02/T03 用 Windows 11 / 3.12.10 回放。 [计划](plan.md) · [锁定版本](requirements.txt) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 按流程选型
 
 | 任务 | 工具、处理与交付 |
 |---|---|
 | P01 输入 | unar 解 RAR，PyArrow 投影，tarfile 建 attempt 索引；样本/全量已验。教师示例有 iter_shards、pandas load_runs、DuckDB query。 |
-| P02 清洗与覆盖 | Linux/JVM 的 spark-submit 以 PySpark SQL/DataFrame 清洗、分区聚合，验实际节点、主键、状态、UTC 后发布不可变 Snappy Parquet。按负载而非逐 run 分区。PyArrow、tarfile 核成员大小/重数；SQLite 3.53.1 以唯一 run 左连同仓非空 ZIP，按 UTC 创建月 × 原始 event 汇总。[覆盖报告](reports/p02/p02_t04_coverage.json) · [部署](https://spark.apache.org/docs/latest/cluster-overview.html) · [Parquet](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html) |
-| P03 四表与集群画像 | PyArrow dataset/compute、NumPy 按仓库与精确路径排序扫描。165 原片或 36 清洗分片均得 4,112,526 run、11,396 个工作流、59 个 UTC 周，单进程约 1–2 分钟，有手算和 11 项对账。Spark 2 RDD、Python 2.7 标准库按 UTC 整数微秒复算；三 Worker 双跑，每轮 24 个 gzip 分区记录产出节点，逐键比 106 列类型、空值、数值，绝对/相对容差各 1e-12。[实现](ghawtrace/features.py) · [复跑](reports/p03/p03_t02_repeat.json) |
+| P02 清洗与覆盖 | Linux/JVM 用 spark-submit、PySpark SQL/DataFrame 按负载分区清洗、聚合；核节点、键、状态、UTC 后发不可变 Snappy Parquet。PyArrow/tarfile 核成员大小与重数，SQLite 3.53.1 左连唯一 run 与同仓非空 ZIP，按 UTC 创建月 × 原始 event 汇总。 [覆盖报告](reports/p02/p02_t04_coverage.json) · [部署](https://spark.apache.org/docs/latest/cluster-overview.html) · [Parquet](https://spark.apache.org/docs/latest/sql-data-sources-parquet.html) |
+| P03 四表与集群画像 | PyArrow dataset/compute、NumPy 按仓库与精确路径排序扫描。165 原片/36 清洗片均为 4,112,526 run、11,396 工作流、59 UTC 周；单进程 1–2 分钟，手算及 11 项对账。Spark 2 RDD/Python 2.7 标准库按 UTC 整数微秒复算，三 Worker 双跑，各 24 个 gzip 分区记节点，逐键比 106 列类型、空值与数值（绝对/相对容差各 1e-12）。 [实现](ghawtrace/features.py) · [复跑](reports/p03/p03_t02_repeat.json) |
 | P04 聚类 | Python 2.7.5 缺 NumPy，Spark 2.0.0 居中变换拒绝 SparseVector。用 Py4J 调 JVM VectorAssembler、StandardScaler.fit、KMeans，以 Spark SQL 标准化。Python 3 比距离、轮廓、ARI 和原型。Spark ClusteringEvaluator 始于 2.3.0。[契约](#p04-clustering) · [Evaluator](https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.ml.evaluation.ClusteringEvaluator.html) |
 | P05 评分与回放 | Spark 2/4 按工作流重分区排序、有界窗口评分，各双跑并逐键比，独立复算 751 例。生命周期用 PyArrow、Python 逐工作流扫描，NumPy 合成序列测延迟/误报，真实面板逐周回放。[运行评分](#p05-scoring) · [生命周期](#p05-lifecycle) |
 | P06 日志 | tarfile/zipfile 按仓库、ZIP、成员解析，PyArrow 写表。[解析](#p06-parser) · [指纹](#p06-fingerprint-contract) · [全量](#p06-full-contract) |
 | P07 模型 | CPython 3.12.14、Isolation Forest。结构化基线 29,833 行（实现 `0753f0d`），正式双模型 15,605 个可比 run，以四组消融解释排名。[契约](#p07-model) · [IsolationForest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html) |
-| P08 集成 | SSH/SCP 编排 Spark 2/HDFS，DuckDB 2.0.1 核表，Streamlit 1.68.0、Plotly.py 7.2.0 展示画像至日志行与排名。基础双跑与正式四例已验。[复跑](README.md#p08-replay) · [演示](README.md#p08-course-demo) |
+| P08 集成 | SSH/SCP 编排 Spark 2/HDFS，DuckDB 2.0.1 验 Parquet 与五项 SQL，Streamlit 1.68.0 / Plotly.py 7.2.0 展示画像、排名与脱敏行。 [复跑](README.md#p08-replay) · [演示](README.md#p08-course-demo) |
 | P09 演示与协作（计划） | Git 管理源码、文档，按贡献编制报告和演示。[权限](AGENTS.md) |
 
 ## 课程资料与查阅路径
@@ -134,19 +134,19 @@ T02 在 T01 选定的日志中识别运行器重试、网关错误响应与重�
 
 ### P08 批次复跑与查询接口
 
-开发机从同一组 `runs/`、`logs/` 生成 P01、审计覆盖并转码。node1 提交 P02 清洗、P03 画像、P05 评分、P04 主跑及分区复跑。HDFS 产物导回开发机，核 P03 四表与 Spark 画像、P04 距离/原型、P05-T02 区间及 T03 回放。T03 按样本键复用原判读者裁决。分步运行见 `replay.json` 和日志，独立复算见 `checked.json`。[编排](ghawtrace/p08/replay.py) · [集群作业](ghawtrace/p08/cluster.sh) · [复核](ghawtrace/p08/verify_replay.py)
+开发机从同一组 `runs/`、`logs/` 生成 P01、核覆盖、转码。node1 提交清洗、画像、评分和两次聚类；HDFS 导回开发机核 P03 四表与 Spark 画像、P04 距离与原型、P05 区间与时间回放。T03 按键沿用原裁决。分步见 `replay.json` 与日志，独立核数见 `checked.json`。 [编排](ghawtrace/p08/replay.py) · [集群作业](ghawtrace/p08/cluster.sh) · [复核](ghawtrace/p08/verify_replay.py)
 
-两轮各用新的 P02 批次与 Spark 应用。DuckDB 逐键比 P03 四表、P05 评分业务列及生命周期区间，核盲审抽样及原裁决。Worker 实产行数按轮记录。P04 比两轮主跑及各轮主跑/分区复跑的标签一致率和调整兰德指数，记各类规模、差异数。[比较](ghawtrace/p08/compare_runs.py) · [两轮结果](reports/p08/p08_t01_replay_comparison.json)
+两轮独立 P02 批次、Spark 应用各记 Worker 实产。DuckDB 逐键比四张 P03 表、评分业务列及区间，核抽样和原裁决。P04 比两轮主跑及各轮分区复跑的赋类一致率、ARI、簇规模与差异数。 [比较](ghawtrace/p08/compare_runs.py) · [两轮结果](reports/p08/p08_t01_replay_comparison.json)
 
 查询配置 `mode,p01,p03,p04,scores,lifecycle`，路径相对配置文件。样本核 P01 的 run ID 及 P03、T01 引用的样本摘要；P03 直读 P01 投影时另核投影摘要。全量以 `coverage_report` 核 P01 运行表、归档索引 SHA-256（旧配置默认课程固定回执）；以 `p03_report` 核 P02 批次、清洗分片清单摘要、画像及周表摘要、T02 上游。两模式均核 T01 评分器 SHA-256 格式、P04 画像摘要、T02 周表摘要及行数。scikit-learn 原型取批次内 `prototypes.json`；Spark 另给 `spark_prototypes`，其 `source_application_id` 须与聚类清单一致。[配置](README.md#p08-replay)
 
-各会话以独立内存 DuckDB 只读扫描 Parquet。以 `repo_id,workflow_path` 核画像、聚类及运行分母，按唯一 `run_id` 核评分的仓库及工作流，以 `repo_id,run_id,attempt` 定位 TAR 内 ZIP。周图标出 `partial`、`unknown`、首次观测前、已触发区间；页面分列未评分、无区间告警、无归档、已有归档待解析。两类查询回执均记批次 ID 及行数。[样本](reports/p08/p08_t02_sample.json) · [全量](reports/p08/p08_t02_full.json)
+每会话独立内存 DuckDB 只读扫 Parquet。画像、聚类与运行分母按 `repo_id,workflow_path`，评分按唯一 `run_id` 核仓库与路径，归档按 `repo_id,run_id,attempt` 定位 ZIP。周图区分 partial、unknown、出现前及检出区间；页面区分未评分、无告警、无归档、待解析。查询回执记批次、行数。 [样本](reports/p08/p08_t02_sample.json) · [全量](reports/p08/p08_t02_full.json)
 
 可选 `p06`、`p07`。两端 `feature_groups` 至少一组，组名非空白，每组有列。指纹列须为 `fp_` 开头的 Python 标识符，禁止 `__missing` 后缀，跨组及组内忽略大小写仍唯一。P06 核成功清单、同批 P01/P02、归档索引及 `run_fingerprint.parquet`、`log_evidence.parquet` 摘要。按仓库、run、非空归档 attempt 核导出定位，成员名须有效、行号 ≥1。只展示 `redacted_excerpt`（至多 500 字符），缺摘录仍显示成员和行号。解析数、有效行、命中、可见时间按 run 展示，attempt 只筛证据行，晚于评分的指纹单列。[读取](ghawtrace/p08/log_evidence.py)
 
 P07 的 `structured_only/paired` 均读全量上游，取模样本与 P08 的 747-run 样本分母不同。核 P01 投影、P02 批次、P03 截点、P05 分片、P07 产物，按段复算排名。联合配置另核 P06 清单与表摘要。升幅 = 同批同段结构化名次 − 联合名次。模拟记 `source_kind=fixture`。[读取](ghawtrace/p08/model_rankings.py) · [模拟](reports/p08/p08_t02_advanced_checks.json)
 
-正式 `replay_advanced` 从已验全量集群配置生成 P07 基线，按同轮索引重读 TAR 生成 P06，再重训双模型、消融并发布 P08 配置。回执记逐步耗时、节点行数、依赖和六表摘要。固定参考与集群续跑各核自己的 P02 批次。[续跑回执](reports/p08/p08_t01_course_advanced.json) · [四例](reports/p08/p08_course_demo.json)
+`replay_advanced` 从已验集群配置建 P07 基线，按同轮索引重读 TAR 建 P06，再重训双模型和消融、发布查询配置。回执记耗时、节点行数、依赖、六表摘要。参考与续跑各自核 P02 批次。[五项原 SQL 复跑](README.md#p08-course-demo) [续跑回执](reports/p08/p08_t01_course_advanced.json) · [四例](reports/p08/p08_course_demo.json)
 
 ## 环境定版与复现
 
