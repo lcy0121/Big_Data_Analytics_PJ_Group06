@@ -25,6 +25,19 @@ TZ=UTC SPARK_LOCAL_IP=127.0.0.1 PYTHONPATH="$PWD/ghawtrace/p02:$PWD" PYSPARK_PYT
   python -m unittest discover -s tests -v
 ```
 
+<a id="submission-sync"></a>
+
+## 更新课堂提交包
+
+`submission/01-源码及使用说明/GH-AWTrace/` 是课堂版的打包来源。它的查询页默认展示随包四例，传入 `--config` 后可查完整批次。根目录的开发版查询页要求传入 `--config`。两个版本各有自己的使用场景和测试入口。[随包复现手册](submission/01-源码及使用说明/GH-AWTrace/实验复现.md)
+
+在展开目录修改课堂版后，从仓库根目录执行以下命令。同步工具读取该目录中已跟踪及未被 Git 忽略的新增文件，更新同级 ZIP，并将内部使用说明复制到外层。`--check` 只核对归档成员、每个文件的内容和两份说明。
+
+```sh
+python3 tools/sync_submission.py
+python3 tools/sync_submission.py --check
+```
+
 <a id="full-replay"></a>
 
 ## 从原件生成完整演示
@@ -95,9 +108,9 @@ cmp "$DEST/duckdb-case.json" reports/p08/p08_t03_crosscheck.json
 ### 模型与时间边界
 
 - **聚类。** 对十项特征进行对数或原值变换，在多运行工作流上以中位数填补、样本标准差归一化。Spark 与 scikit-learn 比 K=4–8、种子 42/102/202，按轮廓、规模、稳定性与代表样本选择 K=6。[特征与参数](ghawtrace/p04/spec.py) · [选型实测](reports/p04/p04_k_selection.json)
-- **运行评分。** 按最终更新时间取同工作流此前至多 64 个合格 run；同刻完成共享此前历史。每项至少 5 个参照。耗时偏差 `d` 的分数为 `d / (d + max(1 秒, 1.4826 × MAD))`。重试项用历史尾频，两项取可用最大值，记录 `scored/partial/unscored` 及原因。[评分实现](ghawtrace/p05/score_runs.py)
+- **运行评分。** 按最终更新时间取同工作流此前至多 64 个合格 run；同刻完成共享此前历史。每项至少 5 个参照。耗时与历史中位数的绝对差 `d` 对应的分数为 `d / (d + max(1 秒, 1.4826 × MAD))`。重试项用历史尾频，两项取可用最大值，记录 `scored/partial/unscored` 及原因。[评分实现](ghawtrace/p05/score_runs.py)
 - **生命周期。** 用连续周的运行数检测沉寂、恢复、突发；未知周打断连续性，部分周有活动可结束沉寂。按 33/13/12 周划分基线、调参、评估，评估前冻结阈值。[参数与限制](reports/p05/p05_t03_parameter_evidence.json)
-- **日志指纹。** 按索引逐 TAR/ZIP 读取，优先整 job，否则选目标步骤。记解析状态、非空行数和每百行命中频率，排除围栏引用等干扰。解析成功零命中为 0，缺目标或失败为空。可见时刻取 run 更新与有效日志最晚时间的较大值；缺更新时可用日志时间。评分后才可见的指纹排除。[解析与规则](ghawtrace/p06/fingerprint.py) · [全量归并](ghawtrace/p06/full_pipeline.py)
+- **日志指纹。** 按索引逐 TAR/ZIP 读取，优先整 job，否则选目标步骤。记解析状态、非空行数和每百行命中频率，排除围栏引用等干扰。按 run 汇总时，有有效行且零命中记 0；有效行数为零时，计数和频率均记空。可见时刻取 run 更新与有效日志最晚时间的较大值；缺更新时可用日志时间。评分后才可见的指纹排除。[解析与规则](ghawtrace/p06/fingerprint.py) · [全量归并](ghawtrace/p06/full_pipeline.py)
 - **联合排名。** 2026-08-01 前训练、8 月验证、9 月起评估，以 P05 评分时点切分。仅训练段拟合预处理；两套 Isolation Forest 共用行集及种子 42，各 128 棵树。逐组去掉指纹并重训以解释排名变化。[选样](ghawtrace/p07/cohort.py) · [训练](ghawtrace/p07/model.py)
 
 ## 课程资料与查阅路径
