@@ -98,7 +98,7 @@ cmp "$DEST/duckdb-case.json" reports/p08/p08_t03_crosscheck.json
 
 | 产物 | 每行代表什么 | 使用时注意 |
 |---|---|---|
-| `runs_input`、`runs_clean` | 一个 `run_id` | 原片 19 列，P01 投影 13 列；转成 Parquet 1.0/Snappy 供 Spark 2 读取。创建时间无效隔离；未完成 run 仍计活动。 |
+| `runs_input`、`runs_clean` | 一个 `run_id` | 原片 19 列。P01 取 13 列写成本地 `runs_input.parquet`（实测 Parquet 2.6/Snappy）。集群复跑时，开发机从原片取相同的 13 列，转为 Parquet 1.0/Snappy，再上传给 Spark 2 清洗。创建时间无效的记录隔离，未完成 run 仍计活动。 |
 | `workflow_profile`、`workflow_event_mix` | 一个工作流；一个工作流的一种事件 | 跳过率除以全部 run，失败率除以 success + failure，重试率以已完成且尝试数有效的 run 为分母。零分母记空。 |
 | `workflow_week`、`workflow_asof` | 工作流 × UTC 周；工作流 × 截点 | 区分完整周零活动、出现前、部分周与未知。截点只使用此前可见信息。Spark 2 用[项目读取器](ghawtrace/p03/read_features.py)恢复 UTC 微秒字段。 |
 | `workflow_clusters`、`run_scores` | 一个工作流；一次运行 | 仅一次运行归入原型 −1。每个 run 保留评分状态、支持数和原因，未评分也保留行。 |
@@ -112,7 +112,7 @@ cmp "$DEST/duckdb-case.json" reports/p08/p08_t03_crosscheck.json
 - **聚类。** 对十项特征进行对数或原值变换，在多运行工作流上以中位数填补、样本标准差归一化。Spark 与 scikit-learn 比 K=4–8、种子 42/102/202，按轮廓、规模、稳定性与代表样本选择 K=6。[特征与参数](ghawtrace/p04/spec.py) · [选型实测](reports/p04/p04_k_selection.json)
 - **运行评分。** 按最终更新时间取同工作流此前至多 64 个合格 run；同刻完成共享此前历史。每项至少 5 个参照。耗时与历史中位数的绝对差 `d` 对应的分数为 `d / (d + max(1 秒, 1.4826 × MAD))`。重试项用历史尾频，两项取可用最大值，记录 `scored/partial/unscored` 及原因。[评分实现](ghawtrace/p05/score_runs.py)
 - **生命周期。** 用连续周的运行数检测沉寂、恢复、突发；未知周打断连续性，部分周有活动可结束沉寂。按 33/13/12 周划分基线、调参、评估，评估前冻结阈值。[参数与限制](reports/p05/p05_t03_parameter_evidence.json)
-- **日志指纹。** 按索引逐 TAR/ZIP 读取，优先整 job，否则选目标步骤。记解析状态、非空行数和每百行命中频率，排除围栏引用等干扰。按 run 汇总时，有有效行且零命中记 0；有效行数为零时，计数和频率均记空。可见时刻取 run 更新与有效日志最晚时间的较大值；缺更新时可用日志时间。评分后才可见的指纹排除。[解析与规则](ghawtrace/p06/fingerprint.py) · [全量归并](ghawtrace/p06/full_pipeline.py)
+- **日志指纹。** 按索引读取归档，优先整份 Agent job 日志，否则取目标步骤。每百行频率的分母是所选日志的所有非空行。代码围栏及其中的引用也计入行数，只在匹配指纹时跳过。按 run 合并解析成功的 attempt 后，有行无命中记 0，没有非空行时计数和频率均记空。指纹可见时刻取 run 更新时间与日志最晚时间的较晚者，缺更新时间时取日志时间。联合评分只用评分时已可见的指纹。[日志选取](ghawtrace/p06/parse_logs.py) · [匹配规则](ghawtrace/p06/fingerprint.py) · [按 run 归并](ghawtrace/p06/full_pipeline.py)
 - **联合排名。** 2026-08-01 前训练、8 月验证、9 月起评估，以 P05 评分时点切分。仅训练段拟合预处理；两套 Isolation Forest 共用行集及种子 42，各 128 棵树。逐组去掉指纹并重训以解释排名变化。[选样](ghawtrace/p07/cohort.py) · [训练](ghawtrace/p07/model.py)
 
 ## 课程资料与查阅路径
