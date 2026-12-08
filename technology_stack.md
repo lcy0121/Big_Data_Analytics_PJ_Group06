@@ -38,7 +38,7 @@ python3 tools/sync_submission.py
 python3 tools/sync_submission.py --check
 ```
 
-项目报告使用 TeX Live 2026 的 LuaLaTeX 和 `ctexart`。将 [LaTeX 源稿目录](submission/03-项目文档/LaTeX/)复制到临时目录，在其中连续运行两次 `lualatex 项目报告.tex`。检查中文、图表、引用后，用生成的 PDF 更新 [03 里的成稿](submission/03-项目文档/项目报告.pdf)。两张矢量图直接写在源稿中，查询页截图与源稿同目录。
+项目报告使用 TeX Live 2026 的 LuaLaTeX 和 `ctexart`，按 ICLR 2025 版式做中文排版，模板参数直接写在源稿中。实测西文使用 Times New Roman，未安装时采用 TeX 默认西文字体。将 [LaTeX 源稿目录](submission/03-项目文档/LaTeX/)复制到临时目录，在其中连续运行两次 `lualatex 项目报告.tex`。检查中文、图表、引用后，用生成的 PDF 更新 [03 里的成稿](submission/03-项目文档/项目报告.pdf)。两张矢量图直接写在源稿中，查询页截图与源稿同目录。
 
 <a id="full-replay"></a>
 

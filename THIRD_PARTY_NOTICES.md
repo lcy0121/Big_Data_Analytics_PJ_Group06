@@ -24,7 +24,7 @@
 | unar / lsar · RAR 解包、检查 | The Unarchiver CLI | [上游 LGPL v2.1](https://theunarchiver.com/command-line) · [Homebrew 标注 LGPL-2.1-or-later](https://formulae.brew.sh/formula/unar) |
 | OpenSSH、Bash、Git · 集群编排与版本管理 | 本机 10.3p1、3.2.57、2.56.1 | [OpenSSH 分组件](https://github.com/openssh/openssh-portable/blob/master/LICENCE) · [macOS Bash GPLv2 或更新](https://github.com/apple-oss-distributions/bash/blob/main/bash-3.2/shell.c) · [Git GPLv2](https://github.com/git/git/blob/master/COPYING) |
 
-项目报告用 TeX Live 2026 的 LuaLaTeX 和 ctex 2.6.5 排版。PDF 嵌入 Fandol 0.3 中文字体、Latin Modern 2.005 西文字体及 Computer Modern 数学字体的子集。流程图和时间线由本组绘制，截图取自随包查询页。[ctex](https://ctan.org/pkg/ctex) · [Fandol](https://ctan.org/pkg/fandol) · [Latin Modern](https://ctan.org/pkg/lm) · [Computer Modern](https://ctan.org/pkg/cm)
+项目报告用 TeX Live 2026 的 LuaLaTeX 和 ctex 2.6.5 排版。版心尺寸、标题与作者位置、摘要缩进和作者年份引文参照 [ICLR 2025 官方模板](https://github.com/ICLR/Master-Template/blob/master/iclr2025.zip)，使用 ctex 实现中文样式。PDF 嵌入 Fandol 0.3 中文字体、macOS 提供的 Times New Roman 西文字体、Latin Modern 2.005 等宽字体及 Computer Modern 数学字体的子集。流程图和时间线由本组绘制，截图取自随包查询页。[ctex](https://ctan.org/pkg/ctex) · [Fandol](https://ctan.org/pkg/fandol) · [Latin Modern](https://ctan.org/pkg/lm) · [Computer Modern](https://ctan.org/pkg/cm)
 
 ## P08 传递依赖
 
