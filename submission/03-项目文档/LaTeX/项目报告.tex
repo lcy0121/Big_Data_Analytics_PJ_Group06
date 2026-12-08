@@ -1,0 +1,208 @@
+% !TEX program = lualatex
+% 在本文件所在目录连续运行两次 lualatex 项目报告.tex，即可生成含交叉引用的 PDF。
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[top=24mm,bottom=22mm,left=24mm,right=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,array,graphicx,caption,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={GitHub Agent 工作流运行行为画像与异常发现},pdfauthor={大数据分析技术第6组},pdfsubject={课程项目报告}}
+\definecolor{ink}{HTML}{203440}
+\definecolor{teal}{HTML}{14645D}
+\definecolor{quiet}{HTML}{4B626A}
+\definecolor{mist}{HTML}{EAF3F1}
+\definecolor{linecolor}{HTML}{BFCFCE}
+\definecolor{ochre}{HTML}{985122}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{quiet}大数据分析技术\quad /\quad 课程项目报告}
+\rhead{\small\color{quiet}第 6 组}
+\rfoot{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\raggedright\sffamily\bfseries\color{teal}\Large,name={},number=\arabic{section},aftername=\quad,beforeskip=0pt,afterskip=8pt},
+subsection={format=\raggedright\sffamily\bfseries\color{ink}\normalsize,numbering=false,beforeskip=10pt,afterskip=3pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.30}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=5pt,hypcap=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\captionnote}[1]{{\small\color{quiet}#1\par}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{项目概览}{intro}
+{\sffamily\bfseries\fontsize{25}{32}\selectfont GitHub Agent 工作流\\运行行为画像与异常发现\par}
+\vspace{3pt}
+{\small 大数据分析技术 · 选题 5\qquad 2026 年 12 月\par}
+{\small 刘陈昱\quad 万明浩\quad 黄志成\quad 季雨昊\quad 龙启波\quad 张锦稷\par}
+\medskip
+\section{从一条运行记录能看出什么？}
+GitHub 上的 Agent 工作流可以按日巡查仓库，也可以在有人提交代码或打开拉取请求时运行。对一个每天运行的工作流，四周没有动静值得回查。对于平时只响应拉取请求的工作流，同样长的空窗可能很平常。判断变化之前，先要知道这个工作流平时怎样运行。
+
+我们用 GH-AWTrace 的运行记录研究工作流的日常行为。哪些工作流有相似的节律？一次运行或一段时间的活动偏离了多少？如果能读到日志，里面的记录会怎样改变我们优先检查的对象？系统把工作流画像、每周活动、单次运行和日志行连在一起，读者可以从一种行为原型一路追到一次具体的重试。
+\begin{center}
+\begin{tikzpicture}[font=\small, box/.style={draw=linecolor,fill=mist,rounded corners=2pt,align=center,minimum width=27mm,minimum height=13mm}, arr/.style={-{Stealth[length=2mm]},teal,semithick}]
+\node[box] (runs) at (0,1.10) {运行表\\触发、耗时、状态};
+\node[box] (clean) at (3.45,1.10) {Spark 清洗\\工作流画像、周表};
+\node[box] (basic) at (7.05,1.10) {聚类与异常分析\\原型、分数、区间};
+\node[box] (logs) at (0,-0.65) {日志归档\\按运行与尝试定位};
+\node[box] (finger) at (3.45,-0.65) {解析与脱敏\\日志指纹、证据行};
+\node[box] (joint) at (7.05,-0.65) {孤立森林\\比较两套排名};
+\node[box] (ui) at (10.65,0.25) {DuckDB 查询\\Streamlit 展示};
+\draw[arr] (runs)--(clean);\draw[arr] (clean)--(basic);
+\draw[arr] (logs)--(finger);\draw[arr] (finger)--(joint);
+\draw[arr] (basic)--(joint);\draw[arr] (basic.east)--(ui.west);\draw[arr] (joint.east)--(ui.west);
+\end{tikzpicture}
+\captionof{figure}{运行记录和日志在同一次运行上汇合。}\label{fig:flow}
+\end{center}
+\subsection{数据范围}
+论文收录了 25,014 个工作流定义\cite{trace}。我们以课程运行表中实际出现的“仓库 ID 与工作流文件路径”为单位，得到 2,969 个仓库、11,396 个工作流和 4,112,526 次运行。运行创建日期从 2025 年 8 月 14 日到 2026 年 9 月 21 日，全文时间均用 UTC。一次运行（run）可以有多次平台执行尝试（attempt）。
+\subsection{主要发现}
+我们在至少运行两次的工作流中识别出六类原型。两个日常定时群体的典型耗时分别为 45 秒和 298 秒。在一个有日志的案例中，平台只记录了一次尝试，归档里却有 149 行内部重试证据。在同批 5,622 次评估运行中，加入日志让它从第 797 名升到第 5 名。
+
+\newpage
+\section{数据怎样走过五台机器}
+课程包有 165 个运行表分片和 92 个日志 TAR。每个 TAR 收录一个仓库的 ZIP，每份 ZIP 对应一次平台尝试。我们先固定输入文件与摘要，再分别处理运行表和日志。两条路径在仓库、运行 ID 上对齐，查看原文时再展开到尝试、文件和行号。
+
+\subsection{先把计数的单位定下来}
+源表标记有归档的运行共 561,367 次。本组拿到的 92 个 TAR 中实际有 30,427 份 ZIP，归并同一运行的多次尝试后，覆盖 30,393 次运行、475 个工作流。表~\ref{tab:coverage} 各层都以全体运行为分母。归档覆盖随触发方式而异。以 2026 年 8 月为例，手动触发运行中有 28.77\% 拿得到归档，拉取请求触发的运行中为 1.80\%。
+\begin{center}
+\captionof{table}{从运行表到可读日志的实际覆盖}\label{tab:coverage}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+范围 & 唯一运行数 & 占全部运行 \\ \midrule
+出现在课程运行表 & 4,112,526 & 100.000\% \\
+在课程包找到至少一份归档 & 30,393 & 0.739\% \\
+解析出有效日志行 & 15,943 & 0.388\% \\
+至少命中一类日志指纹 & 6,667 & 0.162\% \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{开发中的三个决定}
+\key{11 月 20–27 日 · 清洗和画像。} 五台机器中，一台调度、三台执行 Spark 任务、一台提供 HDFS 存储。集群使用 Spark 2.0.0 和 Hadoop 2.7.7。老版本 Spark 无法直接读取原片的 Zstandard 压缩，我们选取所需的 13 列并转为 Snappy，再做集群清洗。首次清洗把 257 次尚未完成、结论为空的运行隔离了。保留其状态后，两次全量清洗都得到 4,112,526 个唯一运行。它们都参与活动计数，失败率另按有成功或失败结论的运行计算。
+
+\key{11 月 27 日至 12 月 2 日 · 画像、评分和回放。} 我们按周一对齐时间，从运行表生成 11,396 份画像和 672,364 条工作流周记录。周表区分“已观测但零运行”和“尚未观察到这个工作流”。评分另取当时可见的历史，避免用后来发生的失败解释先前的一次运行。
+
+\key{12 月 2–6 日 · 集成与复算。} 两轮集群复跑按键比对画像、评分和区间。三台计算节点实际写出评分 1,457,696、1,647,070 和 1,007,760 行。黄志成在 Windows、刘陈昱在 macOS 用同一批数据复核五项 SQL，得到了相同的案例结果。
+
+\subsection{分区实验}
+同样按仓库、触发事件和结论聚合，两种配置均输出 10,302 行，结果摘要相同。200 个分区用了 219 个任务、30.410 秒，改成 24 个分区后只用 43 个任务、21.607 秒。两次的 Shuffle 写入分别为 3.75 MB 和 2.95 MB。在这项聚合上，减少小任务节省了约 8.8 秒。
+
+\newpage
+\section{工作流有哪些典型节律？}
+我们为每个工作流统计运行次数、活跃天占比、运行间隔、耗时、失败率、跳过率、UTC 小时分布的熵、UTC 凌晨运行占比，以及定时和 Webhook 两种触发的占比。Webhook 指由仓库事件触发。只有一次运行的 1,186 个工作流没有相邻运行间隔，单独保留。其余 10,210 个进入 K-means 聚类。
+
+对运行次数、间隔和耗时取 $\log(1+x)$，用中位数填补缺失值，再将十个特征标准化，使量纲不同的指标可以共同决定距离。我们比较了 $K=4$ 至 $8$，每个取三个随机种子。最终用 $K=6$、种子 42 给工作流分组，再用各组最常见的行为为其命名。
+
+\begin{center}
+\captionof{table}{六种工作流原型及其典型运行表现}\label{tab:clusters}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+工作流原型 & 工作流数 & 耗时（秒） & 失败率 & 跳过率 \\ \midrule
+日常定时、高失败的短任务 & 3,272 & 45 & 100\% & 0\% \\
+Webhook 触发、较少失败 & 1,720 & 248.75 & 17.6\% & 0\% \\
+高频日常定时、较长耗时 & 1,618 & 298 & 37.9\% & 0\% \\
+低频定时、高失败 & 1,374 & 95.25 & 100\% & 0\% \\
+Webhook 高频触发、经常跳过 & 1,183 & 2 & 33.3\% & 91.2\% \\
+UTC 凌晨定时、高失败 & 1,043 & 87 & 100\% & 0\% \\ \bottomrule
+\end{tabularx}
+\end{center}
+\captionnote{每个工作流先算自身指标，表内再取组内非空值的中位数。失败率的分母为成功与失败次数之和，跳过率的分母为全部运行。组内失败率中位数为 100\% 的群体，仍有工作流成功过。}
+
+\subsection{触发次数多，实际花了多少时间？}
+两组 Webhook 工作流都响应仓库事件，其典型行为却相差很大。常规组的耗时中位数约四分钟，跳过率中位数为零。高频组的耗时中位数只有两秒，跳过率中位数达到 91.2\%。如果将一次触发都理解成一次完整执行，就会高估后一组的实际工作量。
+
+\subsection{六组的边界有多清楚？}
+固定种子 42 时，六组的轮廓系数为 0.2317。按三次种子平均，六组为 0.2230，八组为 0.2472。六组保留了表~\ref{tab:clusters} 中可以用原始单位解释的差别。跨引擎比较 Spark MLlib 与本地实现，调整兰德指数（ARI）为 0.9948，1 表示分组完全一致。改变分区后，仍有 45 个多次运行的工作流改变归类。
+
+一个边界案例共触发 7,592 次，中位间隔六分钟，跳过率却是零。它被分到高频 Webhook 组，到该中心与次近中心的距离分别为 4.34 和 4.44。查看具体工作流时，我们把原型和它自己的跳过率放在一起读。
+
+\newpage
+\section{怎样判定一次偏离和一段沉寂？}
+\subsection{一次运行与同一工作流的历史相比}
+我们取同一工作流最近最多 64 次符合条件的历史完成记录。设本次耗时为 $t$，历史中位数为 $m$，MAD 为历史耗时的中位数绝对偏差。耗时偏离的分项得分为
+\[
+  s_{\mathrm{time}}=\frac{|t-m|}{|t-m|+\max(1\,\mathrm{s},\;1.4826\,\mathrm{MAD})}.
+\]
+分母保留一秒下限，所以历史耗时完全相同也可以评分。另一分项衡量本次平台尝试次数在历史中有多罕见。每项至少需要 5 个有效历史值，总分取可用分项的最大值。
+
+运行 \code{29189310525} 有 64 个历史样本，耗时中位数为 1,788 秒，MAD 为 330 秒。这次用了 256,188 秒，约 71 小时，综合分为 0.99808，在 1,655,639 个完整可评分运行中排第 24,253。四次平台尝试都有可读日志，19,993 行有效文本均未匹配指纹。此例能定位耗时偏离，日志没有给出匹配的故障类型。
+
+\subsection{连续多少周没有运行才报沉寂？}
+系统用历史活跃周之间的间隔估计平时能等多久。沉寂阈值至少四周，也要达到历史间隔第 95 百分位的 1.5 倍（向上取整）。恢复记在重新出现运行的那一周。突发则看最近活跃周的典型运行量，连续两周达到阈值才报警。
+\begin{center}
+\begin{tikzpicture}[x=0.29cm,y=0.19cm,font=\footnotesize]
+\fill[mist] (3.5,0) rectangle (37.5,13);
+\foreach \n in {0,5,10}{\draw[linecolor,thin] (-0.5,\n)--(47.7,\n);\node[left,text=quiet] at (-0.8,\n){\n};}
+\foreach \i/\cnt in {0/13,1/1,2/1,3/4,38/1,39/1,40/1,41/1,42/1,43/1,44/1,45/1,46/1,47/1}
+{\fill[teal] (\i-0.30,0) rectangle (\i+0.30,\cnt);}
+\draw[ochre,dashed] (7,0)--(7,12);
+\node[anchor=west,text=ochre] at (7.3,10.3){12 月 8 日达到报警阈值};
+\node[text=teal] at (23,4.0){连续 34 个完整周为零};
+\node[anchor=west,text=teal] at (37.6,7.4){7 月 13 日恢复};
+\draw[teal,-{Stealth[length=1.6mm]}] (39.5,5.9)--(38,1.4);
+\node[anchor=west,text=quiet] at (-0.5,15.2){每周运行次数};
+\foreach \x/\lab in {0/2025-10-20,14/2026-01-26,27/04-27,38/07-13,47/09-14}
+{\draw[quiet] (\x,0)--(\x,-0.45);\node[below,text=quiet] at (\x,-0.55){\lab};}
+\end{tikzpicture}
+\captionof{figure}{\texttt{blog-auditor.lock.yml} 的 48 个完整周（仓库 1036865607）}\label{fig:weeks}
+\end{center}
+该工作流最初四周分别运行 13、1、1、4 次。零运行从 2025 年 11 月 17 日当周开始，系统在第四个零周报警，到 2026 年 7 月 13 日才再次观察到运行。图~\ref{fig:weeks} 将变化的起点和当时能判断变化的日期分开。
+
+\subsection{按时间回测}
+冻结阈值后，在 2026 年 6 月 29 日起的 12 个完整周内，系统报出 1,095 次沉寂、339 次突发和 127 次恢复。1,020 个沉寂区间到期末仍未观察到恢复。单人抽样复核中，高分运行 50 例有 50 例判为异常，随机运行 50 例有 11 例。被标记的区间有 35/40 判为真实变化。31 个对照区间中有 5 个判为变化、15 个证据不足。这些比例描述此次抽样。
+
+\newpage
+\section{日志为什么会改变排查顺序？}
+我们把日志里的内部重试、服务提供方错误、工具调用被拒和报告未完成归为四类指纹。解析器记录各类命中次数和每百行频率，并保留脱敏摘录。一次平台尝试内可以发生多次内部重试。全批共有 49,476 行脱敏证据，每行都保留尝试号、文件名和行号。
+
+\subsection{把两套模型放在同一批运行上}
+从有归档的运行中，筛出同时有可用日志和历史评分资料的 15,605 次运行，按评分时间分为训练 4,547 次、验证 5,436 次、评估 5,622 次，分界为 2026 年 8 月 1 日和 9 月 1 日。两套孤立森林均用 128 棵树、种子 42，预处理在训练段拟合。一套只读耗时、平台重试及历史画像，另一套再读日志指纹。孤立森林用随机切分将样本隔开，较容易单独分出的运行排名靠前。
+
+评估段的两份前 20 名单只重合 6 次运行。对联合模型新进入前 20 的 14 次运行，去掉内部重试特征并重训后，14 次排名均下降，13 次退出前 20。图~\ref{fig:screen} 是这 14 次中排名上升最多的一例。
+
+\begin{center}
+\fboxsep=2pt\fboxrule=0.35pt
+{\color{linecolor}\fbox{\includegraphics[width=.66\linewidth]{案例页面.png}}}
+\captionof{figure}{运行 33615349231 的随包查询页面（局部）}\label{fig:screen}
+\end{center}
+在这次运行的第一次平台尝试中，文件 \code{4_agent.txt} 第 1748 行写着
+\code{Retry attempt [numbers redacted]}。整份日志共有 3,213 行有效文本，命中 149 行。只看运行指标时它排第 797，加入日志后升到第 5。移除内部重试特征并重训后，它落到第 854。这个来回变化说明，反复出现的重试直接影响了它的排查优先级。
+
+\subsection{从“值得看”到“确有故障”还差什么？}
+我们另取 12 个排名上升样本和 12 个对照，隐藏名次，由 Codex 根据脱敏摘录判读，24 例均为证据不足。该盲样没有覆盖前述 14 个新入榜者。要区分正常恢复和任务受损，需要知道这次运行要完成什么、最终交付了什么。现有摘录无法据此估计误报率。
+
+\newpage
+\section{如何复看结果}
+打开“01-源码及使用说明”里的 \code{GH-AWTrace} 文件夹（ZIP 请先解压）。按随包《使用说明》安装 Python 3.12 环境和依赖，在该文件夹运行以下命令。
+\begin{center}\small\verb|python -m streamlit run ghawtrace/p08/app.py --server.address 127.0.0.1|\end{center}
+打开终端显示的网址，在侧栏“选择运行案例”中切换。四例都可直接浏览。要查其他工作流，按源码文件夹内的《实验复现》接入完整批次。
+\begin{center}
+\captionof{table}{四个随包案例各看什么}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+运行 ID & 在页面里可以查到的结果 \\ \midrule
+\code{33615349231} & 比较两套排名，再读尝试 1 的第一条内部重试摘录。\\
+\code{29189310525} & 耗时超出历史水平，四份归档均已解析，指纹命中为零。\\
+\code{16963156550} & 平台跳过了这次运行，仍记一次工作流活动，没有日志归档。\\
+\code{17621116514} & 工作流只运行过一次，历史不足以评分，未触发区间告警。\\ \bottomrule
+\end{tabularx}
+\end{center}
+\subsection{小组分工}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+刘陈昱 & 负责输入样本、归档覆盖、运行评分、联合模型及查询演示，统筹报告与提交材料。\\
+万明浩 & 搭建五机环境，完成 Spark 清洗、分区对照及多机运行核验。\\
+黄志成 & 构建工作流画像、周面板和历史特征，在 Windows 独立复算集群与案例结果。\\
+季雨昊 & 完成聚类、参数和稳定性比较，解释六种原型和边界案例。\\
+龙启波 & 实现沉寂、恢复和突发检测，负责时间回测与抽样判读。\\
+张锦稷 & 解析日志归档，提取指纹、核算覆盖，将脱敏摘录定位到原始日志行。\\
+\end{tabularx}
+
+\subsection{结语}
+三组结果互相补充。原型描述工作流的日常习惯，历史基线定位偏离的时刻，有日志时还能追到具体动作。第 797 名升到第 5 名的案例说明，保留一次运行内部的过程记录，会改变我们优先检查哪些运行。
+
+\begingroup\small
+\ctexset{section={format=\raggedright\sffamily\bfseries\color{ink}\normalsize,beforeskip=3pt,afterskip=0pt}}
+\renewcommand{\refname}{数据与参考文献}
+\begin{thebibliography}{1}\setlength{\itemsep}{0pt}
+\bibitem{trace} Jasem Khelifi, Hao Li, Ali Ouni, Mohammed Sayagh, Mohamed Aymen Saied.
+\textit{GH-AWTrace: A Large-Scale Dataset of GitHub Agentic Workflow Execution Logs}.
+2026. \href{https://arxiv.org/abs/2611.06866v1}{arXiv:2611.06866v1}.\quad
+\href{https://huggingface.co/datasets/jaykay9999/GHAWTrace}{GH-AWTrace 数据集}.
+\end{thebibliography}\endgroup
+\end{document}

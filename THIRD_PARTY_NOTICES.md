@@ -24,6 +24,8 @@
 | unar / lsar · RAR 解包、检查 | The Unarchiver CLI | [上游 LGPL v2.1](https://theunarchiver.com/command-line) · [Homebrew 标注 LGPL-2.1-or-later](https://formulae.brew.sh/formula/unar) |
 | OpenSSH、Bash、Git · 集群编排与版本管理 | 本机 10.3p1、3.2.57、2.56.1 | [OpenSSH 分组件](https://github.com/openssh/openssh-portable/blob/master/LICENCE) · [macOS Bash GPLv2 或更新](https://github.com/apple-oss-distributions/bash/blob/main/bash-3.2/shell.c) · [Git GPLv2](https://github.com/git/git/blob/master/COPYING) |
 
+项目报告用 TeX Live 2026 的 LuaLaTeX 和 ctex 2.6.5 排版。PDF 嵌入 Fandol 0.3 中文字体、Latin Modern 2.005 西文字体及 Computer Modern 数学字体的子集。流程图和时间线由本组绘制，截图取自随包查询页。[ctex](https://ctan.org/pkg/ctex) · [Fandol](https://ctan.org/pkg/fandol) · [Latin Modern](https://ctan.org/pkg/lm) · [Computer Modern](https://ctan.org/pkg/cm)
+
 ## P08 传递依赖
 
 macOS arm64、CPython 3.12.14 验收环境。pandas 见上表，joblib 内含 cloudpickle 实现。P04 复核另用 SciPy 1.15.1。Windows 隔离测试用 tzdata 2026.6。[tzdata 许可](https://github.com/python/tzdata/blob/master/LICENSE)
