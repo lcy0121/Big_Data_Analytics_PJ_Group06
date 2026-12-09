@@ -5,7 +5,7 @@
 - 教师分发的 `runs.rar`、`logs.rar` 是 GH-AWTrace 运行表与日志子集，上游修订待核。数据集卡未列统一许可，工作流与日志沿用源仓条款。[数据集与引用](https://huggingface.co/datasets/jaykay9999/GHAWTrace)
 - 项目报告引用 Jasem Khelifi、Hao Li、Ali Ouni、Mohammed Sayagh、Mohamed Aymen Saied（2026），*GH-AWTrace: A Large-Scale Dataset of GitHub Agentic Workflow Execution Logs*。制作汇报 PPT 时沿用此出处，说明课程子集的覆盖范围；复用论文图表或长段引文时注明原始来源。[论文 v1](https://arxiv.org/abs/2611.06866v1)
 - 教师 `GHAWTrace_ref/read_runs.py` 未标独立版本、作者或许可，衍生代码注明来源、限课堂范围。`大数据分析技术项目-2026版.pptx` 未见独立许可；课件引用原名、页码。[课程索引](technology_stack.md#课程资料与查阅路径)
-- 七份分项 PPT 的封面沿用教师课件 `week9.1.kafka.pptx` 的 4:3 版式、校标和页脚。P01、P07、P08 的正文也使用这套版式。课件未另标模板许可。P08 查询页截图取自本组提交版。[分项 PPT](submission/02-PPT/)
+- 八份分项 PPT 的封面沿用教师课件 `week9.1.kafka.pptx` 的 4:3 版式、校标和页脚。P01、P07、P08 的正文也使用这套版式。课件未另标模板许可。P08 查询页截图取自本组提交版。[分项 PPT](submission/02-PPT/)
 
 ## 直接依赖与运行工具
 
