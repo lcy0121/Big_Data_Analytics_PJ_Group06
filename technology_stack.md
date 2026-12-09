@@ -1,12 +1,12 @@
 # 技术栈与复跑手册
 
-开发机用 Python 3.12 处理课程原件、复核 Parquet 并展示结果；课程集群用 Spark 2.0.0 和 HDFS 完成清洗、画像、聚类、运行评分。分析对象是已经归档的运行表与日志，整条链路按批次执行。[版本与许可](THIRD_PARTY_NOTICES.md)
+开发机用 Python 3.12 处理原件、复核 Parquet、展示结果；集群用 Spark 2.0.0 和 HDFS 批量清洗、画像、聚类及运行评分。[软件版本与许可](THIRD_PARTY_NOTICES.md)
 
 <a id="local-checks"></a>
 
 ## 开发机准备
 
-在仓库根目录激活 [README 的 Python 环境](README.md#p08-course-demo)。课程群提供 `GHAWTrace_ref/runs.rar`、`logs.rar`。若尚未解包，用 `unar` 解到新的数据目录。
+在仓库根目录激活 [Python 环境](README.md#p08-course-demo)，将课程群提供的两个 RAR 解到新目录。
 
 ```sh
 P01_INPUT="$PWD/.local/ghawtrace"
@@ -15,7 +15,7 @@ unar -q -D -o "$P01_INPUT" GHAWTrace_ref/runs.rar
 unar -q -D -o "$P01_INPUT" GHAWTrace_ref/logs.rar
 ```
 
-样本与演示无需本机 Spark。完整回归另需 JDK 21 和 PySpark 4.0.1。macOS 使用物理临时路径；执行器须能导入 `clean_runs.py`。
+完整回归另需 JDK 21、PySpark 4.0.1，使用物理临时路径并向执行器分发 `clean_runs.py`。样本与演示可直接在 Python 环境运行。
 
 ```sh
 python -m pip install pyspark==4.0.1
@@ -29,24 +29,24 @@ TZ=UTC SPARK_LOCAL_IP=127.0.0.1 PYTHONPATH="$PWD/ghawtrace/p02:$PWD" PYSPARK_PYT
 
 ## 更新课堂提交包
 
-`submission/01-源码及使用说明/GH-AWTrace/` 是课堂版的打包来源。它的查询页默认展示随包四例，传入 `--config` 后可查完整批次。根目录的开发版查询页要求传入 `--config`。两个版本各有自己的使用场景和测试入口。[随包复现手册](submission/01-源码及使用说明/GH-AWTrace/实验复现.md)
+在 `submission/01-源码及使用说明/GH-AWTrace/` 修改课堂版；其查询页默认展示四例，传 `--config` 可查全批，开发版须传配置。[随包复现手册](submission/01-源码及使用说明/GH-AWTrace/实验复现.md)
 
-在展开目录修改课堂版后，从仓库根目录执行以下命令。同步工具读取该目录中已跟踪及未被 Git 忽略的新增文件，更新同级 ZIP，并将内部使用说明复制到外层。`--check` 只核对归档成员、每个文件的内容和两份说明。
+在仓库根运行同步工具，打包已跟踪及新增未忽略文件，并复制内层说明到 ZIP 同级。`--check` 核成员、逐文件内容与内外说明。
 
 ```sh
 python3 tools/sync_submission.py
 python3 tools/sync_submission.py --check
 ```
 
-项目报告使用 TeX Live 2026 的 LuaLaTeX 和 `ctexart`，按 ICLR 2025 版式做中文排版，模板参数直接写在源稿中。实测西文使用 Times New Roman，未安装时采用 TeX 默认西文字体。将 [LaTeX 源稿目录](submission/03-项目文档/LaTeX/)复制到临时目录，在其中连续运行两次 `lualatex 项目报告.tex`。检查中文、图表、引用后，用生成的 PDF 更新 [03 里的成稿](submission/03-项目文档/项目报告.pdf)。两张矢量图直接写在源稿中，查询页截图与源稿同目录。
+报告用 TeX Live 2026、LuaLaTeX 和 `ctexart` 实现 ICLR 2025 中文版式。复制[源稿和截图](submission/03-项目文档/LaTeX/)到临时目录，连续执行两次 `lualatex 项目报告.tex`，核中文、图表和引用后更新[成稿](submission/03-项目文档/项目报告.pdf)。两张矢量图在源稿内绘制，西文优先 Times New Roman，缺时用 TeX 默认字体。
 
 <a id="full-replay"></a>
 
 ## 从原件生成完整演示
 
-1. **连课程网。** 在开发机执行 `ssh root@10.176.62.226 hostname`，按提示输入课程群口令，预期返回 `node1`。node1 运行 Spark Master 和 Driver，node2–4 为计算 Worker，node5 提供 `hdfs://10.176.62.230:9000`。集群实测 CentOS 7、Oracle JDK 8u471、Python 2.7.5、Hadoop 2.7.7。计算节点用 `/opt/spark` 下的 2.0.0；Driver 与 Executor 均用 UTC。[部署与启停命令](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/blob/737321c25917583727d3299203a0974e73215f4d/technology_stack.md#环境定版与复现)
-2. **跑基础层。** 以下命令均在开发机执行。`P01_INPUT` 指向解包根；每轮使用该目录之外的新输出目录。脚本转码并向 node1 提交作业，导出结果后用 DuckDB 复核。阶段、错误日志和验收结果分别见 `replay.json`、各步 `.log` 和 `checked.json`。[编排实现](ghawtrace/p08/replay.py)
-3. **生成查询配置并续跑。** 基础表、覆盖报告、Spark 原型必须来自同轮导出。续跑重读课程 TAR，构建日志指纹、联合排名和消融结果；末行打印的配置路径可直接替换 README 演示命令中的路径。[进阶实现](ghawtrace/p08/replay_advanced.py)
+1. 接入课程网，在开发机执行 `ssh root@10.176.62.226 hostname`，按提示输入课程群口令，应返回 `node1`。node1 为 Master/Driver，node2–4 为 Worker，node5 提供 `hdfs://10.176.62.230:9000`。集群为 CentOS 7、Oracle JDK 8u471、Python 2.7.5、Hadoop 2.7.7、Spark 2.0.0（`/opt/spark`），Driver 与 Executor 均用 UTC。[部署与启停](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/blob/737321c25917583727d3299203a0974e73215f4d/technology_stack.md#环境定版与复现)
+2. 在开发机指定解包根 `P01_INPUT`，每轮在其外新建 `BASE`。[基础复跑](ghawtrace/p08/replay.py)转码、向 node1 提交、导出并用 DuckDB 对账。看 `replay.json`、各步 `.log` 和 `checked.json` 查阶段、错误与验收。
+3. [进阶复跑](ghawtrace/p08/replay_advanced.py)使用同轮基础表、覆盖报告与 Spark 原型，重读 TAR 后生成指纹、联合排名、消融结果和查询配置。
 
 ```bash
 mkdir -p .local
@@ -54,7 +54,7 @@ BASE=$(mktemp -d "$PWD/.local/p08-base.XXXXXXXX")
 python -m ghawtrace.p08.replay --source "$P01_INPUT" --output "$BASE" --node root@10.176.62.226
 ```
 
-基础复跑成功后，留在同一终端。如果已取得成功的基础导出，也可把 `BASE` 指向该目录后从这里开始。
+基础成功后在同一终端继续，或将 `BASE` 指向已有的成功导出。
 
 ```bash
 python -m ghawtrace.p08.configure --mode full \
@@ -69,7 +69,7 @@ python -m ghawtrace.p08.replay_advanced --base-config "$BASE/query.json" --input
 
 ## 按阶段复核
 
-下表的命令链接固定在 P08 交付版本，包含该阶段的执行位置、变量、样本与全量示例。离线 Git 检出可用 `git show 737321c:README.md` 查看同一套命令。
+各阶段命令固定于 P08 交付版，含执行位置、变量、样本与全量参数。离线查 `git show 737321c:README.md`。
 
 | 阶段 | 代码与用途 | 复跑命令 |
 |---|---|---|
@@ -82,7 +82,7 @@ python -m ghawtrace.p08.replay_advanced --base-config "$BASE/query.json" --input
 | P07 排名 | [固定样本、训练与消融](ghawtrace/p07/pipeline.py)、[证据复核](ghawtrace/p07/evidence_audit.py) | [模型与盲包](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/blob/737321c25917583727d3299203a0974e73215f4d/README.md#p07-review) · [重建署名回执](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/blob/737321c25917583727d3299203a0974e73215f4d/README.md#p07-ai-review) |
 | P08 查询 | [同批校验](ghawtrace/p08/configure.py)、[DuckDB 查询](ghawtrace/p08/query.py)、[Streamlit 页面](ghawtrace/p08/app.py) | [基础双跑对账](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/blob/737321c25917583727d3299203a0974e73215f4d/README.md#p08-replay) · [样本与排名联查](https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06/blob/737321c25917583727d3299203a0974e73215f4d/README.md#p08-advanced) |
 
-**验收演示和 SQL。** `REF` 指向固定课程参考配置，`DEST` 指向上述进阶输出。五项 SQL 专用于**首轮验收导出**，`FIRST` 须包含与入库回执一致的 `checked.json`；`P01_INPUT/runs` 提供原片。演示检查覆盖四例、六张表、页面证据及混批拒绝。
+四例演示核六张表、页面证据和混批拒绝。`REF` 指固定参考配置，`DEST` 指进阶输出；五项 SQL 使用首轮验收导出 `FIRST`（含同批 `checked.json`）及原片 `P01_INPUT/runs`。
 
 ```sh
 REF=.local/p08/course-query/query.json
@@ -98,7 +98,7 @@ cmp "$DEST/duckdb-case.json" reports/p08/p08_t03_crosscheck.json
 
 | 产物 | 每行代表什么 | 使用时注意 |
 |---|---|---|
-| `runs_input`、`runs_clean` | 一个 `run_id` | 原片 19 列。P01 取 13 列写成本地 `runs_input.parquet`（实测 Parquet 2.6/Snappy）。集群复跑时，开发机从原片取相同的 13 列，转为 Parquet 1.0/Snappy，再上传给 Spark 2 清洗。创建时间无效的记录隔离，未完成 run 仍计活动。 |
+| `runs_input`、`runs_clean` | 一个 `run_id` | 原片 19 列，本地与集群均投影 13 列。P01 本地产物为 Parquet 2.6/Snappy；集群输入转为 1.0/Snappy 后交 Spark 2 清洗。创建时间无效的记录隔离，未完成 run 仍计活动。 |
 | `workflow_profile`、`workflow_event_mix` | 一个工作流；一个工作流的一种事件 | 跳过率除以全部 run，失败率除以 success + failure，重试率以已完成且尝试数有效的 run 为分母。零分母记空。 |
 | `workflow_week`、`workflow_asof` | 工作流 × UTC 周；工作流 × 截点 | 区分完整周零活动、出现前、部分周与未知。截点只使用此前可见信息。Spark 2 用[项目读取器](ghawtrace/p03/read_features.py)恢复 UTC 微秒字段。 |
 | `workflow_clusters`、`run_scores` | 一个工作流；一次运行 | 仅一次运行归入原型 −1。每个 run 保留评分状态、支持数和原因，未评分也保留行。 |
@@ -112,7 +112,7 @@ cmp "$DEST/duckdb-case.json" reports/p08/p08_t03_crosscheck.json
 - **聚类。** 对十项特征进行对数或原值变换，在多运行工作流上以中位数填补、样本标准差归一化。Spark 与 scikit-learn 比 K=4–8、种子 42/102/202，按轮廓、规模、稳定性与代表样本选择 K=6。[特征与参数](ghawtrace/p04/spec.py) · [选型实测](reports/p04/p04_k_selection.json)
 - **运行评分。** 按最终更新时间取同工作流此前至多 64 个合格 run；同刻完成共享此前历史。每项至少 5 个参照。耗时与历史中位数的绝对差 `d` 对应的分数为 `d / (d + max(1 秒, 1.4826 × MAD))`。重试项用历史尾频，两项取可用最大值，记录 `scored/partial/unscored` 及原因。[评分实现](ghawtrace/p05/score_runs.py)
 - **生命周期。** 用连续周的运行数检测沉寂、恢复、突发；未知周打断连续性，部分周有活动可结束沉寂。按 33/13/12 周划分基线、调参、评估，评估前冻结阈值。[参数与限制](reports/p05/p05_t03_parameter_evidence.json)
-- **日志指纹。** 按索引读取归档，优先整份 Agent job 日志，否则取目标步骤。每百行频率的分母是所选日志的所有非空行。代码围栏及其中的引用也计入行数，只在匹配指纹时跳过。按 run 合并解析成功的 attempt 后，有行无命中记 0，没有非空行时计数和频率均记空。指纹可见时刻取 run 更新时间与日志最晚时间的较晚者，缺更新时间时取日志时间。联合评分只用评分时已可见的指纹。[日志选取](ghawtrace/p06/parse_logs.py) · [匹配规则](ghawtrace/p06/fingerprint.py) · [按 run 归并](ghawtrace/p06/full_pipeline.py)
+- **日志指纹。** 按索引优先读整份 Agent job，其次读目标步骤。每百行频率除以所选日志全部非空行；围栏及其引用计入分母，匹配时跳过。同 run 合并成功解析的 attempt，有行无命中记 0，无非空行则计数和频率均为空。可见时刻取 run 更新与最晚日志时间的较晚者，缺更新时间取日志时间；评分仅用当时可见指纹。[日志选取](ghawtrace/p06/parse_logs.py) · [匹配规则](ghawtrace/p06/fingerprint.py) · [按 run 归并](ghawtrace/p06/full_pipeline.py)
 - **联合排名。** 2026-08-01 前训练、8 月验证、9 月起评估，以 P05 评分时点切分。仅训练段拟合预处理；两套 Isolation Forest 共用行集及种子 42，各 128 棵树。逐组去掉指纹并重训以解释排名变化。[选样](ghawtrace/p07/cohort.py) · [训练](ghawtrace/p07/model.py)
 
 ## 课程资料与查阅路径
