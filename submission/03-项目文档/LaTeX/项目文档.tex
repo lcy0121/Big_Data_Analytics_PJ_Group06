@@ -1,5 +1,5 @@
 % !TEX program = lualatex
-% 在本文件所在目录连续运行两次 lualatex 项目报告.tex。
+% 在本文件所在目录连续运行两次 lualatex 项目文档.tex。
 % 版心、标题、摘要和引文格式参照 ICLR 2025，页眉与章节名称用于中文课程报告。
 \documentclass[UTF8,scheme=plain,fontset=fandol,10pt,letterpaper]{ctexart}
 \usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,
@@ -8,13 +8,13 @@
 \usepackage[authoryear,round]{natbib}
 \usetikzlibrary{arrows.meta}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={GitHub Agent 工作流运行行为画像与异常发现},pdfauthor={大数据分析技术第6组},pdfsubject={课程项目报告}}
+\hypersetup{pdftitle={GitHub Agent 工作流运行行为画像与异常发现},pdfauthor={大数据分析技术第6组},pdfsubject={课程项目文档}}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
 \ctexset{figurename=图,tablename=表,
   section={name={},number=\arabic{section},aftername=\quad,format=\raggedright\large\bfseries,beforeskip=14pt,afterskip=5pt},
   subsection={aftername=\quad,format=\raggedright\normalsize\bfseries,beforeskip=9pt,afterskip=3pt}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 大数据分析技术课程项目报告}
+\fancyhead[L]{\small 大数据分析技术课程项目文档}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
@@ -92,11 +92,11 @@ GH-AWTrace 原论文收录了 25,014 个工作流定义 \citep{trace}。我们�
 \end{table}
 
 \subsection{集群实现与开发过程}
-\key{11 月 20–27 日 · 清洗和画像。} 五台机器中，一台调度、三台执行 Spark 任务、一台提供 HDFS 存储。集群使用 Spark 2.0.0 和 Hadoop 2.7.7。老版本 Spark 无法直接读取原片的 Zstandard 压缩，我们选取所需的 13 列并转为 Snappy，再做集群清洗。首次清洗把 257 次尚未完成、结论为空的运行隔离了。保留其状态后，两次全量清洗都得到 4,112,526 个唯一运行。它们都参与活动计数，失败率另按有成功或失败结论的运行计算。
+\key{清洗和画像（11.20-11.27）}\enspace 五台机器中，一台调度、三台执行 Spark 任务、一台提供 HDFS 存储。集群使用 Spark 2.0.0 和 Hadoop 2.7.7。老版本 Spark 无法直接读取原片的 Zstandard 压缩，我们选取所需的 13 列并转为 Snappy，再做集群清洗。首次清洗把 257 次尚未完成、结论为空的运行隔离了。保留其状态后，两次全量清洗都得到 4,112,526 个唯一运行。它们都参与活动计数，失败率另按有成功或失败结论的运行计算。
 
-\key{11 月 27 日至 12 月 2 日 · 画像、评分和回放。} 我们按周一对齐时间，从运行表生成 11,396 份画像和 672,364 条工作流周记录。周表区分“已观测但零运行”和“尚未观察到这个工作流”。评分另取当时可见的历史，避免用后来发生的失败解释先前的一次运行。
+\key{画像、评分和回放（11.27-12.02）}\enspace 我们按周一对齐时间，从运行表生成 11,396 份画像和 672,364 条工作流周记录。周表区分“已观测但零运行”和“尚未观察到这个工作流”。评分另取当时可见的历史，避免用后来发生的失败解释先前的一次运行。
 
-\key{12 月 2–6 日 · 集成与复算。} 两轮集群复跑按键比对画像、评分和区间。三台计算节点实际写出评分 1,457,696、1,647,070 和 1,007,760 行。黄志成在 Windows、刘陈昱在 macOS 用同一批数据复核五项 SQL，得到了相同的案例结果。
+\key{集成与复算（12.02-12.06）}\enspace 两轮集群复跑按键比对画像、评分和区间。三台计算节点实际写出评分 1,457,696、1,647,070 和 1,007,760 行。黄志成在 Windows、刘陈昱在 macOS 用同一批数据复核五项 SQL，得到了相同的案例结果。
 
 \subsection{分区对照实验}
 同样按仓库、触发事件和结论聚合，两种配置均输出 10,302 行，结果摘要相同。200 个分区用了 219 个任务、30.410 秒，改成 24 个分区后只用 43 个任务、21.607 秒。两次的 Shuffle 写入分别为 3.75 MB 和 2.95 MB。在这项聚合上，减少小任务节省了约 8.8 秒。
@@ -210,6 +210,8 @@ Jasem Khelifi, Hao Li, Ali Ouni, Mohammed Sayagh, and Mohamed Aymen Saied.
 \appendix
 \ctexset{section={name={附录\enspace,},number=\Alph{section}}}
 \section{系统使用与演示案例}
+项目仓库：{\small\url{https://github.com/lcy0121/Big_Data_Analytics_PJ_Group06}}
+
 打开“01-源码及使用说明”里的 \code{GH-AWTrace} 文件夹（ZIP 请先解压）。按随包《使用说明》安装 Python 3.12 环境和依赖，在该文件夹运行以下命令。
 \begin{center}\small\verb|python -m streamlit run ghawtrace/p08/app.py --server.address 127.0.0.1|\end{center}
 打开终端显示的网址，在侧栏“选择运行案例”中切换。四例都可直接浏览。要查其他工作流，按源码文件夹内的《实验复现》接入完整批次。
@@ -228,7 +230,7 @@ Jasem Khelifi, Hao Li, Ali Ouni, Mohammed Sayagh, and Mohamed Aymen Saied.
 
 \section{小组分工}
 \begin{tabularx}{\linewidth}{@{}lY@{}}
-刘陈昱 & 统一运行与日志的关联口径，建立复跑样本并核对归档覆盖。负责运行评分、联合模型与指纹消融实验，集成画像、告警和日志查询。核对两轮集群复跑结果，与\mbox{黄志成}跨平台复算五项 SQL，统筹源码、PPT 和项目报告的交付。\\
+刘陈昱 & 统一运行与日志的关联口径，建立复跑样本并核对归档覆盖。负责运行评分、联合模型与指纹消融实验，集成画像、告警和日志查询。核对两轮集群复跑结果，与\mbox{黄志成}跨平台复算五项 SQL，统筹源码、PPT 和项目文档的交付。\\
 万明浩 & 搭建五机环境，完成 Spark 清洗、分区对照及多机运行核验。\\
 黄志成 & 构建工作流画像、周面板和历史特征，在 Windows 独立复算集群与案例结果。\\
 季雨昊 & 完成聚类、参数和稳定性比较，解释六种原型和边界案例。\\

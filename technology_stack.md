@@ -38,7 +38,7 @@ python3 tools/sync_submission.py
 python3 tools/sync_submission.py --check
 ```
 
-报告用 TeX Live 2026、LuaLaTeX 和 `ctexart` 实现 ICLR 2025 中文版式。复制[源稿和截图](submission/03-项目文档/LaTeX/)到临时目录，连续执行两次 `lualatex 项目报告.tex`，核中文、图表和引用后更新[成稿](submission/03-项目文档/项目报告.pdf)。两张矢量图在源稿内绘制，西文优先 Times New Roman，缺时用 TeX 默认字体。
+报告用 TeX Live 2026、LuaLaTeX 和 `ctexart` 实现 ICLR 2025 中文版式。复制[源稿和截图](submission/03-项目文档/LaTeX/)到临时目录，连续执行两次 `lualatex 项目文档.tex`，核中文、图表和引用后更新[成稿](submission/03-项目文档/项目文档.pdf)。两张矢量图在源稿内绘制，西文优先 Times New Roman，缺时用 TeX 默认字体。
 
 <a id="full-replay"></a>
 
