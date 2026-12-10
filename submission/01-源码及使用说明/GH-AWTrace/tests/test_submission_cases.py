@@ -24,6 +24,7 @@ class SubmittedCasesTest(unittest.TestCase):
                     page.selectbox[0].set_value(case["run_id"]).run()
                     self.assertFalse(page.exception or page.error)
                     self.assertEqual(page.header[0].value, f"运行 {case['run_id']}")
+                    self.assertTrue(any(f"{case['alarms']} 次区间告警" in c.value for c in page.caption))
                     ranking = case["model_ranking"]
                     metrics = {m.label: m.value for m in page.metric}
                     if ranking["status"] == "paired":

@@ -5,7 +5,7 @@
 - 课程 `runs.rar`、`logs.rar` 来自 GH-AWTrace，具体上游修订待核。数据集卡未列统一许可，工作流与日志沿用源仓条款。[数据集卡](https://huggingface.co/datasets/jaykay9999/GHAWTrace)
 - 论文为 Jasem Khelifi、Hao Li、Ali Ouni、Mohammed Sayagh、Mohamed Aymen Saied（2026），*GH-AWTrace: A Large-Scale Dataset of GitHub Agentic Workflow Execution Logs*。报告与汇报注明出处及课程子集范围，复用图表、长引文标原始来源。[论文 v1](https://arxiv.org/abs/2611.06866v1)
 - 教师 `GHAWTrace_ref/read_runs.py` 未标独立版本、作者或许可，衍生代码注明来源、限课堂范围。项目课件《大数据分析技术项目-2026版》未标独立许可，按原名与页码引用。[课件索引](technology_stack.md#课程资料与查阅路径)
-- [总稿与八份分项稿](submission/02-PPT/)封面、P01/P07/P08 正文沿用教师 `week9.1.kafka.pptx` 的 4:3 版式、校标和页脚，课件未另标模板许可。P08 页面截图来自本组课堂版。
+- [课堂汇报总稿](submission/02-PPT/第6组-课堂汇报.pptx)的封面及 P01/P07/P08 正文沿用教师 `week9.1.kafka.pptx` 的 4:3 版式、校标和页脚，课件未另标模板许可。P08 页面截图来自本组课堂版。
 
 ## 直接依赖与运行工具
 

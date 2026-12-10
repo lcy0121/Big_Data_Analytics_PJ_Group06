@@ -15,10 +15,10 @@ Jasem Khelifi、Hao Li、Ali Ouni、Mohammed Sayagh、Mohamed Aymen Saied（2026
 | CPython | 开发机 3.12.14，集群 2.7.5 | 运行分析与集群脚本 | PSF 及随附组件条款 |
 | PyArrow、NumPy | 25.0.1、1.26.3 | Parquet 读写、数值计算 | Apache-2.0 及随附组件条款、BSD-3-Clause |
 | scikit-learn | 1.6.1 | 聚类对照、Isolation Forest 排名 | BSD-3-Clause |
-| DuckDB | 2.0.1 | 表间查询与 SQL 复算 | MIT |
+| DuckDB | 2.0.1 | 查询运行、画像与日志 | MIT |
 | Streamlit、Plotly.py | 1.68.0、7.2.0 | 查询页、工作流活动图 | Apache-2.0、MIT |
-| Spark / PySpark、Hadoop | 集群 2.0.0、Hadoop 2.7.7；开发机另用 PySpark 4.0.1、Py4J 0.10.9.9 复核 | 分布式计算、HDFS 存储 | Spark、Hadoop 为 Apache-2.0；Py4J 为 BSD-3-Clause |
-| SQLite、pandas | 3.53.1、3.0.6 | 日志覆盖对账、页面表格 | 公有领域、BSD-3-Clause |
+| Spark / PySpark、Hadoop | 集群 2.0.0、Hadoop 2.7.7；开发机另用 PySpark 4.0.1、Py4J 0.10.9.9 | 分布式计算、HDFS 存储 | Spark、Hadoop 为 Apache-2.0；Py4J 为 BSD-3-Clause |
+| SQLite、pandas | 3.53.1、3.0.6 | 日志覆盖统计、页面表格 | 公有领域、BSD-3-Clause |
 | Java | 集群 Oracle JDK 8u471；本机 OpenJDK 21 | 启动 Spark 和本地集群测试 | 见所用 JDK 发行版的许可 |
 
 ## Python 环境的间接依赖

@@ -19,7 +19,7 @@ SCORE_REASONS = {
     "longer_elapsed": "耗时高于历史中位数", "shorter_elapsed": "耗时低于历史中位数",
     "unusual_retries": "重试分项最高", "elapsed_and_retries": "耗时与重试分项并列最高",
     "within_baseline": "可用分项均为零", "insufficient_history": "历史可比记录不足",
-    "missing_metrics": "缺少耗时和尝试次数", "not_completed": "运行尚未完成", "skipped": "运行已跳过",
+    "missing_metrics": "缺少耗时和尝试次数", "not_completed": "运行尚未完成", "skipped": "运行已跳过，仍计入工作流活动",
     "invalid_update_time": "更新时间无效", "missing_conclusion": "运行结论缺失",
 }
 EVIDENCE_STATES = {
@@ -74,7 +74,7 @@ def weekly_chart(weeks, alarms):
         if dates:
             fig.add_scatter(name=ALARM_NAMES[kind], mode="markers", x=dates, y=[counts.get(day) for day in dates],
                             marker={"symbol": "diamond", "color": color, "size": 10},
-                            hovertemplate="%{x|%Y-%m-%d}<extra>%{fullData.name}报警</extra>")
+                            hovertemplate="%{x|%Y-%m-%d} 当周<extra>%{fullData.name}报警</extra>")
     fig.update_layout(height=320, margin=dict(l=12, r=10, t=12, b=5), barmode="overlay",
                       legend=dict(orientation="h"), xaxis_title="UTC 周一", yaxis_title="运行次数")
     return fig
@@ -187,7 +187,7 @@ def show_run(explorer, detail):
     c.metric("重试分项", format_value(r["retry_score"]))
     reason = r["reason"]
     st.text(f"评分状态 {r['score_status']}  ·  {SCORE_REASONS.get(reason, '评分原因')}（{reason}）  ·  历史运行 {r['n_history']}")
-    st.caption("运行分数取可用分项的最大值；仅一项可用记 partial，两项均无法估计记 unscored。")
+    st.caption("耗时从创建算到最后更新，包含各次尝试之间的等待。运行分数取可用分项中的较高值。")
     with st.expander("评分时点、参照窗口与原始观测"):
         cols = ("created_at_utc", "score_at_utc", "history_start_utc", "history_end_utc", "n_elapsed",
                 "median_seconds", "mad_seconds", "elapsed_seconds", "n_attempts", "tail_count", "run_attempts")
@@ -217,6 +217,16 @@ def show_course_cases():
     st.header(f"运行 {run_id}")
     st.text(case["workflow_path"])
     st.write(f"行为原型：{case['prototype']['name']}。{SCORE_REASONS[case['reason']]}。")
+    st.caption(f"观测期内，这个工作流共有 {case['alarms']} 次区间告警。")
+    timing = read_json(result_file.with_name("p08_t03_crosscheck.json"))
+    if run_id == timing["run_id"]:
+        run = timing["queries"]["Q1"]
+        rank = timing["queries"]["Q2"]
+        st.write(f"从创建到最后更新经过 {run['elapsed_seconds'] / 3600:.1f} 小时，"
+                 f"期间平台尝试了 {run['run_attempts']} 次。过去 {run['n_history']} 次的中位历时为"
+                 f" {run['median_seconds'] / 60:.1f} 分钟。")
+        st.caption(f"按耗时与平台尝试次数计算，综合分为 {run['score']:.5f}，在 {rank['scored_runs']:,} 次完整可评分运行中"
+                   f"排第 {rank['descending_rank']:,}。")
     show_ranking(case["model_ranking"], report["cluster_batches"]["p07"])
     st.subheader("日志证据")
     evidence = case["log_evidence"]
@@ -224,6 +234,8 @@ def show_course_cases():
         st.write("这次运行没有日志归档。")
         return
     st.write(f"已解析 {evidence['parsed_attempts']} 次归档尝试，命中证据 {evidence['evidence_count']} 行。")
+    if evidence["evidence_count"] == 0:
+        st.caption(f"这批日志共有 {evidence['eligible_lines']:,} 行有效文本。")
     for line in evidence["lines"]:
         st.caption(f"尝试 {line['attempt']} · {line['member']} 第 {line['line_no']} 行")
         st.code(line["redacted_excerpt"], language=None)
@@ -242,7 +254,7 @@ def main():
     try:
         signature = (str(config), config.read_bytes())
         if st.session_state.get("input_signature") != signature:
-            with st.spinner("正在核对批次来源、唯一键与行数…"):
+            with st.spinner("正在加载工作流和运行记录…"):
                 explorer = Explorer(config)
             old = st.session_state.get("explorer")
             if old is not None:
@@ -255,7 +267,7 @@ def main():
         return
     totals = explorer.sources["rows"]
     if any(explorer.sources.get(stage, {}).get("source_kind") == "fixture" for stage in ("p06", "p07")):
-        st.warning("模拟指纹联调：本页的模拟证据或联合排名仅用于验证查询功能。")
+        st.warning("当前是模拟数据，页面中的日志和排名是演示样例。")
     st.caption(f"{MODE_NAMES[explorer.mode]} · {totals['profiles']:,} 个工作流 · {totals['runs']:,} 次运行 · "
                f"{explorer.sources['cluster_engine']} 聚类 · UTC")
     with st.sidebar:
@@ -273,8 +285,6 @@ def main():
             candidates = explorer.find_workflows(needle, repo_id=int(repo_filter) if repo_filter else None)
             choice = st.selectbox("工作流（最多 50 项，优先精确路径）", candidates,
                                   format_func=lambda x: f"{x['repo_id']} · {x['workflow_path']}")
-        with st.expander("批次与来源"):
-            st.json(explorer.sources)
     if mode == "按 run ID":
         if not rid:
             st.info("输入 run ID 可查看其工作流、评分与归档。")

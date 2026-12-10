@@ -153,6 +153,7 @@ def parse_attempt(tar, tar_member, row, collect, limits):
 
 def parse_index(rows, input_root, collect=None, *, limits=DEFAULT_LIMITS):
     """Scan one TAR at a time, keeping one nested ZIP and one log line open."""
+    input_root = input_root.resolve()
     groups = defaultdict(list)
     keys = set()
     for row in rows:
