@@ -359,7 +359,7 @@ def verify_intervals(db, folder, manifest, report, p03_path, source):
     canonical = pa.BufferOutputStream()
     pq.write_table(expected, canonical)
     actual_sha = sha256_file(file)
-    need(actual_sha == hashlib.sha256(canonical.getvalue()).hexdigest(), "T02 physical Parquet SHA-256 differs from replay")
+    need(actual_sha == hashlib.sha256(canonical.getvalue()).hexdigest(), "The weekly interval file differs from the saved result")
     need(not db.execute("""SELECT 1 FROM intervals i CROSS JOIN LATERAL (VALUES
             (i.start_week_utc),(i.end_week_utc),(i.alarm_week_utc),(i.recovery_week_utc),
             (i.dormancy_start_week_utc),(i.dormancy_end_week_utc)) t(week)

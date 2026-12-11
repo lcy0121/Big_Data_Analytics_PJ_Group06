@@ -5,7 +5,6 @@ from pathlib import Path
 
 import duckdb
 
-from ghawtrace.feature_pipeline import sha256_file
 from ghawtrace.p08.compare_runs import evidence
 from ghawtrace.p08.verify_replay import load, need
 
@@ -52,10 +51,7 @@ def crosscheck(root, raw_runs):
         """).fetchone()[0]
     need(coverage == 0, "Archive counts differ for individual runs in the case workflow")
     return {
-        "run_id": 29189310525, "duckdb": duckdb.__version__, "sql_sha256": sha256_file(SQL),
-        "base_acceptance_sha256": sha256_file(BASE),
-        "inputs": {"p01": source["p01_batch"], "p02": source["p02_batch"], "p03": source["p03_batch"],
-                   "p04": accepted["clusters"]["application"], "p05": accepted["scores"]["score_application"]},
+        "run_id": 29189310525, "duckdb": duckdb.__version__,
         "queries": dict(zip(QUERIES, results, strict=True)), "workflow_archive_count_mismatches": coverage,
     }
 

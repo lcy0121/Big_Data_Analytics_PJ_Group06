@@ -150,7 +150,7 @@ class LogEvidenceTests(unittest.TestCase):
         self.packet()
         with (self.folder/evidence.FINGERPRINT_FILE).open("ab") as file:
             file.write(b"x")
-        with self.assertRaisesRegex(ValueError, "摘要"):
+        with self.assertRaisesRegex(ValueError, "与解析时的记录不同"):
             self.attach()
 
     def test_invalid_locations_are_rejected(self):
@@ -179,7 +179,7 @@ class LogEvidenceTests(unittest.TestCase):
             moved = Path(outside)/"unrelated.parquet"
             path.rename(moved)
             path.symlink_to(moved)
-            with self.assertRaisesRegex(ValueError, "本批次文件"):
+            with self.assertRaisesRegex(ValueError, "缺少日志文件"):
                 self.attach()
             path.unlink()
         self.packet()

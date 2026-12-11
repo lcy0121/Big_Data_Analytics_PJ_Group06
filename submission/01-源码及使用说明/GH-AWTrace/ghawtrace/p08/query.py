@@ -58,16 +58,16 @@ class Explorer:
         paths = {k: (config_path.parent / config[k]).resolve() for k in BATCH_NAMES}
         meta = {k: read_json(p / "manifest.json") for k, p in paths.items()}
         for key, manifest in meta.items():
-            require(manifest.get("status") == "success", f"{key} 尚未成功发布")
+            require(manifest.get("status") == "success", f"{key}  数据尚未生成完成")
         p01, p03, p04, scores, life = (meta[k] for k in BATCH_NAMES)
         require(valid_sha256(scores.get("scorer_sha256")) and bool(scores.get("p02_batch")),
-                "T01 清单缺少有效评分器 SHA-256 或 P02 来源")
+                "评分文件缺少所用程序的版本信息，或未注明运行数据来源")
         require(p01["parameters"]["mode"] == scores["mode"] == p04["mode"] == self.mode,
                 "P01、P04、评分批次与所选 sample/full 不一致")
         require(p04["p03_batch_id"] == p03["batch_id"], "P04 画像来源批次不符")
         profile = paths["p03"] / "workflow_profile.parquet"
         weeks = paths["p03"] / "workflow_week.parquet"
-        require(p04["p03_profile_sha256"] == sha256_file(profile), "P04 画像摘要不符")
+        require(p04["p03_profile_sha256"] == sha256_file(profile), "工作流画像文件与聚类时使用的文件不同")
         require(life["task"] == "P05-T02" and life["count_column"] == "run_count"
                 and life["inputs"] == [{"path": weeks.name, "bytes": weeks.stat().st_size,
                                         "sha256": sha256_file(weeks)}], "T02 周表来源或计数口径不符")
@@ -81,7 +81,7 @@ class Explorer:
                     and proof["p01_batch"] == p01["batch_id"] and all(
                         proof["input_sha256"][name] == sha256_file(paths["p01"] / name)
                         for name in ("runs_input.parquet", "attempt_index.parquet")),
-                    "P01 运行投影或归档索引与覆盖回执不符")
+                    "运行表或归档索引与统计覆盖率时使用的文件不同")
             projection_hashes.update(proof["input_sha256"])
         if self.mode == "full":
             report = read_json(config_path.parent / config["p03_report"])
@@ -89,10 +89,10 @@ class Explorer:
                     and origin["p03_batch"] == report["p03_batch"] == p03["batch_id"]
                     and origin["p02_batch"] == report["p02_batch"] == scores["p02_batch"]
                     and report["clean_inventory_sha256"] == scores["clean_inventory_sha256"],
-                    "全量 P02/P03/T01/T02 验收来源不一致")
+                    "清洗、画像和评分没有使用同一份运行数据")
             require(report["outputs"][profile.name]["sha256"] == p04["p03_profile_sha256"]
                     and report["outputs"][weeks.name]["sha256"] == life["inputs"][0]["sha256"],
-                    "全量画像或周表与 P03 验收回执不符")
+                    "画像或周表与生成时的记录不同")
         else:
             sample_path = paths["p01"] / "sample_manifest.json"
             sample = sha256_file(sample_path)
@@ -103,7 +103,7 @@ class Explorer:
             if any(f["path"] == runs.name for f in p03["inputs"]):
                 signature = sha256_file(runs)
                 require(p03["inputs"] == [{"path": runs.name, "bytes": runs.stat().st_size,
-                                            "sha256": signature}], "P01 样本运行投影与 P03 记录不符")
+                                            "sha256": signature}], "样本运行表与计算画像时使用的文件不同")
                 projection_hashes[runs.name] = signature
             require(not origin.get("verified") or origin.get("p03_batch") == p03["batch_id"],
                     "样本 T02 上游批次不符")
@@ -283,7 +283,7 @@ def main():
             detail = explorer.run(run_id, attempt=args.attempt, evidence_offset=args.evidence_offset,
                                   evidence_limit=args.evidence_limit)
             if detail is None:
-                parser.exit(1, f"当前批次未收录 run {run_id}\n")
+                parser.exit(1, f"数据中没有运行 {run_id}\n")
             run = detail["run"]
             workflow = explorer.workflow(run["repo_id"], run["workflow_path"])
             case = {"run_id": run_id, "repo_id": run["repo_id"], "workflow_path": run["workflow_path"],

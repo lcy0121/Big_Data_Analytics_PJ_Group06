@@ -164,7 +164,7 @@ class QueryEvidence(unittest.TestCase):
         path = self.root / "p01/runs_input.parquet"
         rows = pq.read_table(path).to_pylist()
         write_table(path, [{**rows[0], "event": "schedule"}, rows[1]])
-        with self.assertRaisesRegex(ValueError, "运行投影与 P03"):
+        with self.assertRaisesRegex(ValueError, "样本运行表与计算画像"):
             Explorer(self.config)
 
     def test_matching_ids_cannot_mask_a_score_for_a_different_time(self):
@@ -185,7 +185,7 @@ class QueryEvidence(unittest.TestCase):
         explorer.close()
         receipt["input_sha256"]["attempt_index.parquet"] = "0" * 64
         write_json(self.root / "coverage.json", receipt)
-        with self.assertRaisesRegex(ValueError, "覆盖回执"):
+        with self.assertRaisesRegex(ValueError, "统计覆盖率时使用的文件"):
             Explorer(self.config)
 
     def test_spark_prototypes_follow_the_exact_application(self):
@@ -218,9 +218,9 @@ class QueryEvidence(unittest.TestCase):
         app = AppTest.from_string(script, default_timeout=20).run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.get("plotly_chart")), 1)
-        self.assertTrue(any("已找到日志归档" in text.value and "接入这批日志的解析结果" in text.value
+        self.assertTrue(any("已找到日志压缩包" in text.value and "加载解析结果" in text.value
                             for text in app.info))
-        app.radio[0].set_value("按 run ID").run()
+        app.radio[0].set_value("按运行编号").run()
         app.text_input[0].set_value("101").run()
         self.assertFalse(app.exception)
         self.assertTrue(any("没有可用的日志归档" in text.value for text in app.info))

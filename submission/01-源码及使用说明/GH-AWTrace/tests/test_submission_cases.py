@@ -28,10 +28,10 @@ class SubmittedCasesTest(unittest.TestCase):
                     ranking = case["model_ranking"]
                     metrics = {m.label: m.value for m in page.metric}
                     if ranking["status"] == "paired":
-                        self.assertEqual(metrics["联合排名"], str(ranking["joint_rank"]))
-                        self.assertEqual(metrics["结构化排名"], str(ranking["structured_rank"]))
+                        self.assertEqual(metrics["加入日志后"], str(ranking["joint_rank"]))
+                        self.assertEqual(metrics["只看运行记录"], str(ranking["structured_rank"]))
                     else:
-                        self.assertNotIn("联合排名", metrics)
+                        self.assertNotIn("加入日志后", metrics)
                     lines = case["log_evidence"]["lines"]
                     self.assertEqual([b.value for b in page.code], [line["redacted_excerpt"] for line in lines])
                     for line in lines:

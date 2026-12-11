@@ -13,28 +13,42 @@ from ghawtrace.p08.query import EVIDENCE_PAGE_SIZE, Explorer, read_json
 
 ALARM_NAMES = {"dormancy": "沉寂", "burst": "突发", "recovery": "恢复"}
 STATE_NAMES = {"complete": "完整周", "partial": "不完整周",
-               "unknown": "覆盖未知", "before_first_observation": "首次观测前"}
+               "unknown": "缺少周记录", "before_first_observation": "首次运行前"}
 MODE_NAMES = {"sample": "样本", "full": "全量"}
 SCORE_REASONS = {
     "longer_elapsed": "耗时高于历史中位数", "shorter_elapsed": "耗时低于历史中位数",
-    "unusual_retries": "重试分项最高", "elapsed_and_retries": "耗时与重试分项并列最高",
-    "within_baseline": "可用分项均为零", "insufficient_history": "历史可比记录不足",
+    "unusual_retries": "尝试次数最反常", "elapsed_and_retries": "耗时和尝试次数得分相同",
+    "within_baseline": "可计算的项目都得了零分", "insufficient_history": "可比较的历史运行太少",
     "missing_metrics": "缺少耗时和尝试次数", "not_completed": "运行尚未完成", "skipped": "运行已跳过，仍计入工作流活动",
     "invalid_update_time": "更新时间无效", "missing_conclusion": "运行结论缺失",
 }
 EVIDENCE_STATES = {
-    "missing_fingerprint": "已找到归档，当前批次缺少这次运行的日志解析记录。",
-    "unparsed": "归档已收录，本批成功解析的 attempt 为 0。",
-    "no_eligible_lines": "已有解析记录，可用于统计指纹的有效行数为 0。",
-    "no_match": "全部归档均已解析，有效行中没有指纹命中。",
-    "partial_no_match": "部分归档已解析，已统计的有效行中没有指纹命中。其余归档结果未知。",
-    "hit_without_evidence": "run 级指纹有命中，本批未提供对应的证据行。",
-    "evidence_available": "run 级指纹有命中，可查询本批收录的证据行。",
-    "context_only": "本批提供了上下文行，run 级指纹均为零。",
-    "evidence_without_fingerprint": "可以查看日志上下文，这次运行的指纹记录缺失。",
-    "context_without_usable_fingerprint": "有可定位的上下文行，该 run 缺少可用的指纹统计。",
+    "missing_fingerprint": "找到了日志压缩包，还没有解析结果。",
+    "unparsed": "找到了日志压缩包，里面的执行日志都没能读出。",
+    "no_eligible_lines": "日志已读完，没有可统计的文本。",
+    "no_match": "程序没有从有效日志中识别出内部重试、服务方报错、工具调用被拒或报告未完成的记录。",
+    "partial_no_match": "程序只读出了部分日志，在读到的文本中没有识别出这四类事件的记录。",
+    "hit_without_evidence": "统计表记有相关事件，缺少对应的日志摘录。",
+    "evidence_available": "下表列出记录这些事件的日志行。",
+    "context_only": "可以查看日志摘录，四类事件的计数均为零。",
+    "evidence_without_fingerprint": "保留了日志摘录，缺少事件统计。",
+    "context_without_usable_fingerprint": "保留了日志摘录，现有数据不足以统计事件。",
 }
+GATEWAY_RETRY_CASE = 33615349231
+GATEWAY_RETRY_NOTE = "这次运行的 149 行重试记录都来自网关健康检查。"
 SPLIT_NAMES = {"train": "训练段", "validation": "验证段", "evaluation": "评估段"}
+
+
+EVENT_NAMES = {
+    "internal_retry": "内部重试", "provider_error": "服务方报错",
+    "tool_denial": "工具调用被拒", "incomplete_report": "报告未完成",
+}
+
+
+def event_names(columns):
+    groups = (name.removeprefix("fp_").removesuffix("_per_100_lines").removesuffix("_count")
+              for name in columns)
+    return "、".join(dict.fromkeys(EVENT_NAMES.get(group, group) for group in groups))
 
 
 def format_value(value):
@@ -89,10 +103,10 @@ def show_workflow(explorer, repo, path):
     a.metric("运行次数", f"{profile['run_count']:,}")
     b.metric("活跃天数", profile["active_day_count"])
     c.metric("失败率", "—" if profile["failure_rate"] is None else f"{profile['failure_rate']:.1%}")
-    st.caption("失败率分母为 success 与 failure 的运行数。")
+    st.caption("失败率按有成功或失败结论的运行计算。")
     st.subheader(f"原型 {proto['id']} · {proto['name']}")
     st.text(proto["rationale"])
-    with st.expander("原型分布与画像字段"):
+    with st.expander("各组工作流数量与详细指标"):
         st.dataframe([{"原型": g["prototype_name_zh"], "工作流数": g["count"]}
                       for g in sorted(explorer.prototypes.values(), key=lambda g: g["cluster_id"])],
                      hide_index=True, width="stretch")
@@ -107,71 +121,74 @@ def show_workflow(explorer, repo, path):
     else:
         freq = Counter(w["observation_state"] for w in details["weeks"])
         statuses = details["interval_statuses"]
-        names = {"low_support": "基线支持不足", "below_threshold": "沉寂时长未达阈值", "spike": "短时活动尖峰"}
+        names = {"low_support": "过去的活动记录太少", "below_threshold": "停止运行的周数还不够长", "spike": "只有一周特别忙"}
         explanation = "、".join(f"{names.get(code, code)} {count} 段" for code, count in statuses.items())
-        st.info(f"本批次没有达到检测阈值的区间。完整观测 {freq['complete']} 周，覆盖未知 {freq['unknown']} 周。"
-                + (explanation + "。" if explanation else "检测器未记录候选区间。"))
+        st.info(f"这段时间没有区间告警。完整观测 {freq['complete']} 周，缺少周记录 {freq['unknown']} 周。"
+                + (explanation + "。" if explanation else ""))
     return profile["run_count"]
 
 
 def show_ranking(ranking, source):
-    st.subheader("异常分数与排名")
+    st.subheader("异常排名")
     if ranking["status"] == "outside_cohort":
-        st.info("此 run 未进入该模型批次的候选清单。")
+        st.info("这次运行未进入模型比较范围。")
         return
     if ranking["status"] == "excluded":
-        st.info("此 run 已登记为候选，但未参加该批次的模型评分。")
+        st.info("这次运行通过了初选，没有参加模型排名。")
         st.text(f"排除原因：{ranking['exclusion']}")
         return
     split = ranking["split"]
     count = source["model_rows_by_split"][split]
-    st.caption(f"{SPLIT_NAMES[split]} · 共 {count:,} 条参与排名的运行，名次 1 表示本段内模型评分最高。")
+    st.caption(f"{SPLIT_NAMES[split]} · 共 {count:,} 次运行按异常分数从高到低排列。")
     a, b, c = st.columns(3)
-    a.metric("结构化排名", format_value(ranking["structured_rank"]))
-    b.metric("联合排名", format_value(ranking["joint_rank"]))
+    a.metric("只看运行记录", format_value(ranking["structured_rank"]))
+    b.metric("加入日志后", format_value(ranking["joint_rank"]))
     change = ranking["rank_change"]
     movement = "—"
     if change is not None:
         movement = "持平" if change == 0 else f"{'升' if change > 0 else '降'} {abs(change)} 位"
     c.metric("排名变化", movement)
     if ranking["status"] == "structured_only":
-        st.caption(f"结构化模型分数 {format_value(ranking['structured_score'])}。计算联合排名还需要同一批次的日志指纹。")
+        st.caption(f"只看运行记录得 {format_value(ranking['structured_score'])} 分。加入日志后的排名暂缺。")
     else:
-        st.caption(f"结构化模型分数 {format_value(ranking['structured_score'])}，"
-                   f"联合模型分数 {format_value(ranking['joint_score'])}。")
+        st.caption(f"只看运行记录得 {format_value(ranking['structured_score'])} 分，"
+                   f"加入日志后得 {format_value(ranking['joint_score'])} 分。")
 
 
 def show_evidence(explorer, detail):
     page = detail["log_evidence"]
     st.text(EVIDENCE_STATES[page["status"]])
     if page["parsed_attempts"] is not None:
-        st.caption(f"此 run 已解析 {page['parsed_attempts']} / {page['archive_count']} 个归档 attempt，"
+        st.caption(f"已读出 {page['parsed_attempts']} / {page['archive_count']} 份日志压缩包，"
                    f"有效行 {page['eligible_lines']:,}。")
     if page["positive_signals"]:
-        st.text("run 命中的指纹：" + "、".join(page["positive_signals"]))
+        st.text("日志中记录的事件：" + event_names(page["positive_signals"]))
+        if (detail["run"]["run_id"] == GATEWAY_RETRY_CASE
+                and explorer.sources["p06"].get("source_kind") == "course"):
+            st.caption(GATEWAY_RETRY_NOTE)
     if page.get("visibility_at_score") == "after_score":
-        st.caption("这份指纹在评分后才可见，仅用于事后回看。")
+        st.caption("这些日志记录出现在评分之后。")
     if not page["evidence_count"]:
         return
     run_id = detail["run"]["run_id"]
-    selection = st.selectbox("证据 attempt", [None, *[a["attempt"] for a in detail["attempts"]]],
-                             format_func=lambda a: "全部 attempt" if a is None else f"attempt {a}",
+    selection = st.selectbox("选择第几次尝试", [None, *[a["attempt"] for a in detail["attempts"]]],
+                             format_func=lambda a: "全部尝试" if a is None else f"第 {a} 次",
                              key=f"evidence-attempt:{run_id}")
     if selection is not None:
         page = explorer.evidence_page(detail, attempt=selection)
     count = page["matching_count"]
     if not count:
-        st.info("当前 attempt 没有收录证据行。")
+        st.info("这次尝试没有相应的日志摘录。")
         return
     if count > EVIDENCE_PAGE_SIZE:
         last = (count + EVIDENCE_PAGE_SIZE - 1) // EVIDENCE_PAGE_SIZE
-        number = st.number_input("证据页码", min_value=1, max_value=last, step=1,
+        number = st.number_input("摘录页码", min_value=1, max_value=last, step=1,
                                  key=f"evidence-page:{run_id}:{selection}")
         if number > 1:
             page = explorer.evidence_page(detail, attempt=selection, offset=(number - 1) * EVIDENCE_PAGE_SIZE)
-    st.caption(f"已收录 {count:,} 条证据行。成员文件与从 1 开始的行号定位到上表对应的 attempt ZIP。")
-    st.dataframe([{"attempt": row["attempt"], "成员文件": row["member"], "原始行号": row["line_no"],
-                   "标签": "、".join(row["labels"]), "脱敏摘录": row["redacted_excerpt"]}
+    st.caption(f"共 {count:,} 行。按文件名和行号可以在日志压缩包里找到原文。")
+    st.dataframe([{"attempt": row["attempt"], "文件名": row["member"], "原始行号": row["line_no"],
+                   "标签": "、".join(EVENT_NAMES.get(label, label) for label in row["labels"]), "日志摘录": row["redacted_excerpt"]}
                   for row in page["lines"]], hide_index=True, width="stretch")
     if any(row.get("excerpt_truncated") for row in page["lines"]):
         st.caption("较长摘录仅显示前 500 个字符。")
@@ -186,15 +203,15 @@ def show_run(explorer, detail):
     b.metric("耗时分项", format_value(r["elapsed_score"]))
     c.metric("重试分项", format_value(r["retry_score"]))
     reason = r["reason"]
-    st.text(f"评分状态 {r['score_status']}  ·  {SCORE_REASONS.get(reason, '评分原因')}（{reason}）  ·  历史运行 {r['n_history']}")
+    st.text(f"{SCORE_REASONS.get(reason, '暂无评分说明')}。可比较的历史运行共 {r['n_history']} 次。")
     st.caption("耗时从创建算到最后更新，包含各次尝试之间的等待。运行分数取可用分项中的较高值。")
-    with st.expander("评分时点、参照窗口与原始观测"):
+    with st.expander("查看耗时、尝试次数和历史记录"):
         cols = ("created_at_utc", "score_at_utc", "history_start_utc", "history_end_utc", "n_elapsed",
                 "median_seconds", "mad_seconds", "elapsed_seconds", "n_attempts", "tail_count", "run_attempts")
         st.dataframe(utc_rows([{k: r[k] for k in cols}]), hide_index=True, width="stretch")
     if "model_ranking" in detail:
         show_ranking(detail["model_ranking"], explorer.sources["p07"])
-    st.subheader("归档 attempt 与证据")
+    st.subheader("每次尝试的日志")
     if detail["attempts"]:
         st.dataframe([{"attempt": a["attempt"], "仓库 TAR": a["tar_path"], "ZIP 成员": a["tar_member"],
                        "ZIP 字节数": a["archive_bytes"]} for a in detail["attempts"]],
@@ -202,7 +219,7 @@ def show_run(explorer, detail):
         if "log_evidence" in detail:
             show_evidence(explorer, detail)
         else:
-            st.info("已找到日志归档。接入这批日志的解析结果后，即可查看指纹和脱敏摘录。")
+            st.info("已找到日志压缩包。加载解析结果后即可查看日志摘录。")
     else:
         st.info("这次运行没有可用的日志归档，可以查看基于运行指标的评分。")
 
@@ -213,11 +230,13 @@ def show_course_cases():
     cases = {case["run_id"]: case for case in report["cases"]}
     run_id = st.sidebar.selectbox("选择运行案例", list(cases))
     case = cases[run_id]
-    st.caption(f"课程全量实验 · 随包展示 {len(cases)} 个已保存的案例")
+    st.caption(f"课程数据中的 {len(cases)} 个运行案例")
     st.header(f"运行 {run_id}")
     st.text(case["workflow_path"])
     st.write(f"行为原型：{case['prototype']['name']}。{SCORE_REASONS[case['reason']]}。")
     st.caption(f"观测期内，这个工作流共有 {case['alarms']} 次区间告警。")
+    if case["prototype"]["id"] == -1:
+        st.caption("这个工作流只运行过一次。至少要有四个活跃周，才能判断沉寂。")
     timing = read_json(result_file.with_name("p08_t03_crosscheck.json"))
     if run_id == timing["run_id"]:
         run = timing["queries"]["Q1"]
@@ -227,15 +246,20 @@ def show_course_cases():
                  f" {run['median_seconds'] / 60:.1f} 分钟。")
         st.caption(f"按耗时与平台尝试次数计算，综合分为 {run['score']:.5f}，在 {rank['scored_runs']:,} 次完整可评分运行中"
                    f"排第 {rank['descending_rank']:,}。")
-    show_ranking(case["model_ranking"], report["cluster_batches"]["p07"])
-    st.subheader("日志证据")
+    show_ranking(case["model_ranking"], report)
+    st.subheader("执行日志")
     evidence = case["log_evidence"]
     if not case["attempts"]:
         st.write("这次运行没有日志归档。")
         return
-    st.write(f"已解析 {evidence['parsed_attempts']} 次归档尝试，命中证据 {evidence['evidence_count']} 行。")
-    if evidence["evidence_count"] == 0:
-        st.caption(f"这批日志共有 {evidence['eligible_lines']:,} 行有效文本。")
+    if run_id == GATEWAY_RETRY_CASE and evidence["positive_signals"]:
+        st.write(f"读出了 {evidence['parsed_attempts']} 份日志。{GATEWAY_RETRY_NOTE}")
+    elif evidence["positive_signals"]:
+        st.write(f"读出了 {evidence['parsed_attempts']} 份日志，其中 {evidence['evidence_count']} 行"
+                 f"记录了{event_names(evidence['positive_signals'])}。")
+    else:
+        st.write(f"读出了 {evidence['parsed_attempts']} 份日志，共 {evidence['eligible_lines']:,} 行有效文本。")
+        st.caption(EVIDENCE_STATES[evidence["status"]])
     for line in evidence["lines"]:
         st.caption(f"尝试 {line['attempt']} · {line['member']} 第 {line['line_no']} 行")
         st.code(line["redacted_excerpt"], language=None)
@@ -243,7 +267,7 @@ def show_course_cases():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, help="查询完整批次时指定 query.json")
+    parser.add_argument("--config", type=Path, help="查询全部运行时指定 query.json")
     args = parser.parse_args()
     st.set_page_config(page_title="工作流行为查询 · 第 6 组", layout="wide")
     st.title("工作流行为查询")
@@ -263,7 +287,7 @@ def main():
             st.session_state.input_signature = signature
         explorer = st.session_state.explorer
     except (OSError, ValueError, KeyError, duckdb.Error) as exc:
-        st.error(f"无法打开输入批次：{exc}")
+        st.error(f"无法打开数据：{exc}")
         return
     totals = explorer.sources["rows"]
     if any(explorer.sources.get(stage, {}).get("source_kind") == "fixture" for stage in ("p06", "p07")):
@@ -273,9 +297,9 @@ def main():
     with st.sidebar:
         st.header("查询")
         linked_run = st.query_params.get("run", "")
-        mode = st.radio("入口", ["按工作流", "按 run ID"], index=1 if linked_run else 0)
-        if mode == "按 run ID":
-            rid = st.text_input("run ID", value=linked_run, placeholder="如 29189310525").strip()
+        mode = st.radio("入口", ["按工作流", "按运行编号"], index=1 if linked_run else 0)
+        if mode == "按运行编号":
+            rid = st.text_input("运行编号", value=linked_run, placeholder="如 29189310525").strip()
         else:
             needle = st.text_input("工作流路径", placeholder=".github/workflows/").strip()
             repo_filter = st.text_input("仓库 ID（可选）").strip()
@@ -285,16 +309,16 @@ def main():
             candidates = explorer.find_workflows(needle, repo_id=int(repo_filter) if repo_filter else None)
             choice = st.selectbox("工作流（最多 50 项，优先精确路径）", candidates,
                                   format_func=lambda x: f"{x['repo_id']} · {x['workflow_path']}")
-    if mode == "按 run ID":
+    if mode == "按运行编号":
         if not rid:
-            st.info("输入 run ID 可查看其工作流、评分与归档。")
+            st.info("输入运行编号可以查看工作流、评分和日志。")
             return
         if not valid_id(rid):
-            st.warning("请输入有效的十进制 run ID。")
+            st.warning("请输入有效的运行编号。")
             return
         detail = explorer.run(int(rid))
         if detail is None:
-            st.info("本批次未收录此 run。")
+            st.info("数据中没有这个运行编号。")
             return
         show_workflow(explorer, detail["run"]["repo_id"], detail["run"]["workflow_path"])
         show_run(explorer, detail)
@@ -306,7 +330,7 @@ def main():
                                key=f"page:{repo}:{path}")
         runs = explorer.runs(repo, path, offset=(page-1)*50)
         st.dataframe(utc_rows(runs), hide_index=True, width="stretch")
-        pick = st.selectbox("查看本页 run", [r["run_id"] for r in runs], key=f"run:{repo}:{path}:{page}")
+        pick = st.selectbox("查看本页的运行", [r["run_id"] for r in runs], key=f"run:{repo}:{path}:{page}")
         if pick is not None:
             show_run(explorer, explorer.run(pick))
     else:

@@ -132,7 +132,7 @@ def _load_spark_batch(batch_dir, profile_sha256, p03_batch_id):
         raise ValueError(f"P03 batch ID mismatch: {manifest.get('p03_batch_id')} vs {p03_batch_id}")
     if manifest.get("p03_profile_sha256") != profile_sha256:
         raise ValueError(
-            f"P03 profile SHA-256 mismatch: {manifest.get('p03_profile_sha256')} vs {profile_sha256}"
+            "The workflow profile differs from the one used for clustering"
         )
     if manifest.get("mode") != "sample" and not str(manifest.get("master", "")).startswith("spark://"):
         raise ValueError(f"Expected Spark Standalone master for full run, got {manifest.get('master')}")
@@ -399,7 +399,7 @@ def verify_p04(
         if loc_manifest.get("status") != "success":
             raise ValueError(f"Local sklearn batch status is not success: {loc_manifest.get('status')!r}")
         if loc_manifest.get("p03_profile_sha256") != profile_sha256:
-            raise ValueError("Local sklearn batch P03 profile SHA-256 differs")
+            raise ValueError("The local clustering used a different workflow profile")
         if (
             int(loc_manifest.get("rows", -1)) != prep.total_rows
             or int(loc_manifest.get("unique_workflows", -1)) != prep.total_rows

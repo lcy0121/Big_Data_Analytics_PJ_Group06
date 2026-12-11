@@ -28,11 +28,11 @@ def _sources(record, sources, paths, p06):
     expected = {"p01_batch": sources["p01"], "p02_batch": sources["p02"],
                 "p03_batch": sources["p03"], "p05_application": sources["scores"]}
     require(sources["mode"] == "full" and all(inputs[k] == v for k, v in expected.items()),
-            "P01/P02/P03/P05 批次与当前查询不匹配；P07 的两种模式均读取全量上游")
+            "P01/P02/P03/P05 批次与当前查询不匹配；两种模型都需要完整的运行数据")
     require(inputs["p01_inputs"] == sources["p01_artifact_sha256"] and
             all(valid_sha256(inputs["p01_inputs"].get(k)) for k in ("runs_input.parquet", "attempt_index.parquet")),
-            "P01 原始投影或归档索引摘要不符")
-    require(inputs["asof_sha256"] == sha256_file(_file(paths["p03"], "workflow_asof.parquet")), "历史截点摘要不符")
+            "运行表或日志索引与训练时使用的文件不同")
+    require(inputs["asof_sha256"] == sha256_file(_file(paths["p03"], "workflow_asof.parquet")), "工作流历史数据与训练时使用的文件不同")
     score_dir = paths["scores"] / "run_scores"
     require(score_dir.resolve().parent == paths["scores"].resolve(), "P05 评分目录不属于当前批次")
     files = sorted(score_dir.rglob("*.parquet"))
@@ -40,11 +40,11 @@ def _sources(record, sources, paths, p06):
             "P05 评分分片路径不符")
     inventory = [[f.name, sha256_file(f)] for f in files]
     require(hashlib.sha256(json.dumps(inventory).encode()).hexdigest() == inputs["run_scores_sha256"],
-            "P05 评分分片摘要不符")
+            "P05 评分分片与训练时使用的文件不同")
 
     fingerprint = inputs["p06"]
     if record["experiment"] == "structured_only":
-        require(fingerprint is None, "结构化基线含有联合输入")
+        require(fingerprint is None, "只使用运行记录的模型误用了日志数据")
         return "course"
     require(record["experiment"] == "paired" and isinstance(fingerprint, dict) and
             fingerprint.get("source_kind") in ("fixture", "course") and bool(fingerprint.get("batch_id")) and
@@ -78,7 +78,7 @@ def _tables(db, root, record):
         with path.open("rb") as stream:
             before = os.fstat(stream.fileno())
             require(before.st_size == info["bytes"] and hashlib.file_digest(stream, "sha256").hexdigest() == info["sha256"],
-                    filename + " 文件摘要不符")
+                    filename + " 的内容与模型记录不同")
             stream.seek(0)
             data = pq.ParquetFile(stream)
             require(data.metadata.num_rows == info["rows"], filename + " 行数不符")
@@ -112,7 +112,7 @@ def _cohort(db, record, sources):
     sample = record["mode"] == "sample"
     require(record["mode"] in ("full", "sample") and cfg["mode"] == record["mode"] and
             cfg["sampling"] == ("run_id % 10 == 0" if sample else "all") and cfg["clock"] == "score_at_utc",
-            "候选采样或评分时钟不符")
+            "运行的抽样方式或评分时间与模型设置不同")
     archived, selected = db.execute("""
         SELECT count(DISTINCT run_id),
                count(DISTINCT run_id) FILTER (WHERE NOT ? OR run_id % 10 = 0)
@@ -122,7 +122,7 @@ def _cohort(db, record, sources):
     total = sources["rows"]["runs"]
     require(distinct == count == selected and record["universe"] ==
             {"runs": total, "archived": archived, "outside_sample": archived-selected,
-             "without_archive": total-archived}, "候选范围、唯一键或归档分母不符")
+             "without_archive": total-archived}, "候选运行、运行编号或有日志的运行数与原始统计不同")
     invalid = db.execute("""
         WITH archived AS (
             SELECT run_id, repo_id, count(*) AS archives FROM attempts WHERE archive_bytes > 0 GROUP BY ALL
@@ -138,7 +138,7 @@ def _cohort(db, record, sources):
                  WHEN c.score_at_utc < ? THEN 'train' WHEN c.score_at_utc < ? THEN 'validation'
                  ELSE 'evaluation' END LIMIT 1
     """, [sample, *cuts]).fetchone()
-    require(not invalid, "候选运行的归档、身份、时间或切分不符")
+    require(not invalid, "候选运行的归档、编号、运行时间或所属时间段不一致")
     p06_reason = "p06_exclusion" if record["experiment"] == "paired" else "NULL"
     require(not db.execute(f"""
         SELECT 1 FROM p07_candidates c JOIN scores s USING (run_id)
@@ -176,7 +176,7 @@ def _rank_table(db, record):
     require(not missing_key, "排名键与入选候选不符")
     sizes = dict(db.execute("SELECT split, count(*) FROM p07_rankings GROUP BY split").fetchall())
     require(set(sizes) == {"train", "validation", "evaluation"} and sizes == record["model_rows_by_split"],
-            "排名切分分母不符")
+            "各时间段参与排名的运行数与模型记录不同")
     invalid = db.execute("""
         WITH ordered AS (
             SELECT *, count(*) OVER (PARTITION BY run_id) AS multiplicity,
@@ -189,14 +189,14 @@ def _rank_table(db, record):
             OR CASE WHEN ? THEN NOT coalesce(isfinite(joint_score),false) OR joint_rank IS DISTINCT FROM j_rank
                     ELSE joint_rank IS NOT NULL OR joint_score IS NOT NULL END LIMIT 1
     """, [paired]).fetchone()
-    require(not invalid, "同一切分的分数、顺序或并列破同分不符")
+    require(not invalid, "同一时间段内分数与排名不一致，请检查同分运行的顺序")
 
 
 def attach(db, folder, sources, paths, *, p06=None):
     root = Path(folder).resolve()
     raw = _file(root, "manifest.json").read_bytes()
     record = json.loads(raw)
-    require(record.get("status") == "success", "模型批次尚未成功")
+    require(record.get("status") == "success", "模型结果还没有生成完成")
     identity = [record[k] for k in ("inputs", "config", "environment", "code_sha256")]
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     require(record["batch_id"] == "p07-" + digest, "模型批次标识与输入、配置或代码不符")

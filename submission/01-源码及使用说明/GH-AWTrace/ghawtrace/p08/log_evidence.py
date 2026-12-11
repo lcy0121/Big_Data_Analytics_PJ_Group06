@@ -21,7 +21,7 @@ def require(condition, message):
 
 def local_file(folder, name):
     path = folder / name
-    require(path.is_file() and path.resolve().parent == folder, f"缺少本批次文件 {name}")
+    require(path.is_file() and path.resolve().parent == folder, f"缺少日志文件 {name}")
     return path
 
 
@@ -80,7 +80,7 @@ def materialize(db, folder, manifest, name, signals=()):
     with path.open("rb") as stream:
         before = os.fstat(stream.fileno())
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        require(info.get("sha256") == digest and info.get("bytes") == before.st_size, f"{name} 摘要或字节数不符")
+        require(info.get("sha256") == digest and info.get("bytes") == before.st_size, f"{name} 的内容或大小与解析时的记录不同")
         stream.seek(0)
         parquet = pq.ParquetFile(stream)
         require(parquet.metadata.num_rows == info.get("rows"), f"{name} 行数不符")
@@ -108,7 +108,7 @@ def materialize(db, folder, manifest, name, signals=()):
             db.unregister("p06_incoming")
         after = os.fstat(stream.fileno())
         require((before.st_size, before.st_ctime_ns) == (after.st_size, after.st_ctime_ns),
-                f"{name} 在校验期间发生变化")
+                f"{name} 在读取时被修改")
     return digest, columns
 
 

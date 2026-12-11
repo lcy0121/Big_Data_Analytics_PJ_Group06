@@ -1,4 +1,4 @@
-"""P08 advanced-query smoke test and repeatable checks on exported course batches.
+"""Exercise the log and ranking queries on course data.
 
 Run with python -m tests.test_p08_advanced_demo --help from the repository root for the optional course check.
 """
@@ -34,7 +34,7 @@ def read(path):
 
 
 def read_page(app, rid):
-    app.radio[0].set_value("按 run ID").run()
+    app.radio[0].set_value("按运行编号").run()
     app.text_input[0].set_value(str(rid)).run()
     if app.exception or app.error:
         raise RuntimeError(f"App could not display run {rid}: {list(app.exception)} {list(app.error)}")
@@ -48,7 +48,7 @@ def open_app(config):
 
 
 def displayed_evidence(app):
-    return [row for table in app.dataframe if "脱敏摘录" in table.value.columns
+    return [row for table in app.dataframe if "日志摘录" in table.value.columns
             for row in table.value.to_dict("records")]
 
 
@@ -84,13 +84,13 @@ class AdvancedPage(unittest.TestCase):
             result(cli("configure", "--from-config", base, "--p06", fp, "--output", config))
             app = open_app(config)
             read_page(app, 100)
-            self.assertEqual([v["脱敏摘录"] for v in displayed_evidence(app)], ["synthetic masked line"])
+            self.assertEqual([v["日志摘录"] for v in displayed_evidence(app)], ["synthetic masked line"])
             self.assertTrue(all("fixture-raw-field" not in table.value.to_string() for table in app.dataframe))
-            control = next(box for box in app.selectbox if box.label == "证据 attempt")
+            control = next(box for box in app.selectbox if box.label == "选择第几次尝试")
             control.set_value(1).run()
             self.assertEqual(displayed_evidence(app), [])
             self.assertFalse(app.exception)
-            self.assertTrue(any("当前 attempt 没有" in x.value for x in app.info))
+            self.assertTrue(any("这次尝试没有" in x.value for x in app.info))
 
 
 def course_check(paired, structured, other, output):
@@ -145,21 +145,21 @@ def course_check(paired, structured, other, output):
     read_page(app, hit)
     metrics = {m.label: m.value for m in app.metric}
     ranked = joined["cases"][0]["model_ranking"]
-    for label, key in (("结构化排名", "structured_rank"), ("联合排名", "joint_rank")):
+    for label, key in (("只看运行记录", "structured_rank"), ("加入日志后", "joint_rank")):
         if str(metrics[label]) != str(ranked[key]):
             raise AssertionError((label, metrics[label], ranked[key]))
     if not any("模拟" in alert.value for alert in list(app.warning) + list(app.info) + list(app.caption)):
         raise AssertionError("Fixture badge is missing")
-    attempt_box = next(box for box in app.selectbox if box.label == "证据 attempt")
+    attempt_box = next(box for box in app.selectbox if box.label == "选择第几次尝试")
     attempt_box.set_value(case_ids["hit_attempt"]).run()
     displayed = displayed_evidence(app)
     if any(row["attempt"] != case_ids["hit_attempt"] for row in displayed) or \
             [row["原始行号"] for row in displayed] != [1, 2] or app.exception:
         raise AssertionError("The selected attempt does not display the expected locators")
     other_attempt = next(a["attempt"] for a in joined["cases"][0]["attempts"] if a["attempt"] != case_ids["hit_attempt"])
-    attempt_box = next(box for box in app.selectbox if box.label == "证据 attempt")
+    attempt_box = next(box for box in app.selectbox if box.label == "选择第几次尝试")
     attempt_box.set_value(other_attempt).run()
-    if displayed_evidence(app) or not any("当前 attempt 没有" in x.value for x in app.info):
+    if displayed_evidence(app) or not any("这次尝试没有" in x.value for x in app.info):
         raise AssertionError("Evidence appeared for an attempt without fixture rows")
     manifest = read(paired.parent / config["p06"] / "manifest.json")
     if manifest["source_kind"] != "fixture" or joined["sources"]["p07"]["source_kind"] != "fixture":

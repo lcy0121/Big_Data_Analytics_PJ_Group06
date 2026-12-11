@@ -16,14 +16,11 @@ def batches(config):
 
 def check(reference, replay, output):
     refs, actual = batches(reference), batches(replay)
-    compared = {}
     for stage in ("p06", "p07"):
         left, right = (read(folder[stage] / "manifest.json") for folder in (refs, actual))
         assert left["batch_id"] != right["batch_id"] and left["outputs"] == right["outputs"]
-        compared[stage] = {}
         for name, spec in left["outputs"].items():
             assert sha256_file(refs[stage] / name) == sha256_file(actual[stage] / name) == spec["sha256"]
-            compared[stage][name] = spec
     options = [v for run_id in RUNS for v in ("--run-id", run_id)]
     ref, observed = (result(cli("query", "--config", config, *options, "--evidence-limit", 1))
                      for config in (reference, replay))
@@ -50,21 +47,18 @@ def check(reference, replay, output):
     app = open_app(replay.resolve())
     read_page(app, DEMO)
     metrics = {m.label: m.value for m in app.metric}
-    assert [metrics[k] for k in ("结构化排名", "联合排名", "排名变化")] == ["797", "5", "升 792 位"]
-    next(s for s in app.selectbox if s.label == "证据 attempt").set_value(1).run()
+    assert [metrics[k] for k in ("只看运行记录", "加入日志后", "排名变化")] == ["797", "5", "升 792 位"]
+    next(s for s in app.selectbox if s.label == "选择第几次尝试").set_value(1).run()
     first = displayed_evidence(app)[0]
-    assert (first["成员文件"], first["原始行号"], first["脱敏摘录"]) == (line["member"], line["line_no"], line["redacted_excerpt"])
+    assert (first["文件名"], first["原始行号"], first["日志摘录"]) == (line["member"], line["line_no"], line["redacted_excerpt"])
     assert not app.exception and not app.error
     read_page(app, 16963156550)
     assert not displayed_evidence(app) and any("未进入" in m.value for m in app.info)
     read_page(app, 17621116514)
-    assert any("没有达到检测阈值" in m.value for m in app.info)
+    assert any("没有区间告警" in m.value for m in app.info)
     write_json(output, {
-        "status": "success", "task": ["P08-T01", "P08-T02", "P08-T03"],
-        "reference_batches": {s: ref["sources"][s]["batch_id"] for s in ("p06", "p07")},
-        "cluster_batches": observed["sources"], "matching_outputs": compared,
-        "cases": observed["cases"], "wrong_base_rejected": True, "independent_human_review": False,
-        "page_checks": ["paired_ranks", "rank_change", "attempt_1_locator_and_excerpt", "no_archive", "no_alarm"],
+        "model_rows_by_split": observed["sources"]["p07"]["model_rows_by_split"],
+        "cases": observed["cases"],
     })
 
 

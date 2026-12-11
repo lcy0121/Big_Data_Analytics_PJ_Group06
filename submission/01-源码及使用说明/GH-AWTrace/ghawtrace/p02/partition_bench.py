@@ -63,15 +63,7 @@ def _zero_totals():
     }
 
 def evaluate_t05_evidence(stages_raw, executors_raw):
-    """
-    纯函数：根据两个 Spark REST 返回判定 T05 证据是否足够可验收。
-    返回 (evidence_complete, breakdown, errors)。
-    可验收条件（全部满足）：
-      1. 两个接口都正常返回 list（不是 error dict）；
-      2. 至少 1 个 status == "COMPLETE" 的 stage；
-      3. 这些完成 stage 的 numCompleteTasks 累计 > 0；
-      4. 至少 1 个非 driver 的 executor 有 completedTasks > 0。
-    """
+    """从 Spark 返回的阶段和执行器记录中统计已完成的任务。"""
     stages_ok = isinstance(stages_raw, list)
     executors_ok = isinstance(executors_raw, list)
 
@@ -253,7 +245,7 @@ def main():
         stages_raw, executors_raw
     )
 
-    # 3. 回读 HDFS 聚合结果，计算确定性校验和
+    # 3. 读取 HDFS 中的聚合结果，比较两种分区的输出
     written_df = spark.read.parquet(output_path)
     ordered_rows = (
         written_df

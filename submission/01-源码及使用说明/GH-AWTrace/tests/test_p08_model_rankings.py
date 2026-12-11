@@ -147,7 +147,7 @@ class P07QueryTests(unittest.TestCase):
     def test_replaced_ranking_file_is_rejected(self):
         self.write()
         (self.root/"rankings.parquet").write_bytes(b"different")
-        with self.assertRaisesRegex(ValueError,"文件摘要"):
+        with self.assertRaisesRegex(ValueError,"内容与模型记录不同"):
             self.attach()
 
     def test_external_link_is_rejected_even_with_identical_manifest_bytes(self):
@@ -185,13 +185,13 @@ class P07QueryTests(unittest.TestCase):
     def test_wrong_split_cannot_pass_with_a_new_file_checksum(self):
         self.candidates[0]["split"]="evaluation"
         self.write()
-        with self.assertRaisesRegex(ValueError,"切分"):
+        with self.assertRaisesRegex(ValueError,"时间段"):
             self.attach()
 
     def test_equal_score_ranks_follow_run_id(self):
         self.rankings[0]["structured_rank"],self.rankings[1]["structured_rank"]=2,1
         self.write()
-        with self.assertRaisesRegex(ValueError,"破同分"):
+        with self.assertRaisesRegex(ValueError,"同分运行"):
             self.attach()
 
     def test_rank_for_different_workflow_is_rejected(self):
