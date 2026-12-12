@@ -2,13 +2,13 @@
 
 ## GH-AWTrace 数据与论文
 
-本实验使用课程提供的 GH-AWTrace 子集。运行表记录了触发事件、时间、耗时和尝试次数；日志归档用于提取内部重试等信号。数据集卡列有采集方法与来源，工作流和日志的使用条款依各来源仓库而定。[GH-AWTrace 数据集](https://huggingface.co/datasets/jaykay9999/GHAWTrace)
+本实验使用课程提供的 GH-AWTrace 子集。我们根据运行表中的创建时间和最后更新时间计算耗时，按触发事件和平台尝试次数等字段分析运行情况，再从执行日志中识别内部重试等事件。数据集主页介绍了数据来源和采集方法。工作流和日志的使用条款见各自的来源仓库。[GH-AWTrace 数据集](https://huggingface.co/datasets/jaykay9999/GHAWTrace)
 
 Jasem Khelifi、Hao Li、Ali Ouni、Mohammed Sayagh、Mohamed Aymen Saied（2026），*GH-AWTrace: A Large-Scale Dataset of GitHub Agentic Workflow Execution Logs*。[论文](https://arxiv.org/abs/2611.06866v1)
 
 ## 运行环境
 
-下表列出课程实验使用的版本。本地样本与查询页面所需的 Python 包由随附的 `requirements.txt` 和 `requirements-p08.txt` 安装。各发行包所附的 LICENSE 和 NOTICE 载有完整条款。
+下表列出实验使用的软件和版本。按《使用说明》安装 `requirements-p08.txt` 中的依赖时，pip 也会读取 `requirements.txt`，一并安装抽取样本所需的包。完整许可条款见各发行包随附的许可文件。
 
 | 软件 | 版本 | 在实验中的用途 | 许可 |
 |---|---|---|---|

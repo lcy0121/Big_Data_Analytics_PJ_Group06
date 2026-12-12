@@ -15,21 +15,30 @@ ALARM_NAMES = {"dormancy": "沉寂", "burst": "突发", "recovery": "恢复"}
 STATE_NAMES = {"complete": "完整周", "partial": "不完整周",
                "unknown": "缺少周记录", "before_first_observation": "首次运行前"}
 MODE_NAMES = {"sample": "样本", "full": "全量"}
+COURSE_PROTOTYPE_NAMES = {
+    "日常定时高失败短任务": "日常定时、耗时短、失败率高",
+    "Webhook事件驱动常规耗时低失败任务": "Webhook 触发、较少失败",
+    "高频日常定时较长耗时混合结果任务": "高频日常定时、较长耗时",
+    "低频周期性定时高失败任务": "低频定时、失败率高",
+    "Webhook高频触发且高跳过短任务": "Webhook 高频触发、经常跳过",
+    "UTC深夜定时高失败任务": "UTC 凌晨定时、失败率高",
+    "单次运行（观测期仅见1次）": "单次运行",
+}
 SCORE_REASONS = {
     "longer_elapsed": "耗时高于历史中位数", "shorter_elapsed": "耗时低于历史中位数",
-    "unusual_retries": "尝试次数最反常", "elapsed_and_retries": "耗时和尝试次数得分相同",
-    "within_baseline": "可计算的项目都得了零分", "insufficient_history": "可比较的历史运行太少",
-    "missing_metrics": "缺少耗时和尝试次数", "not_completed": "运行尚未完成", "skipped": "运行已跳过，仍计入工作流活动",
+    "unusual_retries": "总分取自平台尝试次数这一项", "elapsed_and_retries": "耗时和平台尝试次数两项得分相同",
+    "within_baseline": "能计算的各项得分均为零", "insufficient_history": "可供比较的历史记录太少，无法评分",
+    "missing_metrics": "缺少耗时和平台尝试次数", "not_completed": "运行尚未完成", "skipped": "这次运行被跳过，仍算一次工作流活动",
     "invalid_update_time": "更新时间无效", "missing_conclusion": "运行结论缺失",
 }
 EVIDENCE_STATES = {
     "missing_fingerprint": "找到了日志压缩包，还没有解析结果。",
-    "unparsed": "找到了日志压缩包，里面的执行日志都没能读出。",
-    "no_eligible_lines": "日志已读完，没有可统计的文本。",
+    "unparsed": "找到了日志压缩包，程序未能读出其中的执行日志。",
+    "no_eligible_lines": "程序读到的日志中没有可供统计的文本。",
     "no_match": "程序没有从有效日志中识别出内部重试、服务方报错、工具调用被拒或报告未完成的记录。",
-    "partial_no_match": "程序只读出了部分日志，在读到的文本中没有识别出这四类事件的记录。",
+    "partial_no_match": "程序只读出了部分日志，未从中识别出内部重试、服务方报错、工具调用被拒或报告未完成的记录。",
     "hit_without_evidence": "统计表记有相关事件，缺少对应的日志摘录。",
-    "evidence_available": "下表列出记录这些事件的日志行。",
+    "evidence_available": "下表列出了相关的日志摘录和原文位置。",
     "context_only": "可以查看日志摘录，四类事件的计数均为零。",
     "evidence_without_fingerprint": "保留了日志摘录，缺少事件统计。",
     "context_without_usable_fingerprint": "保留了日志摘录，现有数据不足以统计事件。",
@@ -103,15 +112,16 @@ def show_workflow(explorer, repo, path):
     a.metric("运行次数", f"{profile['run_count']:,}")
     b.metric("活跃天数", profile["active_day_count"])
     c.metric("失败率", "—" if profile["failure_rate"] is None else f"{profile['failure_rate']:.1%}")
-    st.caption("失败率按有成功或失败结论的运行计算。")
-    st.subheader(f"原型 {proto['id']} · {proto['name']}")
+    st.caption("失败率 = 失败次数 ÷（成功次数 + 失败次数）")
+    names = COURSE_PROTOTYPE_NAMES if explorer.sources.get("p06", {}).get("source_kind") == "course" else {}
+    st.subheader(f"原型 {proto['id']} · {names.get(proto['name'], proto['name'])}")
     st.text(proto["rationale"])
     with st.expander("各组工作流数量与详细指标"):
-        st.dataframe([{"原型": g["prototype_name_zh"], "工作流数": g["count"]}
+        st.dataframe([{"原型": names.get(g["prototype_name_zh"], g["prototype_name_zh"]), "工作流数": g["count"]}
                       for g in sorted(explorer.prototypes.values(), key=lambda g: g["cluster_id"])],
                      hide_index=True, width="stretch")
         st.json(profile, expanded=False)
-    st.subheader("每周运行与生命周期报警")
+    st.subheader("每周运行次数与区间告警")
     st.plotly_chart(weekly_chart(details["weeks"], details["alarms"]), width="stretch")
     if details["alarms"]:
         st.dataframe([{"类型": ALARM_NAMES[a["interval_type"]], "开始周": a["start_week_utc"],
@@ -121,9 +131,9 @@ def show_workflow(explorer, repo, path):
     else:
         freq = Counter(w["observation_state"] for w in details["weeks"])
         statuses = details["interval_statuses"]
-        names = {"low_support": "过去的活动记录太少", "below_threshold": "停止运行的周数还不够长", "spike": "只有一周特别忙"}
+        names = {"low_support": "历史记录不足", "below_threshold": "连续未运行的周数少于沉寂阈值", "spike": "运行次数仅在一周内突增"}
         explanation = "、".join(f"{names.get(code, code)} {count} 段" for code, count in statuses.items())
-        st.info(f"这段时间没有区间告警。完整观测 {freq['complete']} 周，缺少周记录 {freq['unknown']} 周。"
+        st.info(f"这段时间没有区间告警。共观测到 {freq['complete']} 个完整周，另有 {freq['unknown']} 周缺少记录。"
                 + (explanation + "。" if explanation else ""))
     return profile["run_count"]
 
@@ -131,7 +141,7 @@ def show_workflow(explorer, repo, path):
 def show_ranking(ranking, source):
     st.subheader("异常排名")
     if ranking["status"] == "outside_cohort":
-        st.info("这次运行未进入模型比较范围。")
+        st.info("这次运行未进入两套模型的比较样本。")
         return
     if ranking["status"] == "excluded":
         st.info("这次运行通过了初选，没有参加模型排名。")
@@ -139,7 +149,7 @@ def show_ranking(ranking, source):
         return
     split = ranking["split"]
     count = source["model_rows_by_split"][split]
-    st.caption(f"{SPLIT_NAMES[split]} · 共 {count:,} 次运行按异常分数从高到低排列。")
+    st.caption(f"{SPLIT_NAMES[split]}共 {count:,} 次运行。异常分数越高，排名越靠前。")
     a, b, c = st.columns(3)
     a.metric("只看运行记录", format_value(ranking["structured_rank"]))
     b.metric("加入日志后", format_value(ranking["joint_rank"]))
@@ -159,8 +169,8 @@ def show_evidence(explorer, detail):
     page = detail["log_evidence"]
     st.text(EVIDENCE_STATES[page["status"]])
     if page["parsed_attempts"] is not None:
-        st.caption(f"已读出 {page['parsed_attempts']} / {page['archive_count']} 份日志压缩包，"
-                   f"有效行 {page['eligible_lines']:,}。")
+        st.caption(f"共 {page['archive_count']} 份日志压缩包，程序从其中 {page['parsed_attempts']} 份"
+                   f"读出 {page['eligible_lines']:,} 行有效文本。")
     if page["positive_signals"]:
         st.text("日志中记录的事件：" + event_names(page["positive_signals"]))
         if (detail["run"]["run_id"] == GATEWAY_RETRY_CASE
@@ -200,11 +210,11 @@ def show_run(explorer, detail):
     st.text(f"{r['event']}  ·  {r['status']}  ·  {r['conclusion'] or '结论缺失'}")
     a, b, c = st.columns(3)
     a.metric("运行分数", format_value(r["score"]))
-    b.metric("耗时分项", format_value(r["elapsed_score"]))
-    c.metric("重试分项", format_value(r["retry_score"]))
+    b.metric("耗时得分", format_value(r["elapsed_score"]))
+    c.metric("平台尝试次数得分", format_value(r["retry_score"]))
     reason = r["reason"]
-    st.text(f"{SCORE_REASONS.get(reason, '暂无评分说明')}。可比较的历史运行共 {r['n_history']} 次。")
-    st.caption("耗时从创建算到最后更新，包含各次尝试之间的等待。运行分数取可用分项中的较高值。")
+    st.text(f"{SCORE_REASONS.get(reason, '暂无评分说明')}。可供比较的历史运行次数为 {format_value(r['n_history'])}。")
+    st.caption("耗时从创建算到最后更新，包含各次尝试之间的等待。总分取各项可用得分的最大值。")
     with st.expander("查看耗时、尝试次数和历史记录"):
         cols = ("created_at_utc", "score_at_utc", "history_start_utc", "history_end_utc", "n_elapsed",
                 "median_seconds", "mad_seconds", "elapsed_seconds", "n_attempts", "tail_count", "run_attempts")
@@ -221,7 +231,7 @@ def show_run(explorer, detail):
         else:
             st.info("已找到日志压缩包。加载解析结果后即可查看日志摘录。")
     else:
-        st.info("这次运行没有可用的日志归档，可以查看基于运行指标的评分。")
+        st.info("这次运行没有可用的日志归档。")
 
 
 def show_course_cases():
@@ -233,7 +243,8 @@ def show_course_cases():
     st.caption(f"课程数据中的 {len(cases)} 个运行案例")
     st.header(f"运行 {run_id}")
     st.text(case["workflow_path"])
-    st.write(f"行为原型：{case['prototype']['name']}。{SCORE_REASONS[case['reason']]}。")
+    name = case["prototype"]["name"]
+    st.write(f"行为原型：{COURSE_PROTOTYPE_NAMES.get(name, name)}。{SCORE_REASONS[case['reason']]}。")
     st.caption(f"观测期内，这个工作流共有 {case['alarms']} 次区间告警。")
     if case["prototype"]["id"] == -1:
         st.caption("这个工作流只运行过一次。至少要有四个活跃周，才能判断沉寂。")
@@ -241,10 +252,10 @@ def show_course_cases():
     if run_id == timing["run_id"]:
         run = timing["queries"]["Q1"]
         rank = timing["queries"]["Q2"]
-        st.write(f"从创建到最后更新经过 {run['elapsed_seconds'] / 3600:.1f} 小时，"
-                 f"期间平台尝试了 {run['run_attempts']} 次。过去 {run['n_history']} 次的中位历时为"
+        st.write(f"这次运行从创建到最后更新历时 {run['elapsed_seconds'] / 3600:.1f} 小时，"
+                 f"期间平台尝试了 {run['run_attempts']} 次。同一工作流过去 {run['n_history']} 次运行的耗时中位数为"
                  f" {run['median_seconds'] / 60:.1f} 分钟。")
-        st.caption(f"按耗时与平台尝试次数计算，综合分为 {run['score']:.5f}，在 {rank['scored_runs']:,} 次完整可评分运行中"
+        st.caption(f"按耗时和平台尝试次数计算，这次运行的综合分为 {run['score']:.5f}，在 {rank['scored_runs']:,} 次两项都有得分的运行中"
                    f"排第 {rank['descending_rank']:,}。")
     show_ranking(case["model_ranking"], report)
     st.subheader("执行日志")
@@ -253,7 +264,7 @@ def show_course_cases():
         st.write("这次运行没有日志归档。")
         return
     if run_id == GATEWAY_RETRY_CASE and evidence["positive_signals"]:
-        st.write(f"读出了 {evidence['parsed_attempts']} 份日志。{GATEWAY_RETRY_NOTE}")
+        st.write(f"日志共 {evidence['eligible_lines']:,} 行有效文本。{GATEWAY_RETRY_NOTE}")
     elif evidence["positive_signals"]:
         st.write(f"读出了 {evidence['parsed_attempts']} 份日志，其中 {evidence['evidence_count']} 行"
                  f"记录了{event_names(evidence['positive_signals'])}。")
